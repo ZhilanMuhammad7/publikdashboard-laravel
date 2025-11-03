@@ -1,0 +1,57 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\PengumumanController;
+use App\Http\Controllers\Admin\AgendaController;
+use App\Http\Controllers\Admin\GangguanController;
+use App\Http\Controllers\Admin\StatusController;
+use App\Http\Controllers\Admin\DocumentationRoomController;
+use App\Http\Controllers\Admin\RoomBookingController;
+use App\Http\Controllers\PublicRoomBookingController;
+
+// Public routes
+Route::get('/', [\App\Http\Controllers\DashboardController::class, 'index'])->name('home');
+Route::get('/motivation/quote', [\App\Http\Controllers\DashboardController::class, 'getMotivationQuote'])->name('motivation.quote');
+
+// Public room booking (no auth)
+Route::get('/booking/create', [PublicRoomBookingController::class, 'create'])->name('public.booking.create');
+Route::post('/booking', [PublicRoomBookingController::class, 'store'])->name('public.booking.store');
+
+// Authentication routes
+Route::get('login', [\App\Http\Controllers\Auth\LoginController::class, 'showLoginForm'])->name('login');
+Route::post('login', [\App\Http\Controllers\Auth\LoginController::class, 'login']);
+Route::post('logout', [\App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout');
+Route::get('register', [\App\Http\Controllers\Auth\RegisterController::class, 'showRegistrationForm'])->name('register');
+Route::post('register', [\App\Http\Controllers\Auth\RegisterController::class, 'register']);
+
+// Admin routes
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+    // Dashboard
+    Route::get('/', [AdminController::class, 'index'])->name('dashboard');
+
+    // Pengumuman routes
+    Route::resource('pengumuman', PengumumanController::class);
+
+    // Agenda routes
+    Route::resource('agenda', AgendaController::class);
+
+    // Gangguan routes
+    Route::resource('gangguan', GangguanController::class);
+
+    // Status routes
+    Route::get('status', [StatusController::class, 'index'])->name('status.index');
+    Route::post('status/update', [StatusController::class, 'update'])->name('status.update');
+
+    // Documentation rooms routes
+    Route::resource('documentation-rooms', DocumentationRoomController::class);
+
+    // Room booking routes
+    Route::resource('room-bookings', RoomBookingController::class);
+    Route::get('room-bookings/calendar', [RoomBookingController::class, 'calendar'])->name('room-bookings.calendar');
+    Route::get('room-bookings/available-slots', [RoomBookingController::class, 'getAvailableSlots'])->name('room-bookings.available-slots');
+    Route::get('room-bookings/history', [RoomBookingController::class, 'history'])->name('room-bookings.history');
+    Route::put('room-bookings/{roomBooking}/approve', [RoomBookingController::class, 'approve'])->name('room-bookings.approve');
+    Route::put('room-bookings/{roomBooking}/reject', [RoomBookingController::class, 'reject'])->name('room-bookings.reject');
+});
