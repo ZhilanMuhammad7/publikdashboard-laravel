@@ -384,15 +384,45 @@
                             @foreach($roomAvailability as $availability)
                             <div class="text-center">
                                 @php
-                                $color = $availability['is_currently_booked'] ? 'DC3545' : '28A745';
-                                $statusText = $availability['is_currently_booked'] ? 'Dipakai' : 'Tersedia';
-                                $roomName = $availability['room']->name;
+                                $room = $availability['room'];
+                                $roomName = $room->name;
+                                $isBooked = $availability['is_currently_booked'];
+
+                                $color = '';
+                                $statusText = '';
+
+                                // Logic 1: Cek status 'closed' (Tutup)
+                                if ($room->status === 'closed') {
+                                $statusText = 'Tutup';
+                                $color = 'DC3545'; // Abu-abu (Secondary)
+
+                                // Logic 2: Cek status 'maintenance' (Perbaikan)
+                                } elseif ($room->status === 'maintenance') {
+                                $statusText = 'Perbaikan';
+                                $color = 'f59e0b'; // Oranye (Warning)
+
+                                // Logic 3: Cek status 'available' (Tersedia)
+                                } elseif ($room->status === 'available') {
+                                if ($isBooked) {
+                                $statusText = 'Dipakai';
+                                $color = 'DC3545'; // Merah (Danger)
+                                } else {
+                                $statusText = 'Tersedia';
+                                $color = '28A745'; // Hijau (Success)
+                                }
+                                } else {
+                                // Fallback kalo ada status aneh
+                                $statusText = ucfirst($room->status);
+                                $color = '6c757d';
+                                }
                                 @endphp
+
                                 <img src="https://placehold.co/100x45/{{ $color }}/FFFFFF?text={{ urlencode($roomName) }}"
                                     class="room-image" alt="{{ $roomName }}">
                                 <small class="d-block x-small-text mt-1">{{ $roomName }}</small>
                                 <small class="d-block x-small-text fw-bold"
                                     style="color: #{{ $color }}">{{ $statusText }}</small>
+
                             </div>
                             @endforeach
                         </div>

@@ -33,7 +33,8 @@ class DashboardController extends Controller
             ->get();
 
         // Get room availability for today
-        $rooms = Room::where('status', 'available')->get();
+        // L30 (diperbaiki):
+        $rooms = Room::whereIn('status', ['available', 'closed', 'maintenance'])->get();
         $today = now()->startOfDay();
         $tomorrow = $today->copy()->addDay();
 
