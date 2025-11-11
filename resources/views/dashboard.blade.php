@@ -334,49 +334,13 @@
 
     <main class="container-fluid p-4">
 
-        <div class="row mb-3 align-items-center">
 
-            <div class="col-lg-9">
-                <h3 class="welcome-header mb-0">Hi, Selamat Datang</h3>
-                <p class="text-muted mb-0 welcome-subtitle">PLN Dashboard adalah monitor informasi terbaru seputar
-                    operasional dan layanan</p>
-            </div>
 
-            <div class="col-lg-3">
-                <div class="card card-custom mb-0 card-weather">
-                    <div class="card-content">
-                        <div class="d-flex align-items-center">
-                            <div class="weather-icon mb-0 me-3">
-                                @php
-                                $icon = $cuaca['icon'] ?? '01d';
-                                $iconClass = 'bi bi-sun';
-                                if (str_starts_with($icon,'02') || str_starts_with($icon,'03') ||
-                                str_starts_with($icon,'04')) $iconClass = 'bi bi-cloud';
-                                elseif (str_starts_with($icon,'09') || str_starts_with($icon,'10')) $iconClass = 'bi
-                                bi-cloud-rain';
-                                elseif (str_starts_with($icon,'11')) $iconClass = 'bi bi-lightning';
-                                elseif (str_starts_with($icon,'13')) $iconClass = 'bi bi-snow';
-                                elseif (str_starts_with($icon,'50')) $iconClass = 'bi bi-water';
-                                @endphp
-                                <i class="{{ $iconClass }} mb-0"></i>
-                            </div>
-
-                            <div>
-                                <p class="mb-0 text-primary fw-bold fs-5">{{ $cuaca['temp'] ?? '-' }}°C</p>
-                                <p class="mb-0 small-text">{{ $cuaca['desc'] ?? 'Tidak tersedia' }}</p>
-                                <small class="text-muted x-small-text">
-                                    Kelembaban: {{ $cuaca['humidity'] ?? 'N/A' }}% |
-                                    Angin: {{ $cuaca['wind'] ?? 'N/A' }} m/s
-                                    </Ssmall>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-        <div class="row g-4">
+        <div class="row">
+            <!-- ======== KOLOM KIRI (SESUAI REQUEST) ======== -->
             <div class="col-lg-3 col-md-6 order-lg-1 order-md-1 order-sm-2">
+
+                <!-- 1. Ruangan Rapat -->
                 <div class="card card-custom">
                     <div class="card-content">
                         <h6 class="card-title justify-content-center"><i class="bi bi-building"></i> Ruangan Rapat</h6>
@@ -429,43 +393,46 @@
                     </div>
                 </div>
 
+                <!-- 2. Penggunaan Ruang Rapat -->
                 <div class="card card-custom">
                     <div class="card-content">
-                        <h6 class="card-title"><i class="bi bi-megaphone"></i> Penggunaan Ruang Rapat</h6>
+                        <!-- Ganti icon & judul -->
+                        <h6 class="card-title"><i class="bi bi-calendar-check"></i> Penggunaan Ruang Rapat (Hari Ini)
+                        </h6>
+                        @forelse($todayBookings as $booking)
                         <div class="announcement-highlight d-flex align-items-center mb-2">
-                            @if(!empty($pengumumanTerbaru))
                             <div class="flex-grow-1">
-                                <p class="mb-0 fw-bold small-text">{{ $pengumumanTerbaru->judul }}</p>
-                                <small
-                                    class="text-muted x-small-text">{{ \Carbon\Carbon::parse($pengumumanTerbaru->tanggal)->locale('id')->translatedFormat('d M Y') }}</small>
+                                <!-- Tampilkan info booking -->
+                                <p class="mb-0 fw-bold small-text">{{ $booking->title }} ({{ $booking->room->name }})
+                                </p>
+                                <small class="text-muted x-small-text">
+                                    <i class="bi bi-clock-fill"></i>
+                                    {{ $booking->start_time->format('H:i') }} - {{ $booking->end_time->format('H:i') }}
+                                    | <i class="bi bi-person-fill"></i> {{ $booking->booked_by }}
+                                </small>
                             </div>
-                            <i class="bi bi-megaphone-fill fs-5 text-warning"></i>
-                            @else
-                            <p class="mb-0 small-text">Belum ada pengumuman</p>
-                            @endif
+                            <i class="bi bi-calendar-event-fill fs-5 text-primary"></i>
                         </div>
-
-                        <!-- <h6 class="card-title"><i class="bi bi-calendar-event"></i> Agenda Terbaru</h6>
-                        <div class="announcement-highlight d-flex align-items-center">
-                            @if(!empty($agendaTerbaru))
+                        @empty
+                        <!-- Kalo gak ada booking hari ini -->
+                        <div class="announcement-highlight d-flex align-items-center mb-2">
                             <div class="flex-grow-1">
-                                <p class="mb-0 fw-bold small-text">{{ $agendaTerbaru->kegiatan }}</p>
-                                <small
-                                    class="text-muted x-small-text">{{ \Carbon\Carbon::parse($agendaTerbaru->tanggal)->format('d-m-Y') }}</small>
+                                <p class="mb-0 small-text">Tidak ada ruangan yang digunakan hari ini.</p>
                             </div>
-                            <i class="bi bi-calendar-check-fill fs-5 text-primary"></i>
-                            @else
-                            <p class="mb-0 small-text">Belum ada agenda</p>
-                            @endif
-                        </div> -->
+                            <i class="bi bi-calendar-x-fill fs-5 text-muted"></i>
+                        </div>
+                        @endforelse
                     </div>
                 </div>
 
             </div>
 
+            <!-- ======== KOLOM TENGAH (SESUAI REQUEST) ======== -->
             <div class="col-lg-6 col-md-6 order-lg-2 order-md-2 order-sm-1">
+
+                <!-- 1. Dokumentasi Kegiatan -->
                 <div class="card card-custom documentation-card">
-                    <div class="card-content">
+                    <div class="card-content" style="min-height: 320px;">
                         <h6 class="card-title"><i class="bi bi-images"></i> Dokumentasi Kegiatan</h6>
                         <div id="carouselRuanganHero" class="carousel slide" data-bs-ride="carousel"
                             data-bs-interval="3000">
@@ -511,6 +478,7 @@
                     </div>
                 </div>
 
+                <!-- 2. Motivasi Hari Ini -->
                 <div class="card card-custom motivation-box">
                     <div class="card-content">
                         <h6 class="card-title"><i class="bi bi-lightbulb"></i> Motivasi Hari Ini</h6>
@@ -524,7 +492,41 @@
 
             </div>
 
+            <!-- ======== KOLOM KANAN (SESUAI REQUEST) ======== -->
             <div class="col-lg-3 col-md-12 order-lg-3 order-md-3 order-sm-3">
+
+                <!-- 1. Cuaca (PINDAHAN DARI HEADER) -->
+                <div class="card card-custom mb-2 card-weather">
+                    <div class="card-content">
+                        <div class="d-flex align-items-center">
+                            <div class="weather-icon mb-0 me-3">
+                                @php
+                                $icon = $cuaca['icon'] ?? '01d';
+                                $iconClass = 'bi bi-sun';
+                                if (str_starts_with($icon,'02') || str_starts_with($icon,'03') ||
+                                str_starts_with($icon,'04')) $iconClass = 'bi bi-cloud';
+                                elseif (str_starts_with($icon,'09') || str_starts_with($icon,'10')) $iconClass = 'bi
+                                bi-cloud-rain';
+                                elseif (str_starts_with($icon,'11')) $iconClass = 'bi bi-lightning';
+                                elseif (str_starts_with($icon,'13')) $iconClass = 'bi bi-snow';
+                                elseif (str_starts_with($icon,'50')) $iconClass = 'bi bi-water';
+                                @endphp
+                                <i class="{{ $iconClass }} mb-0"></i>
+                            </div>
+
+                            <div>
+                                <p class="mb-0 text-primary fw-bold fs-5">{{ $cuaca['temp'] ?? '-' }}°C</p>
+                                <p class="mb-0 small-text">{{ $cuaca['desc'] ?? 'Tidak tersedia' }}</p>
+                                <small class="text-muted x-small-text">
+                                    Kelembaban: {{ $cuaca['humidity'] ?? 'N/A' }}% |
+                                    Angin: {{ $cuaca['wind'] ?? 'N/A' }} m/s
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Statistik -->
                 <div class="card card-custom">
                     <div class="card-content">
                         <h6 class="card-title justify-content-center"><i class="bi bi-bar-chart"></i> Statistik</h6>
@@ -549,6 +551,7 @@
                     </div>
                 </div>
 
+                <!-- 3. Daftar Pengumuman -->
                 <div class="card card-custom">
                     <div class="card-content">
                         <h6 class="card-title"><i class="bi bi-megaphone"></i> Daftar Pengumuman</h6>

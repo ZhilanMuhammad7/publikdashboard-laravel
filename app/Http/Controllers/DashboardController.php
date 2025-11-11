@@ -61,6 +61,17 @@ class DashboardController extends Controller
             ];
         });
 
+        // ===============================================
+        // == TAMBAHAN: Ambil data booking untuk card dashboard ==
+        // ===============================================
+        $todayBookings = RoomBooking::with('room') // Ambil relasi 'room'
+            ->where('status', 'approved')
+            ->whereDate('start_time', $today) // Ambil yg hari ini aja
+            ->orderBy('start_time', 'asc')   // Urutin dari yg paling pagi
+            ->limit(4) // Ambil 4 aja biar gak penuh
+            ->get();
+        // ===============================================
+
         // Ambil data terbaru
         $pengumumanTerbaru = Pengumuman::orderByDesc('tanggal')->first();
         $agendaTerbaru = Agenda::orderByDesc('tanggal')->first();
@@ -130,7 +141,8 @@ class DashboardController extends Controller
             'ping_ms',
             'motivasi',
             'documentationRooms',
-            'roomAvailability'
+            'roomAvailability',
+            'todayBookings' // <-- TAMBAHIN INI BIAR KE-OPER
         ));
     }
 
