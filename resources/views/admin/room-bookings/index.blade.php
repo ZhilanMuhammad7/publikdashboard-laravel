@@ -331,10 +331,6 @@
                                         <i class="fas fa-calendar-times"></i>
                                         <h5 class="mt-2">Tidak ada data pemesanan</h5>
                                         <p class="text-muted">Belum ada pemesanan ruangan rapat yang dibuat.</p>
-                                        <a href="{{ route('admin.room-bookings.create') }}"
-                                            class="btn btn-primary mt-2">
-                                            <i class="fas fa-plus me-1"></i> Buat Pemesanan Pertama
-                                        </a>
                                     </div>
                                 </td>
                             </tr>
