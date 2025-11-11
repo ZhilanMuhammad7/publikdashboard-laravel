@@ -431,7 +431,7 @@
 
                 <div class="card card-custom">
                     <div class="card-content">
-                        <h6 class="card-title"><i class="bi bi-megaphone"></i> Pengumuman Terbaru</h6>
+                        <h6 class="card-title"><i class="bi bi-megaphone"></i> Penggunaan Ruang Rapat</h6>
                         <div class="announcement-highlight d-flex align-items-center mb-2">
                             @if(!empty($pengumumanTerbaru))
                             <div class="flex-grow-1">
@@ -445,7 +445,7 @@
                             @endif
                         </div>
 
-                        <h6 class="card-title"><i class="bi bi-calendar-event"></i> Agenda Terbaru</h6>
+                        <!-- <h6 class="card-title"><i class="bi bi-calendar-event"></i> Agenda Terbaru</h6>
                         <div class="announcement-highlight d-flex align-items-center">
                             @if(!empty($agendaTerbaru))
                             <div class="flex-grow-1">
@@ -457,7 +457,7 @@
                             @else
                             <p class="mb-0 small-text">Belum ada agenda</p>
                             @endif
-                        </div>
+                        </div> -->
                     </div>
                 </div>
 
