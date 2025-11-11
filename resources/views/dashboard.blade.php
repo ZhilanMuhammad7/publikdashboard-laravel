@@ -544,7 +544,7 @@
                                             {{ \Carbon\Carbon::parse($row->tanggal)->locale('id')->translatedFormat('d M Y') }}
                                         </td>
                                         <td class="x-small-text" width="25%">{{ $row->judul }}</td>
-                                        <td class="x-small-text" width="55%">{{ $row->isi }}</td>
+                                        <td class="x-small-text text-justify" width="55%">{{ $row->isi }}</td>
                                     </tr>
                                     @empty
                                     <tr>
