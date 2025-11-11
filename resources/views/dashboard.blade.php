@@ -407,7 +407,7 @@
                             <div class="flex-grow-1">
                                 <p class="mb-0 fw-bold small-text">{{ $pengumumanTerbaru->judul }}</p>
                                 <small
-                                    class="text-muted x-small-text">{{ \Carbon\Carbon::parse($pengumumanTerbaru->tanggal)->format('d-m-Y') }}</small>
+                                    class="text-muted x-small-text">{{ \Carbon\Carbon::parse($pengumumanTerbaru->tanggal)->locale('id')->translatedFormat('d M Y') }}</small>
                             </div>
                             <i class="bi bi-megaphone-fill fs-5 text-warning"></i>
                             @else
