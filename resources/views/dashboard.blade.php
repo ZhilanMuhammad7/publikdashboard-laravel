@@ -399,29 +399,35 @@
                         <!-- Ganti icon & judul -->
                         <h6 class="card-title"><i class="bi bi-calendar-check"></i> Penggunaan Ruang Rapat (Hari Ini)
                         </h6>
-                        @forelse($todayBookings as $booking)
-                        <div class="announcement-highlight d-flex align-items-center mb-2">
-                            <div class="flex-grow-1">
-                                <!-- Tampilkan info booking -->
-                                <p class="mb-0 fw-bold small-text">{{ $booking->title }} ({{ $booking->room->name }})
-                                </p>
-                                <small class="text-muted x-small-text">
-                                    <i class="bi bi-clock-fill"></i>
-                                    {{ $booking->start_time->format('H:i') }} - {{ $booking->end_time->format('H:i') }}
-                                    | <i class="bi bi-person-fill"></i> {{ $booking->booked_by }}
-                                </small>
+                        <marquee behavior="scroll" direction="up" scrollamount="2" style="height: 300px;"
+                            onmouseover="this.stop();" onmouseout="this.start();">
+                            @forelse($todayBookings as $booking)
+                            <div class="announcement-highlight d-flex align-items-center mb-2">
+                                <div class="flex-grow-1">
+                                    <!-- Tampilkan info booking -->
+                                    <p class="mb-0 fw-bold small-text">{{ $booking->title }}
+                                        ({{ $booking->room->name }})
+                                    </p>
+                                    <small class="text-muted x-small-text">
+                                        <i class="bi bi-calendar-fill"></i>
+                                        {{ $booking->start_time->locale('id')->translatedFormat('d M Y') }} |
+                                        <i class="bi bi-clock-fill"></i>
+                                        {{ $booking->start_time->format('H:i') }} -
+                                        {{ $booking->end_time->format('H:i') }}
+                                        | <br><i class="bi bi-person-fill"></i> {{ $booking->booked_by }}
+                                    </small>
+                                </div>
                             </div>
-                            <i class="bi bi-calendar-event-fill fs-5 text-primary"></i>
-                        </div>
-                        @empty
-                        <!-- Kalo gak ada booking hari ini -->
-                        <div class="announcement-highlight d-flex align-items-center mb-2">
-                            <div class="flex-grow-1">
-                                <p class="mb-0 small-text">Tidak ada ruangan yang digunakan hari ini.</p>
+                            @empty
+                            <!-- Kalo gak ada booking hari ini -->
+                            <div class="announcement-highlight d-flex align-items-center mb-2">
+                                <div class="flex-grow-1">
+                                    <p class="mb-0 small-text">Tidak ada ruangan yang digunakan hari ini.</p>
+                                </div>
+                                <i class="bi bi-calendar-x-fill fs-5 text-muted"></i>
                             </div>
-                            <i class="bi bi-calendar-x-fill fs-5 text-muted"></i>
-                        </div>
-                        @endforelse
+                            @endforelse
+                        </marquee>
                     </div>
                 </div>
 

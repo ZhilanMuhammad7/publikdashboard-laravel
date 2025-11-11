@@ -66,7 +66,7 @@ class DashboardController extends Controller
         // ===============================================
         $todayBookings = RoomBooking::with('room') // Ambil relasi 'room'
             ->where('status', 'approved')
-            ->whereDate('start_time', $today) // Ambil yg hari ini aja
+            // ->whereDate('start_time', $today) // Ambil yg hari ini aja
             ->orderBy('start_time', 'asc')   // Urutin dari yg paling pagi
             ->limit(4) // Ambil 4 aja biar gak penuh
             ->get();
