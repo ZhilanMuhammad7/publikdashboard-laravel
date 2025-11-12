@@ -430,16 +430,6 @@
                         </marquee>
                     </div>
                 </div>
-                <div class="card card-custom motivation-box">
-                    <div class="card-content">
-                        <h6 class="card-title"><i class="bi bi-lightbulb"></i> Motivasi Hari Ini</h6>
-                        <p id="motivasi" class="fst-italic mb-0 small-text">
-                            "{{ $motivasi['quote'] ?? 'Semangat bekerja untuk melayani pelanggan!' }}"
-                        </p>
-                        <small class="text-muted d-block text-end mt-1">-
-                            {{ $motivasi['author'] ?? 'PLN UP3 Dumai' }}</small>
-                    </div>
-                </div>
             </div>
 
             <!-- ======== KOLOM TENGAH (SESUAI REQUEST) ======== -->
