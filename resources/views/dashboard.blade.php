@@ -8,284 +8,284 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
     <style>
-        :root {
-            --pln-blue: #15677b;
-            --pln-light-blue: #179fb7;
-            --pln-gradient: linear-gradient(135deg, var(--pln-blue) 0%, var(--pln-light-blue) 100%);
-            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            --card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-            --border-radius: 12px;
-        }
+    :root {
+        --pln-blue: #15677b;
+        --pln-light-blue: #179fb7;
+        --pln-gradient: linear-gradient(135deg, var(--pln-blue) 0%, var(--pln-light-blue) 100%);
+        --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        --border-radius: 12px;
+    }
 
-        html {
-            height: 100vh;
-        }
+    html {
+        height: 100vh;
+    }
 
-        body {
-            background-color: #f8fafc;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #334155;
-            /* == TAMBAHIN 2 BARIS INI == */
-            height: 100vh;
-            /* Kunci tinggi body jadi setinggi layar */
-            overflow: hidden;
-            /* Matiin scrollbar utama halaman */
-        }
+    body {
+        background-color: #f8fafc;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #334155;
+        /* == TAMBAHIN 2 BARIS INI == */
+        height: 100vh;
+        /* Kunci tinggi body jadi setinggi layar */
+        overflow: hidden;
+        /* Matiin scrollbar utama halaman */
+    }
 
-        /* Navbar Styling */
-        .navbar-brand {
-            font-weight: 700;
-            font-size: 1.25rem;
-        }
+    /* Navbar Styling */
+    .navbar-brand {
+        font-weight: 700;
+        font-size: 1.25rem;
+    }
 
 
 
-        /* Header Section */
+    /* Header Section */
+    .welcome-header {
+        font-weight: 700;
+        color: var(--pln-blue);
+        font-size: 2rem;
+        /* Diperbesar dari 1.75rem */
+    }
+
+    .welcome-subtitle {
+        font-size: 1.05rem;
+        /* Diperbesar dari 0.95rem */
+        max-width: 800px;
+    }
+
+    #currentDateTime {
+        /* background: var(--pln-gradient); */
+        -webkit-background-clip: text;
+        background-clip: text;
+        /* -webkit-text-fill-color: transparent; */
+        font-weight: 600;
+        font-size: 1rem;
+        /* Disesuaikan */
+    }
+
+    /* Marquee */
+    .marquee-text {
+        background: linear-gradient(90deg, #f0f9ff 0%, #e0f2fe 100%);
+        border-left: 4px solid var(--pln-light-blue);
+        border-radius: 4px;
+        padding: 8px 0;
+        margin-bottom: 1.5rem;
+    }
+
+    .marquee-text marquee {
+        color: #0c4a6e;
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+
+    /* Card Styling */
+    .card-custom {
+        border: none;
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+        transition: all 0.3s ease;
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+    }
+
+    .card-custom:hover {
+        box-shadow: var(--card-hover-shadow);
+        transform: translateY(-2px);
+    }
+
+    .card-content {
+        padding: 1.15rem;
+    }
+
+    /* PERUBAHAN: Padding card-content cuaca dikecilin */
+    .card-weather .card-content {
+        padding: 0.75rem 1.25rem;
+    }
+
+    .card-title {
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+        color: var(--pln-blue);
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+        /* Diperbesar dari 1rem */
+    }
+
+    .card-title i {
+        margin-right: 8px;
+        font-size: 1.1rem;
+    }
+
+    /* Room Availability */
+    .room-image {
+        border-radius: 8px;
+        transition: transform 0.3s ease;
+    }
+
+    .room-image:hover {
+        transform: scale(1.05);
+    }
+
+    /* Network Status */
+    .network-status {
+        padding: 0.5rem 0;
+    }
+
+    .status-indicator {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 6px;
+    }
+
+    .status-online {
+        background-color: #10b981;
+    }
+
+    .status-warning {
+        background-color: #f59e0b;
+    }
+
+    .status-offline {
+        background-color: #ef4444;
+    }
+
+    /* Statistics */
+    .stat-number {
+        font-size: 2rem;
+        /* Diperbesar dari 1.5rem */
+        font-weight: 700;
+        color: var(--pln-blue);
+        line-height: 1.2;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        /* Diperbesar dari 0.75rem */
+        color: #64748b;
+        margin-top: 4px;
+    }
+
+    /* Weather */
+    .weather-icon i {
+        font-size: 2.5rem;
+        color: #f59e0b;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Carousel */
+    .documentation-card .carousel-item {
+        height: 280px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .documentation-card .carousel-item img {
+        object-fit: cover;
+        height: 100%;
+    }
+
+    .carousel-caption {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 1.5rem 1rem 1rem;
+    }
+
+    .carousel-indicators {
+        bottom: 10px;
+    }
+
+    .carousel-indicators button {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin: 0 4px;
+    }
+
+    /* Motivation Box */
+    .motivation-box {
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f7fa 100%);
+        border-left: 4px solid var(--pln-light-blue);
+    }
+
+    /* Lists and Tables */
+    .list-group-item {
+        border: none;
+        padding: 0.75rem 0.5rem;
+        font-size: 0.85rem;
+        border-bottom: 1px solid #f1f5f9 !important;
+    }
+
+    .list-group-item:last-child {
+        border-bottom: none !important;
+    }
+
+    .table {
+        font-size: 0.8rem;
+        margin-bottom: 0;
+    }
+
+    .table thead th {
+        background-color: #f1f5f9;
+        color: var(--pln-blue);
+        font-weight: 600;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 0.75rem 0.5rem;
+        /* Padding disesuaikan */
+        font-size: 0.9rem;
+        /* Font diperbesar */
+    }
+
+    .table tbody td {
+        padding: 0.5rem;
+        vertical-align: middle;
+    }
+
+    /* Announcement Highlights */
+    .announcement-highlight {
+        background: #f8fafc;
+        border-radius: 8px;
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+        border-left: 3px solid var(--pln-light-blue);
+    }
+
+    /* Badges */
+    .badge {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.5rem;
+    }
+
+    /* Text Sizes */
+    .small-text {
+        font-size: 1rem;
+        /* Diperbesar dari 0.85rem */
+    }
+
+    .x-small-text {
+        font-size: 0.9rem;
+        /* Diperbesar dari 0.75rem */
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
         .welcome-header {
-            font-weight: 700;
-            color: var(--pln-blue);
-            font-size: 2rem;
-            /* Diperbesar dari 1.75rem */
+            font-size: 1.5rem;
         }
 
-        .welcome-subtitle {
-            font-size: 1.05rem;
-            /* Diperbesar dari 0.95rem */
-            max-width: 800px;
-        }
-
-        #currentDateTime {
-            /* background: var(--pln-gradient); */
-            -webkit-background-clip: text;
-            background-clip: text;
-            /* -webkit-text-fill-color: transparent; */
-            font-weight: 600;
-            font-size: 1rem;
-            /* Disesuaikan */
-        }
-
-        /* Marquee */
-        .marquee-text {
-            background: linear-gradient(90deg, #f0f9ff 0%, #e0f2fe 100%);
-            border-left: 4px solid var(--pln-light-blue);
-            border-radius: 4px;
-            padding: 8px 0;
-            margin-bottom: 1.5rem;
-        }
-
-        .marquee-text marquee {
-            color: #0c4a6e;
-            font-weight: 500;
-            font-size: 0.9rem;
-        }
-
-        /* Card Styling */
-        .card-custom {
-            border: none;
-            border-radius: var(--border-radius);
-            box-shadow: var(--card-shadow);
-            transition: all 0.3s ease;
-            margin-bottom: 1.5rem;
-            overflow: hidden;
-        }
-
-        .card-custom:hover {
-            box-shadow: var(--card-hover-shadow);
-            transform: translateY(-2px);
+        .documentation-card .carousel-item {
+            height: 200px;
         }
 
         .card-content {
-            padding: 1.15rem;
+            padding: 1rem;
         }
-
-        /* PERUBAHAN: Padding card-content cuaca dikecilin */
-        .card-weather .card-content {
-            padding: 0.75rem 1.25rem;
-        }
-
-        .card-title {
-            display: flex;
-            align-items: center;
-            font-weight: 600;
-            color: var(--pln-blue);
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
-            /* Diperbesar dari 1rem */
-        }
-
-        .card-title i {
-            margin-right: 8px;
-            font-size: 1.1rem;
-        }
-
-        /* Room Availability */
-        .room-image {
-            border-radius: 8px;
-            transition: transform 0.3s ease;
-        }
-
-        .room-image:hover {
-            transform: scale(1.05);
-        }
-
-        /* Network Status */
-        .network-status {
-            padding: 0.5rem 0;
-        }
-
-        .status-indicator {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            margin-right: 6px;
-        }
-
-        .status-online {
-            background-color: #10b981;
-        }
-
-        .status-warning {
-            background-color: #f59e0b;
-        }
-
-        .status-offline {
-            background-color: #ef4444;
-        }
-
-        /* Statistics */
-        .stat-number {
-            font-size: 2rem;
-            /* Diperbesar dari 1.5rem */
-            font-weight: 700;
-            color: var(--pln-blue);
-            line-height: 1.2;
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
-            /* Diperbesar dari 0.75rem */
-            color: #64748b;
-            margin-top: 4px;
-        }
-
-        /* Weather */
-        .weather-icon i {
-            font-size: 2.5rem;
-            color: #f59e0b;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Carousel */
-        .documentation-card .carousel-item {
-            height: 280px;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .documentation-card .carousel-item img {
-            object-fit: cover;
-            height: 100%;
-        }
-
-        .carousel-caption {
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 1.5rem 1rem 1rem;
-        }
-
-        .carousel-indicators {
-            bottom: 10px;
-        }
-
-        .carousel-indicators button {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin: 0 4px;
-        }
-
-        /* Motivation Box */
-        .motivation-box {
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f7fa 100%);
-            border-left: 4px solid var(--pln-light-blue);
-        }
-
-        /* Lists and Tables */
-        .list-group-item {
-            border: none;
-            padding: 0.75rem 0.5rem;
-            font-size: 0.85rem;
-            border-bottom: 1px solid #f1f5f9 !important;
-        }
-
-        .list-group-item:last-child {
-            border-bottom: none !important;
-        }
-
-        .table {
-            font-size: 0.8rem;
-            margin-bottom: 0;
-        }
-
-        .table thead th {
-            background-color: #f1f5f9;
-            color: var(--pln-blue);
-            font-weight: 600;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 0.75rem 0.5rem;
-            /* Padding disesuaikan */
-            font-size: 0.9rem;
-            /* Font diperbesar */
-        }
-
-        .table tbody td {
-            padding: 0.5rem;
-            vertical-align: middle;
-        }
-
-        /* Announcement Highlights */
-        .announcement-highlight {
-            background: #f8fafc;
-            border-radius: 8px;
-            padding: 0.75rem;
-            margin-bottom: 1rem;
-            border-left: 3px solid var(--pln-light-blue);
-        }
-
-        /* Badges */
-        .badge {
-            font-size: 0.7rem;
-            padding: 0.25rem 0.5rem;
-        }
-
-        /* Text Sizes */
-        .small-text {
-            font-size: 1rem;
-            /* Diperbesar dari 0.85rem */
-        }
-
-        .x-small-text {
-            font-size: 0.9rem;
-            /* Diperbesar dari 0.75rem */
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .welcome-header {
-                font-size: 1.5rem;
-            }
-
-            .documentation-card .carousel-item {
-                height: 200px;
-            }
-
-            .card-content {
-                padding: 1rem;
-            }
-        }
+    }
     </style>
 </head>
 
@@ -397,7 +397,7 @@
                 <div class="card card-custom">
                     <div class="card-content">
                         <!-- Ganti icon & judul -->
-                        <h6 class="card-title"><i class="bi bi-calendar-check"></i> Penggunaan Ruang Rapat (Hari Ini)
+                        <h6 class="card-title"><i class="bi bi-calendar-check"></i> Penggunaan Ruang Rapat
                         </h6>
                         <marquee behavior="scroll" direction="up" scrollamount="2" style="height: 300px;"
                             onmouseover="this.stop();" onmouseout="this.start();">
@@ -601,70 +601,70 @@
     </main>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Update current date and time
-        function updateDateTime() {
-            const now = new Date();
-            const options = {
-                weekday: 'long',
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit'
-            };
-            document.getElementById('currentDateTime').textContent = now.toLocaleDateString('id-ID', options);
-        }
+    // Update current date and time
+    function updateDateTime() {
+        const now = new Date();
+        const options = {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        };
+        document.getElementById('currentDateTime').textContent = now.toLocaleDateString('id-ID', options);
+    }
 
-        // Update date time immediately and then every second
-        updateDateTime();
-        setInterval(updateDateTime, 1000);
+    // Update date time immediately and then every second
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
 
-        // Function to update motivation
-        function updateMotivation() {
-            console.log('Memperbarui motivasi...');
-            fetch('{{ route("motivation.quote") }}?t=' + Date.now())
-                .then(response => {
-                    console.log('Response received:', response);
-                    return response.json();
-                })
-                .then(data => {
-                    console.log('Data motivasi:', data);
-                    if (data.quote) {
-                        document.getElementById('motivasi').innerHTML = `"${data.quote}"`;
-                        const authorElement = document.querySelector('#motivasi').nextElementSibling;
-                        if (authorElement) {
-                            authorElement.textContent = `- ${data.author || 'PLN UP3 Dumai'}`;
-                        }
+    // Function to update motivation
+    function updateMotivation() {
+        console.log('Memperbarui motivasi...');
+        fetch('{{ route("motivation.quote") }}?t=' + Date.now())
+            .then(response => {
+                console.log('Response received:', response);
+                return response.json();
+            })
+            .then(data => {
+                console.log('Data motivasi:', data);
+                if (data.quote) {
+                    document.getElementById('motivasi').innerHTML = `"${data.quote}"`;
+                    const authorElement = document.querySelector('#motivasi').nextElementSibling;
+                    if (authorElement) {
+                        authorElement.textContent = `- ${data.author || 'PLN UP3 Dumai'}`;
                     }
-                })
-                .catch(error => {
-                    console.error('Gagal memperbarui motivasi:', error);
-                });
-        }
+                }
+            })
+            .catch(error => {
+                console.error('Gagal memperbarui motivasi:', error);
+            });
+    }
 
-        // Update motivation every 30 seconds
-        setInterval(updateMotivation, 30 * 1000);
+    // Update motivation every 30 seconds
+    setInterval(updateMotivation, 30 * 1000);
 
-        // Add refresh button to motivation box
-        // document.addEventListener('DOMContentLoaded', function() {
-        //     const motivationBox = document.querySelector('.motivation-box .card-content');
-        //     if (motivationBox) {
-        //         const refreshBtn = document.createElement('button');
-        //         refreshBtn.innerHTML = '<i class="bi bi-arrow-clockwise"></i>';
-        //         refreshBtn.className = 'btn btn-sm btn-outline-secondary float-end';
-        //         refreshBtn.style.cssText = 'font-size: 0.7rem; padding: 0.1rem 0.3rem; margin-top: -5px;';
-        //         refreshBtn.onclick = function(e) {
-        //             e.preventDefault();
-        //             updateMotivation();
-        //         };
+    // Add refresh button to motivation box
+    // document.addEventListener('DOMContentLoaded', function() {
+    //     const motivationBox = document.querySelector('.motivation-box .card-content');
+    //     if (motivationBox) {
+    //         const refreshBtn = document.createElement('button');
+    //         refreshBtn.innerHTML = '<i class="bi bi-arrow-clockwise"></i>';
+    //         refreshBtn.className = 'btn btn-sm btn-outline-secondary float-end';
+    //         refreshBtn.style.cssText = 'font-size: 0.7rem; padding: 0.1rem 0.3rem; margin-top: -5px;';
+    //         refreshBtn.onclick = function(e) {
+    //             e.preventDefault();
+    //             updateMotivation();
+    //         };
 
-        //         const titleElement = motivationBox.querySelector('.card-title');
-        //         if (titleElement) {
-        //             titleElement.appendChild(refreshBtn);
-        //         }
-        //     }
-        // });
+    //         const titleElement = motivationBox.querySelector('.card-title');
+    //         if (titleElement) {
+    //             titleElement.appendChild(refreshBtn);
+    //         }
+    //     }
+    // });
     </script>
 </body>
 
