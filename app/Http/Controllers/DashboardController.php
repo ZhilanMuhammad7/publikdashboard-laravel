@@ -27,7 +27,10 @@ class DashboardController extends Controller
     public function index()
     {
         // Ambil data pengumuman, agenda, gangguan, dan documentation room
-        $pengumuman = Pengumuman::orderByDesc('tanggal')->limit(2)->get();
+        $pengumuman = Pengumuman::where('tanggal', '>=', now()->startOfDay()) // <-- TAMBAH INI
+            ->orderBy('tanggal', 'asc') // <-- GUE GANTI BIAR URUT
+            ->limit(10) // <-- GUE NAIKIN LIMITNYA (biar marquee-nya isi)
+            ->get();
         $agenda = Agenda::orderByDesc('tanggal')->limit(5)->get();
         $gangguan = Gangguan::orderByDesc('id')->limit(5)->get();
         $documentationRooms = DocumentationRoom::where('aktif', true)
@@ -71,7 +74,7 @@ class DashboardController extends Controller
         // ===============================================
         $todayBookings = RoomBooking::with('room') // Ambil relasi 'room'
             ->where('status', 'approved')
-            // ->whereDate('start_time', $today) // Ambil yg hari ini aja
+            ->where('end_time', '>', now())
             ->orderBy('start_time', 'asc')   // Urutin dari yg paling pagi
             ->limit(4) // Ambil 4 aja biar gak penuh
             ->get();
