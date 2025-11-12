@@ -85,7 +85,7 @@
         border-radius: var(--border-radius);
         box-shadow: var(--card-shadow);
         transition: all 0.3s ease;
-        margin-bottom: 1.5rem;
+        margin-bottom: 0.75rem;
         overflow: hidden;
     }
 
@@ -430,7 +430,16 @@
                         </marquee>
                     </div>
                 </div>
-
+                <div class="card card-custom motivation-box">
+                    <div class="card-content">
+                        <h6 class="card-title"><i class="bi bi-lightbulb"></i> Motivasi Hari Ini</h6>
+                        <p id="motivasi" class="fst-italic mb-0 small-text">
+                            "{{ $motivasi['quote'] ?? 'Semangat bekerja untuk melayani pelanggan!' }}"
+                        </p>
+                        <small class="text-muted d-block text-end mt-1">-
+                            {{ $motivasi['author'] ?? 'PLN UP3 Dumai' }}</small>
+                    </div>
+                </div>
             </div>
 
             <!-- ======== KOLOM TENGAH (SESUAI REQUEST) ======== -->
@@ -484,18 +493,41 @@
                     </div>
                 </div>
 
-                <!-- 2. Motivasi Hari Ini -->
-                <div class="card card-custom motivation-box">
+                <div class="card card-custom">
                     <div class="card-content">
-                        <h6 class="card-title"><i class="bi bi-lightbulb"></i> Motivasi Hari Ini</h6>
-                        <p id="motivasi" class="fst-italic mb-0 small-text">
-                            "{{ $motivasi['quote'] ?? 'Semangat bekerja untuk melayani pelanggan!' }}"
-                        </p>
-                        <small class="text-muted d-block text-end mt-1">-
-                            {{ $motivasi['author'] ?? 'PLN UP3 Dumai' }}</small>
+                        <h6 class="card-title"><i class="bi bi-grid-1x2-fill"></i> Info Tambahan</h6>
+                        <div class="row g-3">
+                            <!-- Kolom Kiri (1 dari 2) -->
+                            <div class="col-6">
+                                <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem;">
+                                    <img src="https://placehold.co/400x200/15677b/FFFFFF?text=Info+Satu"
+                                        class="img-fluid" style="border-radius: 8px; margin-bottom: 0.75rem;">
+                                    <h6 class="card-title"
+                                        style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
+                                        Judul Info Satu
+                                    </h6>
+                                    <p class="x-small-text mb-0" style="font-size: 0.8rem;">
+                                        Deskripsi singkat untuk info pertama.
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Kolom Kanan (2 dari 2) -->
+                            <div class="col-6">
+                                <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem;">
+                                    <img src="https://placehold.co/400x200/179fb7/FFFFFF?text=Info+Dua"
+                                        class="img-fluid" style="border-radius: 8px; margin-bottom: 0.75rem;">
+                                    <h6 class="card-title"
+                                        style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
+                                        Judul Info Dua
+                                    </h6>
+                                    <p class="x-small-text mb-0" style="font-size: 0.8rem;">
+                                        Deskripsi singkat untuk info kedua.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
             </div>
 
             <!-- ======== KOLOM KANAN (SESUAI REQUEST) ======== -->
