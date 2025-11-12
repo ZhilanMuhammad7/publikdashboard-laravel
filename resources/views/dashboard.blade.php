@@ -26,11 +26,8 @@
         background-color: #f8fafc;
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         color: #334155;
-        /* == TAMBAHIN 2 BARIS INI == */
         height: 100vh;
-        /* Kunci tinggi body jadi setinggi layar */
-        overflow: hidden;
-        /* Matiin scrollbar utama halaman */
+        overflow-x: hidden;
     }
 
     /* Navbar Styling */
@@ -39,30 +36,21 @@
         font-size: 1.25rem;
     }
 
-
-
     /* Header Section */
     .welcome-header {
         font-weight: 700;
         color: var(--pln-blue);
         font-size: 2rem;
-        /* Diperbesar dari 1.75rem */
     }
 
     .welcome-subtitle {
         font-size: 1.05rem;
-        /* Diperbesar dari 0.95rem */
         max-width: 800px;
     }
 
     #currentDateTime {
-        /* background: var(--pln-gradient); */
-        -webkit-background-clip: text;
-        background-clip: text;
-        /* -webkit-text-fill-color: transparent; */
         font-weight: 600;
         font-size: 1rem;
-        /* Disesuaikan */
     }
 
     /* Marquee */
@@ -111,7 +99,6 @@
         color: var(--pln-blue);
         margin-bottom: 1rem;
         font-size: 1.1rem;
-        /* Diperbesar dari 1rem */
     }
 
     .card-title i {
@@ -123,6 +110,8 @@
     .room-image {
         border-radius: 8px;
         transition: transform 0.3s ease;
+        max-width: 100%;
+        height: auto;
     }
 
     .room-image:hover {
@@ -156,16 +145,14 @@
 
     /* Statistics */
     .stat-number {
-        font-size: 2rem;
-        /* Diperbesar dari 1.5rem */
+        font-size: 1.5rem;
         font-weight: 700;
         color: var(--pln-blue);
         line-height: 1.2;
     }
 
     .stat-label {
-        font-size: 0.9rem;
-        /* Diperbesar dari 0.75rem */
+        font-size: 0.8rem;
         color: #64748b;
         margin-top: 4px;
     }
@@ -187,6 +174,7 @@
     .documentation-card .carousel-item img {
         object-fit: cover;
         height: 100%;
+        width: 100%;
     }
 
     .carousel-caption {
@@ -229,6 +217,7 @@
     .table {
         font-size: 0.8rem;
         margin-bottom: 0;
+        width: 100%;
     }
 
     .table thead th {
@@ -237,9 +226,7 @@
         font-weight: 600;
         border-bottom: 1px solid #e2e8f0;
         padding: 0.75rem 0.5rem;
-        /* Padding disesuaikan */
         font-size: 0.9rem;
-        /* Font diperbesar */
     }
 
     .table tbody td {
@@ -264,13 +251,11 @@
 
     /* Text Sizes */
     .small-text {
-        font-size: 1rem;
-        /* Diperbesar dari 0.85rem */
+        font-size: 0.9rem;
     }
 
     .x-small-text {
-        font-size: 0.9rem;
-        /* Diperbesar dari 0.75rem */
+        font-size: 0.8rem;
     }
 
     /* Responsive adjustments */
@@ -286,6 +271,80 @@
         .card-content {
             padding: 1rem;
         }
+
+        .stat-number {
+            font-size: 1.2rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+        }
+
+        .room-image {
+            max-width: 80px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .welcome-header {
+            font-size: 1.25rem;
+        }
+
+        .card-content {
+            padding: 0.75rem;
+        }
+
+        .stat-number {
+            font-size: 1rem;
+        }
+
+        .card-title {
+            font-size: 0.9rem;
+        }
+
+        .room-image {
+            max-width: 60px;
+        }
+
+        .table-responsive-sm {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .marquee-container {
+            height: 200px !important;
+        }
+
+        .documentation-card .carousel-item {
+            height: 150px;
+        }
+    }
+
+    /* Mobile-first responsive table */
+    .table-responsive-sm {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    /* Custom responsive marquee */
+    .marquee-container {
+        height: 300px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Responsive image */
+    .img-fluid-custom {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Stack columns on mobile */
+    @media (max-width: 768px) {
+        .col-stack-mobile {
+            margin-bottom: 1rem;
+        }
     }
     </style>
 </head>
@@ -295,13 +354,12 @@
     <nav class="navbar navbar-expand-lg navbar-dark" style="background: var(--pln-gradient)">
         <div class="container-fluid">
             <a class="navbar-brand d-flex align-items-center" href="#">
-                <img src="{{ asset('assets/images/Logo_PLN.png') }}" alt="Logo PLN" height="50" class="me-2"
+                <img src="{{ asset('assets/images/Logo_PLN.png') }}" alt="Logo PLN" height="40" class="me-2"
                     style="object-fit: contain;">
                 <span class="fw-bold">PLN UP3 Dumai</span>
             </a>
 
             <div class="d-flex align-items-center">
-
                 <div id="currentDateTime" class="text-white fw-bold me-3"></div>
 
                 <div class="dropdown">
@@ -333,21 +391,17 @@
         </div>
     </nav>
 
-    <main class="container-fluid p-4">
-
-
-
+    <main class="container-fluid p-3 p-md-4">
         <div class="row">
-            <!-- ======== KOLOM KIRI (SESUAI REQUEST) ======== -->
-            <div class="col-lg-3 col-md-6 order-lg-1 order-md-1 order-sm-2">
-
+            <!-- ======== KOLOM KIRI ======== -->
+            <div class="col-lg-3 col-md-6 col-stack-mobile">
                 <!-- 1. Ruangan Rapat -->
-                <div class="card card-custom">
+                <div class="card card-custom mb-3">
                     <div class="card-content">
                         <h6 class="card-title justify-content-center"><i class="bi bi-building"></i> Ruangan Rapat</h6>
-                        <div class="d-flex justify-content-around align-items-center">
+                        <div class="d-flex justify-content-around align-items-center flex-wrap">
                             @foreach($roomAvailability as $availability)
-                            <div class="text-center">
+                            <div class="text-center mb-2 mx-1">
                                 @php
                                 $room = $availability['room'];
                                 $roomName = $room->name;
@@ -383,11 +437,10 @@
                                 @endphp
 
                                 <img src="https://placehold.co/100x45/{{ $color }}/FFFFFF?text={{ urlencode($roomName) }}"
-                                    class="room-image" alt="{{ $roomName }}">
+                                    class="room-image img-fluid-custom" alt="{{ $roomName }}">
                                 <small class="d-block x-small-text mt-1">{{ $roomName }}</small>
                                 <small class="d-block x-small-text fw-bold"
                                     style="color: #{{ $color }}">{{ $statusText }}</small>
-
                             </div>
                             @endforeach
                         </div>
@@ -397,47 +450,44 @@
                 <!-- 2. Penggunaan Ruang Rapat -->
                 <div class="card card-custom">
                     <div class="card-content">
-                        <!-- Ganti icon & judul -->
-                        <h6 class="card-title"><i class="bi bi-calendar-check"></i> Penggunaan Ruang Rapat
-                        </h6>
-                        <marquee behavior="scroll" direction="up" scrollamount="2" style="height: 300px;"
-                            onmouseover="this.stop();" onmouseout="this.start();">
-                            @forelse($todayBookings as $booking)
-                            <div class="announcement-highlight d-flex align-items-center mb-2">
-                                <div class="flex-grow-1">
-                                    <!-- Tampilkan info booking -->
-                                    <p class="mb-0 fw-bold small-text">{{ $booking->title }}
-                                        ({{ $booking->room->name }})
-                                    </p>
-                                    <small class="text-muted x-small-text">
-                                        <i class="bi bi-calendar-fill"></i>
-                                        {{ $booking->start_time->locale('id')->translatedFormat('d M Y') }} |
-                                        <i class="bi bi-clock-fill"></i>
-                                        {{ $booking->start_time->format('H:i') }} -
-                                        {{ $booking->end_time->format('H:i') }}
-                                        | <br><i class="bi bi-person-fill"></i> {{ $booking->booked_by }}
-                                    </small>
+                        <h6 class="card-title"><i class="bi bi-calendar-check"></i> Penggunaan Ruang Rapat</h6>
+                        <div class="marquee-container">
+                            <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
+                                onmouseover="this.stop();" onmouseout="this.start();">
+                                @forelse($todayBookings as $booking)
+                                <div class="announcement-highlight d-flex align-items-center mb-2">
+                                    <div class="flex-grow-1">
+                                        <p class="mb-0 fw-bold small-text">{{ $booking->title }}
+                                            ({{ $booking->room->name }})
+                                        </p>
+                                        <small class="text-muted x-small-text">
+                                            <i class="bi bi-calendar-fill"></i>
+                                            {{ $booking->start_time->locale('id')->translatedFormat('d M Y') }} |
+                                            <i class="bi bi-clock-fill"></i>
+                                            {{ $booking->start_time->format('H:i') }} -
+                                            {{ $booking->end_time->format('H:i') }}
+                                            | <br><i class="bi bi-person-fill"></i> {{ $booking->booked_by }}
+                                        </small>
+                                    </div>
                                 </div>
-                            </div>
-                            @empty
-                            <!-- Kalo gak ada booking hari ini -->
-                            <div class="announcement-highlight d-flex align-items-center mb-2">
-                                <div class="flex-grow-1">
-                                    <p class="mb-0 small-text">Tidak ada ruangan yang digunakan hari ini.</p>
+                                @empty
+                                <div class="announcement-highlight d-flex align-items-center mb-2">
+                                    <div class="flex-grow-1">
+                                        <p class="mb-0 small-text">Tidak ada ruangan yang digunakan hari ini.</p>
+                                    </div>
+                                    <i class="bi bi-calendar-x-fill fs-5 text-muted"></i>
                                 </div>
-                                <i class="bi bi-calendar-x-fill fs-5 text-muted"></i>
-                            </div>
-                            @endforelse
-                        </marquee>
+                                @endforelse
+                            </marquee>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- ======== KOLOM TENGAH (SESUAI REQUEST) ======== -->
-            <div class="col-lg-6 col-md-6 order-lg-2 order-md-2 order-sm-1">
-
+            <!-- ======== KOLOM TENGAH ======== -->
+            <div class="col-lg-6 col-md-6 col-stack-mobile">
                 <!-- 1. Dokumentasi Kegiatan -->
-                <div class="card card-custom documentation-card">
+                <div class="card card-custom documentation-card mb-3">
                     <div class="card-content" style="min-height: 320px;">
                         <h6 class="card-title"><i class="bi bi-images"></i> Dokumentasi Kegiatan</h6>
                         <div id="carouselRuanganHero" class="carousel slide" data-bs-ride="carousel"
@@ -445,7 +495,7 @@
                             <div class="carousel-inner">
                                 @forelse($documentationRooms as $index => $room)
                                 <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
-                                    <img src="{{ $room->gambar_url }}" class="d-block w-100"
+                                    <img src="{{ $room->gambar_url }}" class="d-block w-100 img-fluid-custom"
                                         alt="{{ $room->nama_ruang }}">
                                     <div class="carousel-caption d-none d-md-block text-start">
                                         <h5 class="mb-1">{{ $room->nama_ruang }}</h5>
@@ -489,10 +539,11 @@
                         <h6 class="card-title"><i class="bi bi-grid-1x2-fill"></i> Info Tambahan</h6>
                         <div class="row g-3">
                             <!-- Kolom Kiri (1 dari 2) -->
-                            <div class="col-6">
+                            <div class="col-md-6 col-12">
                                 <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem;">
                                     <img src="https://placehold.co/400x200/15677b/FFFFFF?text=Info+Satu"
-                                        class="img-fluid" style="border-radius: 8px; margin-bottom: 0.75rem;">
+                                        class="img-fluid img-fluid-custom"
+                                        style="border-radius: 8px; margin-bottom: 0.75rem;">
                                     <h6 class="card-title"
                                         style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
                                         Judul Info Satu
@@ -503,10 +554,11 @@
                                 </div>
                             </div>
                             <!-- Kolom Kanan (2 dari 2) -->
-                            <div class="col-6">
+                            <div class="col-md-6 col-12">
                                 <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem;">
                                     <img src="https://placehold.co/400x200/179fb7/FFFFFF?text=Info+Dua"
-                                        class="img-fluid" style="border-radius: 8px; margin-bottom: 0.75rem;">
+                                        class="img-fluid img-fluid-custom"
+                                        style="border-radius: 8px; margin-bottom: 0.75rem;">
                                     <h6 class="card-title"
                                         style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
                                         Judul Info Dua
@@ -521,11 +573,10 @@
                 </div>
             </div>
 
-            <!-- ======== KOLOM KANAN (SESUAI REQUEST) ======== -->
-            <div class="col-lg-3 col-md-12 order-lg-3 order-md-3 order-sm-3">
-
+            <!-- ======== KOLOM KANAN ======== -->
+            <div class="col-lg-3 col-md-12 col-stack-mobile">
                 <!-- 1. Cuaca (PINDAHAN DARI HEADER) -->
-                <div class="card card-custom mb-2 card-weather">
+                <div class="card card-custom mb-3 card-weather">
                     <div class="card-content">
                         <div class="d-flex align-items-center">
                             <div class="weather-icon mb-0 me-3">
@@ -556,23 +607,23 @@
                 </div>
 
                 <!-- 2. Statistik -->
-                <div class="card card-custom">
+                <div class="card card-custom mb-3">
                     <div class="card-content">
                         <h6 class="card-title justify-content-center"><i class="bi bi-bar-chart"></i> Statistik</h6>
                         <div class="row text-center">
-                            <div class="col-3">
+                            <div class="col-6 col-sm-3 mb-2">
                                 <div class="stat-number">{{ $total_pengumuman ?? 0 }}</div>
                                 <div class="stat-label">Pengumuman</div>
                             </div>
-                            <div class="col-3">
+                            <div class="col-6 col-sm-3 mb-2">
                                 <div class="stat-number">{{ $total_agenda ?? 0 }}</div>
                                 <div class="stat-label">Agenda</div>
                             </div>
-                            <div class="col-3">
+                            <div class="col-6 col-sm-3 mb-2">
                                 <div class="stat-number">{{ $total_gangguan ?? 0 }}</div>
                                 <div class="stat-label">Gangguan</div>
                             </div>
-                            <div class="col-3">
+                            <div class="col-6 col-sm-3 mb-2">
                                 <div class="stat-number">{{ $total_karyawan ?? 0 }}</div>
                                 <div class="stat-label">Karyawan</div>
                             </div>
@@ -585,43 +636,69 @@
                     <div class="card-content">
                         <h6 class="card-title"><i class="bi bi-megaphone"></i> Daftar Pengumuman</h6>
 
-                        <table class="table table-sm table-bordered mb-0">
-                            <thead class="small-text">
-                                <tr>
-                                    <th width="20%">Tanggal</th>
-                                    <th width="25%">Judul</th>
-                                    <th width="55%">Isi</th>
-                                </tr>
-                            </thead>
-                        </table>
-
-                        <marquee behavior="scroll" direction="up" scrollamount="2" style="height: 300px;"
-                            onmouseover="this.stop();" onmouseout="this.start();">
-
-                            <table class="table table-sm table-striped table-bordered mb-0">
-                                <tbody>
-                                    @forelse($pengumuman as $row)
+                        <div class="table-responsive-sm">
+                            <table class="table table-sm table-bordered mb-0 d-none d-md-table">
+                                <thead class="small-text">
                                     <tr>
-                                        <td class="x-small-text" width="20%">
-                                            {{ \Carbon\Carbon::parse($row->tanggal)->locale('id')->translatedFormat('d M Y') }}
-                                        </td>
-                                        <td class="x-small-text" width="25%">{{ $row->judul }}</td>
-                                        <td class="x-small-text text-justify" width="55%">{{ $row->isi }}</td>
+                                        <th width="20%">Tanggal</th>
+                                        <th width="25%">Judul</th>
+                                        <th width="55%">Isi</th>
                                     </tr>
-                                    @empty
-                                    <tr>
-                                        <td colspan="3" class="text-center x-small-text">Belum ada data pengumuman</td>
-                                    </tr>
-                                    @endforelse
-                                </tbody>
+                                </thead>
                             </table>
-                        </marquee>
+                        </div>
+
+                        <div class="marquee-container">
+                            <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
+                                onmouseover="this.stop();" onmouseout="this.start();">
+                                <!-- Desktop view (table) -->
+                                <div class="d-none d-md-block">
+                                    <table class="table table-sm table-striped table-bordered mb-0">
+                                        <tbody>
+                                            @forelse($pengumuman as $row)
+                                            <tr>
+                                                <td class="x-small-text" width="20%">
+                                                    {{ \Carbon\Carbon::parse($row->tanggal)->locale('id')->translatedFormat('d M Y') }}
+                                                </td>
+                                                <td class="x-small-text" width="25%">{{ $row->judul }}</td>
+                                                <td class="x-small-text text-justify" width="55%">{{ $row->isi }}</td>
+                                            </tr>
+                                            @empty
+                                            <tr>
+                                                <td colspan="3" class="text-center x-small-text">Belum ada data
+                                                    pengumuman</td>
+                                            </tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- Mobile view (cards) -->
+                                <div class="d-md-none">
+                                    @forelse($pengumuman as $row)
+                                    <div class="announcement-highlight mb-2">
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <small class="fw-bold">{{ $row->judul }}</small>
+                                            <small class="text-muted">
+                                                {{ \Carbon\Carbon::parse($row->tanggal)->locale('id')->translatedFormat('d M Y') }}
+                                            </small>
+                                        </div>
+                                        <p class="mb-0 x-small-text">{{ $row->isi }}</p>
+                                    </div>
+                                    @empty
+                                    <div class="announcement-highlight text-center">
+                                        <p class="mb-0 x-small-text">Belum ada data pengumuman</p>
+                                    </div>
+                                    @endforelse
+                                </div>
+                            </marquee>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-
     </main>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
     // Update current date and time
@@ -669,25 +746,25 @@
     // Update motivation every 30 seconds
     setInterval(updateMotivation, 30 * 1000);
 
-    // Add refresh button to motivation box
-    // document.addEventListener('DOMContentLoaded', function() {
-    //     const motivationBox = document.querySelector('.motivation-box .card-content');
-    //     if (motivationBox) {
-    //         const refreshBtn = document.createElement('button');
-    //         refreshBtn.innerHTML = '<i class="bi bi-arrow-clockwise"></i>';
-    //         refreshBtn.className = 'btn btn-sm btn-outline-secondary float-end';
-    //         refreshBtn.style.cssText = 'font-size: 0.7rem; padding: 0.1rem 0.3rem; margin-top: -5px;';
-    //         refreshBtn.onclick = function(e) {
-    //             e.preventDefault();
-    //             updateMotivation();
-    //         };
+    // Adjust marquee height based on screen size
+    function adjustMarqueeHeight() {
+        const marqueeContainers = document.querySelectorAll('.marquee-container');
+        const screenHeight = window.innerHeight;
 
-    //         const titleElement = motivationBox.querySelector('.card-title');
-    //         if (titleElement) {
-    //             titleElement.appendChild(refreshBtn);
-    //         }
-    //     }
-    // });
+        marqueeContainers.forEach(container => {
+            if (screenHeight < 768) {
+                container.style.height = '200px';
+            } else {
+                container.style.height = '300px';
+            }
+        });
+    }
+
+    // Adjust on load and resize
+    window.addEventListener('load', adjustMarqueeHeight);
+    window.addEventListener('resize', adjustMarqueeHeight);
+
+    // Auto refresh page after 60 seconds
     setTimeout(() => {
         location.reload();
     }, 60000);
