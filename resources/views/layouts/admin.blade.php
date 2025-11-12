@@ -248,7 +248,7 @@
             </li>
             <li>
                 <a href="{{ route('admin.statistics.index') }}">
-                    <i class="fas fa-calendar-check"></i> Statistic
+                    <i class="fas fa-chart-area"></i> Statistic
                 </a>
             </li>
             <li>
