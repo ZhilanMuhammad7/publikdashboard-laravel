@@ -398,7 +398,7 @@
                 <!-- 1. Ruangan Rapat -->
                 <div class="card card-custom mb-3">
                     <div class="card-content">
-                        <h6 class="card-title justify-content-center"><i class="bi bi-building"></i> Ruangan Rapat</h6>
+                        <h6 class="card-title justify-content-center"><i class="bi bi-door-open"></i> Ruangan Rapat</h6>
                         <div class="d-flex justify-content-around align-items-center flex-wrap">
                             @foreach($roomAvailability as $availability)
                             <div class="text-center mb-2 mx-1">
