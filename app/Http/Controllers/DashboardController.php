@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\DocumentationRoom;
 use App\Models\Room;
 use App\Models\RoomBooking;
+use App\Models\StatisticOverride;
 use App\Services\MotivationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
@@ -121,6 +122,31 @@ class DashboardController extends Controller
         $nama_jaringan = $network['ssid'] ?? 'Tidak diketahui';
         $kualitas = $network['kualitas'] ?? 'Buruk';
         $ping_ms = $network['ping_ms'] ?? 0;
+
+        $statSettings = StatisticOverride::all()->keyBy('key');
+
+        // 2. Hitung total (otomatis)
+        $auto_pengumuman = Pengumuman::count();
+        $auto_agenda = Agenda::count();
+        $auto_gangguan = Gangguan::where('status', '!=', 'Selesai')->count();
+        $auto_karyawan = User::count();
+
+        // 3. Tentukan nilai final (cek override)
+        $total_pengumuman = $statSettings['total_pengumuman']->is_active
+            ? $statSettings['total_pengumuman']->override_value
+            : $auto_pengumuman;
+
+        $total_agenda = $statSettings['total_agenda']->is_active
+            ? $statSettings['total_agenda']->override_value
+            : $auto_agenda;
+
+        $total_gangguan = $statSettings['total_gangguan']->is_active
+            ? $statSettings['total_gangguan']->override_value
+            : $auto_gangguan;
+
+        $total_karyawan = $statSettings['total_karyawan']->is_active
+            ? $statSettings['total_karyawan']->override_value
+            : $auto_karyawan;
 
         return view('dashboard', compact(
             'pengumuman',

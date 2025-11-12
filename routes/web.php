@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\GangguanController;
 use App\Http\Controllers\Admin\StatusController;
 use App\Http\Controllers\Admin\DocumentationRoomController;
 use App\Http\Controllers\Admin\RoomBookingController;
+use App\Http\Controllers\Admin\StatisticSettingController;
 use App\Http\Controllers\PublicRoomBookingController;
 
 // Public routes
@@ -54,4 +55,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('room-bookings/history', [RoomBookingController::class, 'history'])->name('room-bookings.history');
     Route::put('room-bookings/{roomBooking}/approve', [RoomBookingController::class, 'approve'])->name('room-bookings.approve');
     Route::put('room-bookings/{roomBooking}/reject', [RoomBookingController::class, 'reject'])->name('room-bookings.reject');
+
+    //statistics
+    Route::get('statistics', [StatisticSettingController::class, 'index'])->name('statistics.index');
+    Route::put('statistics', [StatisticSettingController::class, 'update'])->name('statistics.update');
 });
