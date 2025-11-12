@@ -539,35 +539,38 @@
                         <h6 class="card-title"><i class="bi bi-grid-1x2-fill"></i> Info Tambahan</h6>
                         <div class="row g-3">
                             <!-- Kolom Kiri (1 dari 2) -->
+                            @forelse($additionalInfos as $info)
                             <div class="col-md-6 col-12">
-                                <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem;">
-                                    <img src="https://placehold.co/400x200/15677b/FFFFFF?text=Info+Satu"
-                                        class="img-fluid img-fluid-custom"
-                                        style="border-radius: 8px; margin-bottom: 0.75rem;">
-                                    <h6 class="card-title"
-                                        style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
-                                        Judul Info Satu
-                                    </h6>
-                                    <p class="x-small-text mb-0" style="font-size: 0.8rem;">
-                                        Deskripsi singkat untuk info pertama.
-                                    </p>
+                                <div
+                                    style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem; height: 100%;">
+
+                                    <!-- Cek kalo ada link -->
+                                    <a href="{{ $info->link_url ?? '#' }}" target="_blank" rel="noopener noreferrer"
+                                        style="text-decoration: none; {{ $info->link_url ? '' : 'pointer-events: none;' }}">
+
+                                        <!-- Pastiin path gambarnya bener -->
+                                        <img src="{{ asset('storage/' . $info->image_url) }}"
+                                            onerror="this.src='https://placehold.co/400x200/15677b/FFFFFF?text=Error'"
+                                            class="img-fluid img-fluid-custom"
+                                            style="border-radius: 8px; margin-bottom: 0.75rem; width: 100%; aspect-ratio: 16/9; object-fit: cover;">
+
+                                        <h6 class="card-title"
+                                            style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
+                                            {{ $info->title }}
+                                        </h6>
+
+                                        <p class="x-small-text mb-0" style="font-size: 0.8rem; color: #475569;">
+                                            {{ $info->description }}
+                                        </p>
+                                    </a>
                                 </div>
                             </div>
-                            <!-- Kolom Kanan (2 dari 2) -->
-                            <div class="col-md-6 col-12">
-                                <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem;">
-                                    <img src="https://placehold.co/400x200/179fb7/FFFFFF?text=Info+Dua"
-                                        class="img-fluid img-fluid-custom"
-                                        style="border-radius: 8px; margin-bottom: 0.75rem;">
-                                    <h6 class="card-title"
-                                        style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
-                                        Judul Info Dua
-                                    </h6>
-                                    <p class="x-small-text mb-0" style="font-size: 0.8rem;">
-                                        Deskripsi singkat untuk info kedua.
-                                    </p>
-                                </div>
+                            @empty
+                            <!-- Kalo gak ada info sama sekali -->
+                            <div class="col-12">
+                                <p class="text-center text-muted x-small-text">Belum ada info tambahan saat ini.</p>
                             </div>
+                            @endforelse
                         </div>
                     </div>
                 </div>

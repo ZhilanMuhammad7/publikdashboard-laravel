@@ -242,6 +242,11 @@
                 </a>
             </li>
             <li>
+                <a href="{{ route('admin.additional-infos.index') }}">
+                    <i class="fas fa-images"></i> Kelola Gambar Info
+                </a>
+            </li>
+            <li>
                 <a href="{{ route('admin.room-bookings.index') }}">
                     <i class="fas fa-calendar-check"></i> Peminjaman Ruangan
                 </a>

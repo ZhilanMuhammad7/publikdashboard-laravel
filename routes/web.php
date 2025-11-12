@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdditionalInfoController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Admin\AdminController;
@@ -59,4 +60,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     //statistics
     Route::get('statistics', [StatisticSettingController::class, 'index'])->name('statistics.index');
     Route::put('statistics', [StatisticSettingController::class, 'update'])->name('statistics.update');
+
+    //additional info
+    Route::resource('additional-infos', AdditionalInfoController::class);
 });

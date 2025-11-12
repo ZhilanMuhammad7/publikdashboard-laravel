@@ -11,6 +11,7 @@ use App\Models\Room;
 use App\Models\RoomBooking;
 use App\Models\StatisticOverride;
 use App\Services\MotivationService;
+use App\Models\AdditionalInfo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 
@@ -59,6 +60,11 @@ class DashboardController extends Controller
                 'next_booking' => $currentBookings->firstWhere('start_time', '>', $now)
             ];
         });
+
+        $additionalInfos = AdditionalInfo::where('is_active', true)
+            ->latest() // Ambil yang paling baru
+            ->take(2)  // Ambil 2 aja
+            ->get();
 
         // ===============================================
         // == TAMBAHAN: Ambil data booking untuk card dashboard ==
@@ -166,7 +172,8 @@ class DashboardController extends Controller
             'motivasi',
             'documentationRooms',
             'roomAvailability',
-            'todayBookings' // <-- TAMBAHIN INI BIAR KE-OPER
+            'todayBookings',
+            'additionalInfos'
         ));
     }
 
