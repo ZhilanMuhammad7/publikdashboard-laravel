@@ -368,7 +368,7 @@
                                 // Logic 3: Cek status 'available' (Tersedia)
                                 } elseif ($room->status === 'available') {
                                 if ($isBooked) {
-                                $statusText = 'Dipakai';
+                                $statusText = 'Tutup';
                                 $color = 'DC3545'; // Merah (Danger)
                                 } else {
                                 $statusText = 'Tersedia';

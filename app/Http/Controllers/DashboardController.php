@@ -41,10 +41,8 @@ class DashboardController extends Controller
         $roomAvailability = $rooms->map(function ($room) use ($today, $tomorrow) {
             $currentBookings = RoomBooking::where('room_id', $room->id)
                 ->where('status', 'approved')
-                ->where(function ($query) use ($today, $tomorrow) {
-                    $query->whereBetween('start_time', [$today, $tomorrow])
-                        ->orWhereBetween('end_time', [$today, $tomorrow]);
-                })
+                ->where('start_time', '<', $tomorrow) // Mulai sebelum jam 00:00 besok
+                ->where('end_time', '>', $today)     // Selesai setelah jam 00:00 hari ini
                 ->orderBy('start_time')
                 ->get();
 
