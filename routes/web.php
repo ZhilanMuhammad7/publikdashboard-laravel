@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\GangguanController;
 use App\Http\Controllers\Admin\StatusController;
 use App\Http\Controllers\Admin\DocumentationRoomController;
 use App\Http\Controllers\Admin\RoomBookingController;
+use App\Http\Controllers\Admin\RoomManagementController;
 use App\Http\Controllers\Admin\StatisticSettingController;
 use App\Http\Controllers\PublicRoomBookingController;
 
@@ -63,4 +64,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
     //additional info
     Route::resource('additional-infos', AdditionalInfoController::class);
+
+    //ruang rapat
+    Route::get('rooms', [RoomManagementController::class, 'index'])->name('rooms.index');
+    Route::put('rooms/{id}/status', [RoomManagementController::class, 'updateStatus'])->name('rooms.updateStatus');
 });
