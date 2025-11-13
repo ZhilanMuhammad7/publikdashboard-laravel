@@ -405,6 +405,7 @@
                     <div class="card-content">
                         <h6 class="card-title justify-content-center"><i class="bi bi-door-open"></i> Ruangan Rapat</h6>
                         <div class="d-flex justify-content-around align-items-center flex-wrap">
+
                             @foreach($roomAvailability as $availability)
                             <div class="text-center mb-2 mx-1">
                                 @php
@@ -412,30 +413,24 @@
                                 $roomName = $room->name;
                                 $isBooked = $availability['is_currently_booked'];
 
-                                $color = '';
-                                $statusText = '';
-
-                                // Logic 1: Cek status 'closed' (Tutup)
+                                $currentBooking=$availability['current_booking']; $color='' ; $statusText='' ;
                                 if ($room->status === 'closed') {
                                 $statusText = 'Tutup';
-                                $color = 'DC3545'; // Abu-abu (Secondary)
+                                $color = 'DC3545';
 
-                                // Logic 2: Cek status 'maintenance' (Perbaikan)
                                 } elseif ($room->status === 'maintenance') {
                                 $statusText = 'Perbaikan';
-                                $color = 'f59e0b'; // Oranye (Warning)
+                                $color = 'f59e0b';
 
-                                // Logic 3: Cek status 'available' (Tersedia)
                                 } elseif ($room->status === 'available') {
-                                if ($isBooked) {
+                                if ($isBooked && $currentBooking) {
                                 $statusText = 'Tutup';
-                                $color = 'DC3545'; // Merah (Danger)
+                                $color = 'DC3545';
                                 } else {
                                 $statusText = 'Tersedia';
-                                $color = '28A745'; // Hijau (Success)
+                                $color = '28A745';
                                 }
                                 } else {
-                                // Fallback kalo ada status aneh
                                 $statusText = ucfirst($room->status);
                                 $color = '6c757d';
                                 }
@@ -443,11 +438,23 @@
 
                                 <img src="https://placehold.co/100x45/{{ $color }}/FFFFFF?text={{ urlencode($roomName) }}"
                                     class="room-image img-fluid-custom" alt="{{ $roomName }}">
-                                <small class="d-block x-small-text mt-1">{{ $roomName }}</small>
+
+                                @if($isBooked && $currentBooking)
+                                <small class="d-block x-small-text mt-1 fw-bold" style="min-height: 1.2em;">
+                                    {{ $currentBooking->title }}
+                                </small>
+                                @else
+                                <small class="d-block x-small-text mt-1" style="min-height: 1.2em;">
+                                    {{ $roomName }}
+                                </small>
+                                @endif
+
                                 <small class="d-block x-small-text fw-bold"
                                     style="color: #{{ $color }}">{{ $statusText }}</small>
+
                             </div>
                             @endforeach
+
                         </div>
                     </div>
                 </div>

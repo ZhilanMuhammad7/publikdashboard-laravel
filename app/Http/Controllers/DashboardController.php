@@ -53,13 +53,15 @@ class DashboardController extends Controller
                 ->get();
 
             $now = now();
-            $isCurrentlyBooked = $currentBookings->contains(function ($booking) use ($now) {
+            $currentBooking = $currentBookings->first(function ($booking) use ($now) {
                 return $now->between($booking->start_time, $booking->end_time);
             });
+            $isCurrentlyBooked = $currentBooking !== null;
 
             return [
                 'room' => $room,
                 'is_currently_booked' => $isCurrentlyBooked,
+                'current_booking' => $currentBooking,
                 'bookings' => $currentBookings,
                 'next_booking' => $currentBookings->firstWhere('start_time', '>', $now)
             ];
