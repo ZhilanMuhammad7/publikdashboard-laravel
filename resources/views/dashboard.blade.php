@@ -564,21 +564,46 @@
                     <div class="card-content">
                         <h6 class="card-title"><i class="bi bi-grid-1x2-fill"></i> Info Tambahan</h6>
                         <div class="row g-3">
-                            <!-- Kolom Kiri (1 dari 2) -->
                             @forelse($additionalInfos as $info)
                             <div class="col-md-6 col-12">
                                 <div
                                     style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem; height: 100%;">
 
-                                    <!-- Cek kalo ada link -->
+                                    <div id="infoCarousel{{ $info->id }}" class="carousel slide" data-bs-ride="carousel"
+                                        data-bs-interval="3000">
+                                        <div class="carousel-inner"
+                                            style="border-radius: 8px; margin-bottom: 0.75rem; aspect-ratio: 16/9; overflow: hidden; background: #eee;">
+
+                                            @forelse($info->images as $index => $image)
+                                            <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
+                                                <img src="{{ $image->image_url }}" class="d-block w-100"
+                                                    style="aspect-ratio: 16/9; object-fit: cover;"
+                                                    onerror="this.src='https://placehold.co/400x200/15677b/FFFFFF?text=Error'"
+                                                    alt="Info Image">
+                                            </div>
+                                            @empty
+                                            <div class="carousel-item active">
+                                                <img src="https://placehold.co/400x200/15677b/FFFFFF?text=No+Image"
+                                                    class="d-block w-100" style="aspect-ratio: 16/9; object-fit: cover;"
+                                                    alt="No Image">
+                                            </div>
+                                            @endforelse
+                                        </div>
+
+                                        @if($info->images->count() > 1)
+                                        <button class="carousel-control-prev" type="button"
+                                            data-bs-target="#infoCarousel{{ $info->id }}" data-bs-slide="prev">
+                                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        </button>
+                                        <button class="carousel-control-next" type="button"
+                                            data-bs-target="#infoCarousel{{ $info->id }}" data-bs-slide="next">
+                                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        </button>
+                                        @endif
+                                    </div>
+
                                     <a href="{{ $info->link_url ?? '#' }}" target="_blank" rel="noopener noreferrer"
                                         style="text-decoration: none; {{ $info->link_url ? '' : 'pointer-events: none;' }}">
-
-                                        <!-- Pastiin path gambarnya bener -->
-                                        <img src="{{ asset('storage/' . $info->image_url) }}"
-                                            onerror="this.src='https://placehold.co/400x200/15677b/FFFFFF?text=Error'"
-                                            class="img-fluid img-fluid-custom"
-                                            style="border-radius: 8px; margin-bottom: 0.75rem; width: 100%; aspect-ratio: 16/9; object-fit: cover;">
 
                                         <h6 class="card-title"
                                             style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
@@ -591,7 +616,6 @@
                                 </div>
                             </div>
                             @empty
-                            <!-- Kalo gak ada info sama sekali -->
                             <div class="col-12">
                                 <p class="text-center text-muted x-small-text">Belum ada info tambahan saat ini.</p>
                             </div>
@@ -641,19 +665,19 @@
                         <div class="row text-center">
                             <div class="col-6 col-sm-3 mb-2">
                                 <div class="stat-number">{{ $total_pengumuman ?? 0 }}</div>
-                                <div class="stat-label">Pengumuman</div>
+                                <div class="stat-label">TAD</div>
                             </div>
                             <div class="col-6 col-sm-3 mb-2">
                                 <div class="stat-number">{{ $total_agenda ?? 0 }}</div>
-                                <div class="stat-label">Agenda</div>
+                                <div class="stat-label">CS</div>
                             </div>
                             <div class="col-6 col-sm-3 mb-2">
                                 <div class="stat-number">{{ $total_gangguan ?? 0 }}</div>
-                                <div class="stat-label">Gangguan</div>
+                                <div class="stat-label">Securrity</div>
                             </div>
                             <div class="col-6 col-sm-3 mb-2">
                                 <div class="stat-number">{{ $total_karyawan ?? 0 }}</div>
-                                <div class="stat-label">Karyawan</div>
+                                <div class="stat-label">Pegawai</div>
                             </div>
                         </div>
                     </div>

@@ -35,8 +35,13 @@
                         @forelse ($infos as $info)
                         <tr>
                             <td>
-                                <img src="{{ asset('storage/' . $info->image_url) }}" alt="{{ $info->title }}"
-                                    width="100" class="img-thumbnail">
+                                @if($info->images->isNotEmpty())
+                                <img src="{{ $info->images->first()->image_url }}" alt="{{ $info->title }}" width="100"
+                                    class="img-thumbnail" style="object-fit: cover; height: 75px;">
+                                @else
+                                <img src="https://placehold.co/100x75/eee/ccc?text=No+Img" alt="No Image" width="100"
+                                    class="img-thumbnail">
+                                @endif
                             </td>
                             <td>{{ $info->title }}</td>
                             <td>{{ Str::limit($info->description, 100) }}</td>

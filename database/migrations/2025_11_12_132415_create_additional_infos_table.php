@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('description');
-            $table->string('image_url'); // Ini buat nyimpen path/nama file gambar
             $table->string('link_url')->nullable(); // URL kalo info-nya di-klik
             $table->boolean('is_active')->default(true);
             $table->timestamps();

@@ -64,9 +64,10 @@ class DashboardController extends Controller
             ];
         });
 
-        $additionalInfos = AdditionalInfo::where('is_active', true)
-            ->latest() // Ambil yang paling baru
-            ->take(2)  // Ambil 2 aja
+        $additionalInfos = AdditionalInfo::with('images') // <-- TAMBAH INI
+            ->where('is_active', true)
+            ->latest()
+            ->take(2)
             ->get();
 
         // ===============================================

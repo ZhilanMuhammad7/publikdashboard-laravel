@@ -12,19 +12,19 @@ class StatisticOverrideSeeder extends Seeder
     {
         StatisticOverride::updateOrCreate(
             ['key' => 'total_pengumuman'],
-            ['label' => 'Total Pengumuman']
+            ['label' => 'Total TAD']
         );
         StatisticOverride::updateOrCreate(
             ['key' => 'total_agenda'],
-            ['label' => 'Total Agenda']
+            ['label' => 'Total CS']
         );
         StatisticOverride::updateOrCreate(
             ['key' => 'total_gangguan'],
-            ['label' => 'Total Gangguan (Aktif)']
+            ['label' => 'Total Secirity']
         );
         StatisticOverride::updateOrCreate(
             ['key' => 'total_karyawan'],
-            ['label' => 'Total Karyawan']
+            ['label' => 'Total Pegawai']
         );
     }
 }

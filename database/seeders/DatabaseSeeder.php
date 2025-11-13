@@ -20,5 +20,6 @@ class DatabaseSeeder extends Seeder
         //     'password' => bcrypt('password'),
         // ]);
         $this->call(StatisticOverrideSeeder::class);
+        $this->call(AdminUserSeeder::class);
     }
 }
