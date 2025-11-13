@@ -20,6 +20,8 @@
 
         html {
             height: 100vh;
+            overflow: hidden;
+            /* <-- TAMBAH INI (biar dobel-kunci) */
         }
 
         body {
@@ -27,7 +29,8 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: #334155;
             height: 100vh;
-            overflow-x: hidden;
+            overflow: hidden;
+            /* <-- GANTI JADI INI */
         }
 
         /* Navbar Styling */
