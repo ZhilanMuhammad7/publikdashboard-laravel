@@ -34,7 +34,7 @@
                         <label for="gambar" class="form-label">Upload Media (Gambar/Video)</label>
                         <input type="file" class="form-control @error('gambar') is-invalid @enderror" id="gambar"
                             name="gambar" required accept="image/*,video/*"> <small class="form-text text-muted">
-                            Pilih file (JPG, PNG, WEBP, MP4, WEBM, maks 20MB)
+                            Pilih file (JPG, PNG, WEBP, MP4, WEBM, maks 50MB)
                         </small>
                         @error('gambar')
                         <div class="invalid-feedback">{{ $message }}</div>

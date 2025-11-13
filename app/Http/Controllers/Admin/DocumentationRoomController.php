@@ -37,7 +37,7 @@ class DocumentationRoomController extends Controller
             'deskripsi' => 'nullable|string|max:500',
             // 'gambar' -> ganti jadi 'media_file' biar jelas (tapi di form tetep 'gambar' gapapa)
             // Naikkin limitnya buat video, misal 20MB (20480 KB)
-            'gambar' => 'required|file|mimes:jpeg,png,jpg,webp,mp4,webm,ogg|max:50480',
+            'gambar' => 'required|file|mimes:jpeg,png,jpg,webp,mp4,webm,ogg,mpeg|max:50480',
             'urutan' => 'required|integer|min:0',
             'aktif' => 'nullable'
         ]);
