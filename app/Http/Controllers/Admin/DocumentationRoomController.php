@@ -96,7 +96,7 @@ class DocumentationRoomController extends Controller
             'nama_ruang' => 'required|string|max:255',
             'deskripsi' => 'nullable|string|max:500',
             // 'gambar' jadi nullable & tambahin mimes video
-            'gambar' => 'nullable|file|mimes:jpeg,png,jpg,webp,mp4,webm,ogg|max:20480',
+            'gambar' => 'nullable|file|mimes:jpeg,png,jpg,webp,mp4,webm,ogg|max:50480',
             'urutan' => 'required|integer|min:0',
             'aktif' => 'nullable'
         ]);
