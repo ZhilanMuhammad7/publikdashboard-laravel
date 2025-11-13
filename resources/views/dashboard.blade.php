@@ -166,7 +166,7 @@
 
         /* Carousel */
         .documentation-card .carousel-item {
-            height: 400px;
+            height: 350px;
             border-radius: 8px;
             overflow: hidden;
         }
@@ -554,7 +554,7 @@
             <div class="col-lg-6 col-md-6 col-stack-mobile">
                 <!-- 1. Dokumentasi Kegiatan -->
                 <div class="card card-custom documentation-card mb-3">
-                    <div class="card-content" style="min-height: 450px;">
+                    <div class="card-content">
                         <div id="carouselRuanganHero" class="carousel">
                             <div class="carousel-inner">
                                 @forelse($documentationRooms as $index => $room)
@@ -562,7 +562,7 @@
 
                                     @if($room->media_type == 'video')
                                     <video class="d-block w-100"
-                                        style="object-fit: cover; height: 400px; border-radius: 8px;" autoplay loop
+                                        style="object-fit: cover; height: 350px; border-radius: 8px;" autoplay loop
                                         muted playsinline src="{{ $room->gambar_url }}">
                                         Browser Anda tidak support video.
                                     </video>
