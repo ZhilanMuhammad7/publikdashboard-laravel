@@ -74,7 +74,8 @@ class DashboardController extends Controller
         // ===============================================
         $todayBookings = RoomBooking::with('room') // Ambil relasi 'room'
             ->where('status', 'approved')
-            ->where('end_time', '>', now())
+            ->where('end_time', '>', now()) // 1. Tunjukin yang emang belum selesai
+            ->where('start_time', '>=', now()->startOfDay()) // 2. TAMBAH INI: Yang mulainya HARI INI (dari jam 00:00) atau nanti
             ->orderBy('start_time', 'asc')   // Urutin dari yg paling pagi
             ->limit(4) // Ambil 4 aja biar gak penuh
             ->get();
