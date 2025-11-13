@@ -353,7 +353,9 @@
 </head>
 
 <body>
-
+    <audio id="background-music" src="{{ asset('assets/audio/music.mp3') }}" loop autoplay muted>
+        Browser lo gak support audio.
+    </audio>
     <nav class="navbar navbar-expand-lg navbar-dark" style="background: var(--pln-gradient)">
         <div class="container-fluid">
             <a class="navbar-brand d-flex align-items-center" href="#">
@@ -837,6 +839,17 @@
         setTimeout(() => {
             location.reload();
         }, 300000);
+
+        document.body.addEventListener('click', () => {
+            const music = document.getElementById('background-music');
+            if (music && music.muted) {
+                music.muted = false;
+                // Coba paksa play() lagi buat jaga-jaga
+                music.play().catch(e => console.error("Audio play failed:", e));
+            }
+        }, {
+            once: true
+        });
     </script>
 </body>
 
