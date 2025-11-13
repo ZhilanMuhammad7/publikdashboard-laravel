@@ -558,12 +558,9 @@
                                             style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
                                             {{ $info->title }}
                                         </h6>
-                                        <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
-                                            onmouseover="this.stop();" onmouseout="this.start();">
-                                            <p class="x-small-text mb-0" style="font-size: 0.8rem; color: #475569;">
-                                                {{ $info->description }}
-                                            </p>
-                                        </marquee>
+                                        <p class="x-small-text mb-0" style="font-size: 0.8rem; color: #475569;">
+                                            {{ $info->description }}
+                                        </p>
                                     </a>
                                 </div>
                             </div>
