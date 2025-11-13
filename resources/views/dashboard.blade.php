@@ -698,6 +698,10 @@
                         <h6 class="card-title justify-content-center"><i class="bi bi-bar-chart"></i> Statistik</h6>
                         <div class="row text-center">
                             <div class="col-6 col-sm-3 mb-2">
+                                <div class="stat-number">{{ $total_karyawan ?? 0 }}</div>
+                                <div class="stat-label">Pegawai</div>
+                            </div>
+                            <div class="col-6 col-sm-3 mb-2">
                                 <div class="stat-number">{{ $total_pengumuman ?? 0 }}</div>
                                 <div class="stat-label">TAD</div>
                             </div>
@@ -708,10 +712,6 @@
                             <div class="col-6 col-sm-3 mb-2">
                                 <div class="stat-number">{{ $total_gangguan ?? 0 }}</div>
                                 <div class="stat-label">Securrity</div>
-                            </div>
-                            <div class="col-6 col-sm-3 mb-2">
-                                <div class="stat-number">{{ $total_karyawan ?? 0 }}</div>
-                                <div class="stat-label">Pegawai</div>
                             </div>
                         </div>
                     </div>
