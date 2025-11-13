@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\DocumentationRoomController;
 use App\Http\Controllers\Admin\RoomBookingController;
 use App\Http\Controllers\Admin\RoomManagementController;
 use App\Http\Controllers\Admin\StatisticSettingController;
+use App\Http\Controllers\Admin\WellbeingController;
 use App\Http\Controllers\PublicRoomBookingController;
 
 // Public routes
@@ -68,4 +69,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     //ruang rapat
     Route::get('rooms', [RoomManagementController::class, 'index'])->name('rooms.index');
     Route::put('rooms/{id}/status', [RoomManagementController::class, 'updateStatus'])->name('rooms.updateStatus');
+
+    //wellbeing
+    Route::resource('wellbeings', WellbeingController::class);
 });

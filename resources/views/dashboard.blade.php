@@ -448,11 +448,11 @@
                 </div>
 
                 <!-- 2. Penggunaan Ruang Rapat -->
-                <div class="card card-custom">
+                <div class="card card-custom h-25">
                     <div class="card-content">
                         <h6 class="card-title"><i class="bi bi-calendar-check"></i> Rapat yang Akan Datang</h6>
                         <div class="marquee-container">
-                            <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
+                            <marquee behavior="scroll" direction="up" scrollamount="2" class="h-50"
                                 onmouseover="this.stop();" onmouseout="this.start();">
                                 @forelse($todayBookings as $booking)
                                 <div class="announcement-highlight d-flex align-items-center mb-2">
@@ -485,35 +485,66 @@
 
                 <div class="card card-custom">
                     <div class="card-content">
-                        <h6 class="card-title"><i class="bi bi-calendar-check"></i> Wellbeing</h6>
-                        <div class="marquee-container">
-                            <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
-                                onmouseover="this.stop();" onmouseout="this.start();">
-                                @forelse($todayBookings as $booking)
-                                <div class="announcement-highlight d-flex align-items-center mb-2">
-                                    <div class="flex-grow-1">
-                                        <p class="mb-0 fw-bold small-text">{{ $booking->title }}
-                                            ({{ $booking->room->name }})
+                        <h6 class="card-title"><i class="bi bi-heart-pulse-fill"></i> Wellbeing</h6>
+
+                        <div class="row g-3">
+                            @forelse($wellbeings as $wellbeing) <div class="col-12">
+                                <div
+                                    style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem; height: 100%;">
+
+                                    <div id="wellbeingCarousel{{ $wellbeing->id }}" class="carousel slide"
+                                        data-bs-ride="carousel" data-bs-interval="3500">
+                                        <div class="carousel-inner"
+                                            style="border-radius: 8px; margin-bottom: 0.75rem; aspect-ratio: 16/9; overflow: hidden; background: #eee;">
+
+                                            @forelse($wellbeing->images as $index => $image) <div
+                                                class="carousel-item {{ $index == 0 ? 'active' : '' }}">
+                                                <img src="{{ $image->image_url }}" class="d-block w-100"
+                                                    style="aspect-ratio: 16/9; object-fit: cover;"
+                                                    onerror="this.src='https://placehold.co/400x200/15677b/FFFFFF?text=Error'"
+                                                    alt="Wellbeing Image">
+                                            </div>
+                                            @empty
+                                            <div class="carousel-item active">
+                                                <img src="https://placehold.co/400x200/15677b/FFFFFF?text=No+Image"
+                                                    class="d-block w-100" style="aspect-ratio: 16/9; object-fit: cover;"
+                                                    alt="No Image">
+                                            </div>
+                                            @endforelse
+                                        </div>
+
+                                        @if($wellbeing->images->count() > 1) <button class="carousel-control-prev"
+                                            type="button" data-bs-target="#wellbeingCarousel{{ $wellbeing->id }}"
+                                            data-bs-slide="prev">
+                                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        </button>
+                                        <button class="carousel-control-next" type="button"
+                                            data-bs-target="#wellbeingCarousel{{ $wellbeing->id }}"
+                                            data-bs-slide="next">
+                                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        </button>
+                                        @endif
+                                    </div>
+
+                                    <a href="{{ $wellbeing->link_url ?? '#' }}" target="_blank"
+                                        rel="noopener noreferrer"
+                                        style="text-decoration: none; {{ $wellbeing->link_url ? '' : 'pointer-events: none;' }}">
+
+                                        <h6 class="card-title"
+                                            style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
+                                            {{ $wellbeing->title }}
+                                        </h6>
+                                        <p class="x-small-text mb-0" style="font-size: 0.8rem; color: #475569;">
+                                            {{ $wellbeing->description }}
                                         </p>
-                                        <small class="text-muted x-small-text">
-                                            <i class="bi bi-calendar-fill"></i>
-                                            {{ $booking->start_time->locale('id')->translatedFormat('d M Y') }} |
-                                            <i class="bi bi-clock-fill"></i>
-                                            {{ $booking->start_time->format('H:i') }} -
-                                            {{ $booking->end_time->format('H:i') }}
-                                            | <br><i class="bi bi-person-fill"></i> {{ $booking->booked_by }}
-                                        </small>
-                                    </div>
+                                    </a>
                                 </div>
-                                @empty
-                                <div class="announcement-highlight d-flex align-items-center mb-2">
-                                    <div class="flex-grow-1">
-                                        <p class="mb-0 small-text">Tidak ada ruangan yang digunakan hari ini.</p>
-                                    </div>
-                                    <i class="bi bi-calendar-x-fill fs-5 text-muted"></i>
-                                </div>
-                                @endforelse
-                            </marquee>
+                            </div>
+                            @empty
+                            <div class="col-12">
+                                <p class="text-center text-muted x-small-text">Belum ada info wellbeing saat ini.</p>
+                            </div>
+                            @endforelse
                         </div>
                     </div>
                 </div>
@@ -687,19 +718,6 @@
                 <div class="card card-custom">
                     <div class="card-content">
                         <h6 class="card-title"><i class="bi bi-megaphone"></i> Daftar Pengumuman</h6>
-
-                        <div class="table-responsive-sm">
-                            <table class="table table-sm table-bordered mb-0 d-none d-md-table">
-                                <thead class="small-text">
-                                    <tr>
-                                        <th width="20%">Tanggal</th>
-                                        <th width="25%">Judul</th>
-                                        <th width="55%">Isi</th>
-                                    </tr>
-                                </thead>
-                            </table>
-                        </div>
-
                         <div class="marquee-container">
                             <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
                                 onmouseover="this.stop();" onmouseout="this.start();">
@@ -709,10 +727,6 @@
                                         <tbody>
                                             @forelse($pengumuman as $row)
                                             <tr>
-                                                <td class="x-small-text" width="20%">
-                                                    {{ \Carbon\Carbon::parse($row->tanggal)->locale('id')->translatedFormat('d M Y') }}
-                                                </td>
-                                                <td class="x-small-text" width="25%">{{ $row->judul }}</td>
                                                 <td class="x-small-text text-justify" width="55%">{{ $row->isi }}</td>
                                             </tr>
                                             @empty

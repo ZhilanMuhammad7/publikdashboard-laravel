@@ -12,6 +12,7 @@ use App\Models\RoomBooking;
 use App\Models\StatisticOverride;
 use App\Services\MotivationService;
 use App\Models\AdditionalInfo;
+use App\Models\Wellbeing;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 
@@ -68,6 +69,12 @@ class DashboardController extends Controller
             ->where('is_active', true)
             ->latest()
             ->take(2)
+            ->get();
+
+        $wellbeings = Wellbeing::with('images')
+            ->where('is_active', true)
+            ->latest()
+            ->take(2) // Ambil 2 juga, atau sesuaikan
             ->get();
 
         // ===============================================
@@ -178,7 +185,8 @@ class DashboardController extends Controller
             'documentationRooms',
             'roomAvailability',
             'todayBookings',
-            'additionalInfos'
+            'additionalInfos',
+            'wellbeings'
         ));
     }
 
