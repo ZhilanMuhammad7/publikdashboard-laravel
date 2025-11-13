@@ -12,9 +12,9 @@
             </div>
             <div class="card-body">
                 @if(session('success'))
-                    <div class="alert alert-success">
-                        {{ session('success') }}
-                    </div>
+                <div class="alert alert-success">
+                    {{ session('success') }}
+                </div>
                 @endif
 
                 <div class="table-responsive">
@@ -37,8 +37,14 @@
                                 <td>{{ $room->nama_ruang }}</td>
                                 <td>{{ Str::limit($room->deskripsi, 50) }}</td>
                                 <td>
-                                    <img src="{{ $room->gambar_url }}" alt="{{ $room->nama_ruang }}" 
-                                         style="width: 80px; height: 60px; object-fit: cover; border-radius: 4px;">
+                                    @if($room->media_type == 'video')
+                                    <video src="{{ $room->gambar_url }}"
+                                        style="width: 80px; height: 60px; object-fit: cover; border-radius: 4px;" muted
+                                        loop></video>
+                                    @else
+                                    <img src="{{ $room->gambar_url }}" alt="{{ $room->nama_ruang }}"
+                                        style="width: 80px; height: 60px; object-fit: cover; border-radius: 4px;">
+                                    @endif
                                 </td>
                                 <td>{{ $room->urutan }}</td>
                                 <td>
@@ -48,16 +54,16 @@
                                 </td>
                                 <td>
                                     <div class="btn-group">
-                                        <a href="{{ route('admin.documentation-rooms.edit', $room->id) }}" 
-                                           class="btn btn-sm btn-warning">
+                                        <a href="{{ route('admin.documentation-rooms.edit', $room->id) }}"
+                                            class="btn btn-sm btn-warning">
                                             <i class="fas fa-edit"></i>
                                         </a>
-                                        <form action="{{ route('admin.documentation-rooms.destroy', $room->id) }}" 
-                                              method="POST" class="d-inline">
+                                        <form action="{{ route('admin.documentation-rooms.destroy', $room->id) }}"
+                                            method="POST" class="d-inline">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-danger" 
-                                                    onclick="return confirm('Apakah Anda yakin ingin menghapus?')">
+                                            <button type="submit" class="btn btn-sm btn-danger"
+                                                onclick="return confirm('Apakah Anda yakin ingin menghapus?')">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </form>

@@ -31,25 +31,35 @@ class DocumentationRoomController extends Controller
      */
     public function store(Request $request)
     {
+        // GANTI VALIDASI INI
         $validated = $request->validate([
             'nama_ruang' => 'required|string|max:255',
             'deskripsi' => 'nullable|string|max:500',
-            'gambar' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048', // Ganti 'gambar_url' jadi 'gambar'
+            // 'gambar' -> ganti jadi 'media_file' biar jelas (tapi di form tetep 'gambar' gapapa)
+            // Naikkin limitnya buat video, misal 20MB (20480 KB)
+            'gambar' => 'required|file|mimes:jpeg,png,jpg,webp,mp4,webm,ogg|max:20480',
             'urutan' => 'required|integer|min:0',
-            'aktif' => 'nullable' // Ganti ke nullable biar gampang di-handle
+            'aktif' => 'nullable'
         ]);
 
         $data = $validated;
         $data['aktif'] = $request->boolean('aktif');
 
+        // GANTI LOGIC UPLOAD INI
         if ($request->hasFile('gambar')) {
-            // Simpan file ke 'storage/app/public/documentation-rooms'
-            // $path akan berisi 'documentation-rooms/namafile.jpg'
-            $path = $request->file('gambar')->store('documentation-rooms', 'public');
-            $data['gambar_url'] = $path; // Simpan path-nya ke 'gambar_url' di DB
+            $file = $request->file('gambar');
+            $mime = $file->getMimeType();
+
+            // Deteksi tipe file
+            $type = str_starts_with($mime, 'image/') ? 'image' : 'video';
+
+            $path = $file->store('documentation-rooms', 'public');
+
+            $data['gambar_url'] = $path; // <-- Nama kolom DB lo
+            $data['media_type'] = $type; // <-- Kolom BARU
         }
 
-        unset($data['gambar']);
+        unset($data['gambar']); // 'gambar' itu nama input, gak perlu ke DB
 
         DocumentationRoom::create($data);
 
@@ -81,10 +91,12 @@ class DocumentationRoomController extends Controller
     {
         $room = DocumentationRoom::findOrFail($id);
 
+        // GANTI VALIDASI INI
         $validated = $request->validate([
             'nama_ruang' => 'required|string|max:255',
             'deskripsi' => 'nullable|string|max:500',
-            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048', // 'gambar' jadi nullable (gak wajib)
+            // 'gambar' jadi nullable & tambahin mimes video
+            'gambar' => 'nullable|file|mimes:jpeg,png,jpg,webp,mp4,webm,ogg|max:20480',
             'urutan' => 'required|integer|min:0',
             'aktif' => 'nullable'
         ]);
@@ -92,15 +104,22 @@ class DocumentationRoomController extends Controller
         $data = $validated;
         $data['aktif'] = $request->boolean('aktif');
 
+        // GANTI LOGIC UPLOAD INI
         if ($request->hasFile('gambar')) {
             // 1. Hapus file lama (kalo ada)
             if ($room->gambar_url && Storage::disk('public')->exists($room->gambar_url)) {
                 Storage::disk('public')->delete($room->gambar_url);
             }
 
-            // 2. Upload file baru
-            $path = $request->file('gambar')->store('documentation-rooms', 'public');
-            $data['gambar_url'] = $path; // Update path di data
+            // 2. Upload file baru & deteksi tipe
+            $file = $request->file('gambar');
+            $mime = $file->getMimeType();
+            $type = str_starts_with($mime, 'image/') ? 'image' : 'video';
+
+            $path = $file->store('documentation-rooms', 'public');
+
+            $data['gambar_url'] = $path; // Update path
+            $data['media_type'] = $type; // Update type
         }
 
         unset($data['gambar']);

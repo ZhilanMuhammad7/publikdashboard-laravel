@@ -31,11 +31,10 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="gambar" class="form-label">Upload Gambar</label>
+                        <label for="gambar" class="form-label">Upload Media (Gambar/Video)</label>
                         <input type="file" class="form-control @error('gambar') is-invalid @enderror" id="gambar"
-                            name="gambar" required accept="image/*">
-                        <small class="form-text text-muted">
-                            Pilih file gambar (JPG, PNG, WEBP, maks 2MB)
+                            name="gambar" required accept="image/*,video/*"> <small class="form-text text-muted">
+                            Pilih file (JPG, PNG, WEBP, MP4, WEBM, maks 20MB)
                         </small>
                         @error('gambar')
                         <div class="invalid-feedback">{{ $message }}</div>

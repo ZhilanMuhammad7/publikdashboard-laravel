@@ -11,6 +11,7 @@ class DocumentationRoom extends Model
         'nama_ruang',
         'deskripsi',
         'gambar_url',
+        'media_type',
         'urutan',
         'aktif'
     ];

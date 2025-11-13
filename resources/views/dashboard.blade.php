@@ -525,13 +525,23 @@
                 <div class="card card-custom documentation-card mb-3">
                     <div class="card-content" style="min-height: 320px;">
                         <h6 class="card-title"><i class="bi bi-images"></i> Dokumentasi Kegiatan</h6>
-                        <div id="carouselRuanganHero" class="carousel slide" data-bs-ride="carousel"
-                            data-bs-interval="3000">
+
+                        <div id="carouselRuanganHero" class="carousel">
                             <div class="carousel-inner">
                                 @forelse($documentationRooms as $index => $room)
                                 <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
+
+                                    @if($room->media_type == 'video')
+                                    <video class="d-block w-100"
+                                        style="object-fit: cover; height: 280px; border-radius: 8px;" autoplay loop
+                                        muted playsinline src="{{ $room->gambar_url }}">
+                                        Browser Anda tidak support video.
+                                    </video>
+                                    @else
                                     <img src="{{ $room->gambar_url }}" class="d-block w-100 img-fluid-custom"
                                         alt="{{ $room->nama_ruang }}">
+                                    @endif
+
                                     <div class="carousel-caption d-none d-md-block text-start">
                                         <h5 class="mb-1">{{ $room->nama_ruang }}</h5>
                                         @if($room->deskripsi)
@@ -549,22 +559,6 @@
                                 @endforelse
                             </div>
 
-                            @if($documentationRooms->count() > 1)
-                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselRuanganHero"
-                                data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon"></span>
-                            </button>
-                            <button class="carousel-control-next" type="button" data-bs-target="#carouselRuanganHero"
-                                data-bs-slide="next">
-                                <span class="carousel-control-next-icon"></span>
-                            </button>
-                            <div class="carousel-indicators">
-                                @foreach($documentationRooms as $i => $room)
-                                <button type="button" data-bs-target="#carouselRuanganHero" data-bs-slide-to="{{ $i }}"
-                                    class="{{ $i===0?'active':'' }}"></button>
-                                @endforeach
-                            </div>
-                            @endif
                         </div>
                     </div>
                 </div>

@@ -31,11 +31,10 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="gambar" class="form-label">Upload Gambar (Ganti)</label>
+                        <label for="gambar" class="form-label">Upload Media (Ganti)</label>
                         <input type="file" class="form-control @error('gambar') is-invalid @enderror" id="gambar"
-                            name="gambar" accept="image/*">
-                        <small class="form-text text-muted">
-                            Kosongkan jika tidak ingin mengganti gambar.
+                            name="gambar" accept="image/*,video/*"> <small class="form-text text-muted">
+                            Kosongkan jika tidak ingin mengganti. (Maks 20MB)
                         </small>
                         @error('gambar')
                         <div class="invalid-feedback">{{ $message }}</div>
@@ -43,10 +42,15 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Gambar Saat Ini:</label>
+                        <label class="form-label">Media Saat Ini:</label>
                         <div>
+                            @if($room->media_type == 'video')
+                            <video src="{{ $room->gambar_url }}" alt="{{ $room->nama_ruang }}" class="img-thumbnail"
+                                width="300" controls loop muted></video>
+                            @else
                             <img src="{{ $room->gambar_url }}" alt="{{ $room->nama_ruang }}" class="img-thumbnail"
                                 width="300">
+                            @endif
                         </div>
                     </div>
                     <div class="mb-3">
