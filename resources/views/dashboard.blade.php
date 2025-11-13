@@ -450,7 +450,7 @@
                 <!-- 2. Penggunaan Ruang Rapat -->
                 <div class="card card-custom">
                     <div class="card-content">
-                        <h6 class="card-title"><i class="bi bi-calendar-check"></i> Penggunaan Ruang Rapat</h6>
+                        <h6 class="card-title"><i class="bi bi-calendar-check"></i> Rapat yang Akan Datang</h6>
                         <div class="marquee-container">
                             <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
                                 onmouseover="this.stop();" onmouseout="this.start();">
