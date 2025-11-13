@@ -482,6 +482,41 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="card card-custom">
+                    <div class="card-content">
+                        <h6 class="card-title"><i class="bi bi-calendar-check"></i> Wellbeing</h6>
+                        <div class="marquee-container">
+                            <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
+                                onmouseover="this.stop();" onmouseout="this.start();">
+                                @forelse($todayBookings as $booking)
+                                <div class="announcement-highlight d-flex align-items-center mb-2">
+                                    <div class="flex-grow-1">
+                                        <p class="mb-0 fw-bold small-text">{{ $booking->title }}
+                                            ({{ $booking->room->name }})
+                                        </p>
+                                        <small class="text-muted x-small-text">
+                                            <i class="bi bi-calendar-fill"></i>
+                                            {{ $booking->start_time->locale('id')->translatedFormat('d M Y') }} |
+                                            <i class="bi bi-clock-fill"></i>
+                                            {{ $booking->start_time->format('H:i') }} -
+                                            {{ $booking->end_time->format('H:i') }}
+                                            | <br><i class="bi bi-person-fill"></i> {{ $booking->booked_by }}
+                                        </small>
+                                    </div>
+                                </div>
+                                @empty
+                                <div class="announcement-highlight d-flex align-items-center mb-2">
+                                    <div class="flex-grow-1">
+                                        <p class="mb-0 small-text">Tidak ada ruangan yang digunakan hari ini.</p>
+                                    </div>
+                                    <i class="bi bi-calendar-x-fill fs-5 text-muted"></i>
+                                </div>
+                                @endforelse
+                            </marquee>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- ======== KOLOM TENGAH ======== -->
