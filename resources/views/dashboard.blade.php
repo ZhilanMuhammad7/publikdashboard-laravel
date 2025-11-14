@@ -9,346 +9,344 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
     <style>
-        :root {
-            --pln-blue: #15677b;
-            --pln-light-blue: #179fb7;
-            --pln-gradient: linear-gradient(135deg, var(--pln-blue) 0%, var(--pln-light-blue) 100%);
-            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            --card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-            --border-radius: 12px;
-        }
+    :root {
+        --pln-blue: #15677b;
+        --pln-light-blue: #179fb7;
+        --pln-gradient: linear-gradient(135deg, var(--pln-blue) 0%, var(--pln-light-blue) 100%);
+        --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        --border-radius: 12px;
+    }
 
-        html {
-            height: 100vh;
-            overflow: hidden;
-            /* <-- TAMBAH INI (biar dobel-kunci) */
-        }
+    html {
+        height: 100vh;
+        overflow: hidden;
+    }
 
-        body {
-            background-color: #f8fafc;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #334155;
-            height: 100vh;
-            overflow: hidden;
-            /* <-- GANTI JADI INI */
-        }
+    body {
+        background-color: #f8fafc;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #334155;
+        height: 100vh;
+        overflow: hidden;
+    }
 
-        /* Navbar Styling */
-        .navbar-brand {
-            font-weight: 700;
-            font-size: 1.25rem;
-        }
+    /* Navbar Styling */
+    .navbar-brand {
+        font-weight: 700;
+        font-size: 1.25rem;
+    }
 
-        /* Header Section */
+    /* Header Section */
+    .welcome-header {
+        font-weight: 700;
+        color: var(--pln-blue);
+        font-size: 2rem;
+    }
+
+    .welcome-subtitle {
+        font-size: 1.05rem;
+        max-width: 800px;
+    }
+
+    #currentDateTime {
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+    /* Marquee */
+    .marquee-text {
+        background: linear-gradient(90deg, #f0f9ff 0%, #e0f2fe 100%);
+        border-left: 4px solid var(--pln-light-blue);
+        border-radius: 4px;
+        padding: 8px 0;
+        margin-bottom: 1.5rem;
+    }
+
+    .marquee-text marquee {
+        color: #0c4a6e;
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+
+    /* Card Styling */
+    .card-custom {
+        border: none;
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+        transition: all 0.3s ease;
+        margin-bottom: 0.75rem;
+        overflow: hidden;
+    }
+
+    .card-custom:hover {
+        box-shadow: var(--card-hover-shadow);
+        transform: translateY(-2px);
+    }
+
+    .card-content {
+        padding: 1.15rem;
+    }
+
+    /* PERUBAHAN: Padding card-content cuaca dikecilin */
+    .card-weather .card-content {
+        padding: 0.75rem 1.25rem;
+    }
+
+    .card-title {
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+        color: var(--pln-blue);
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+    }
+
+    .card-title i {
+        margin-right: 8px;
+        font-size: 1.1rem;
+    }
+
+    /* Room Availability */
+    .room-image {
+        border-radius: 8px;
+        transition: transform 0.3s ease;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .room-image:hover {
+        transform: scale(1.05);
+    }
+
+    /* Network Status */
+    .network-status {
+        padding: 0.5rem 0;
+    }
+
+    .status-indicator {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 6px;
+    }
+
+    .status-online {
+        background-color: #10b981;
+    }
+
+    .status-warning {
+        background-color: #f59e0b;
+    }
+
+    .status-offline {
+        background-color: #ef4444;
+    }
+
+    /* Statistics */
+    .stat-number {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--pln-blue);
+        line-height: 1.2;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: #64748b;
+        margin-top: 4px;
+    }
+
+    /* Weather */
+    .weather-icon i {
+        font-size: 2.5rem;
+        color: #f59e0b;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Carousel */
+    .documentation-card .carousel-item {
+        height: 350px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .documentation-card .carousel-item img {
+        object-fit: cover;
+        height: 100%;
+        width: 100%;
+    }
+
+    .carousel-caption {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 1.5rem 1rem 1rem;
+    }
+
+    .carousel-indicators {
+        bottom: 10px;
+    }
+
+    .carousel-indicators button {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin: 0 4px;
+    }
+
+    /* Motivation Box */
+    .motivation-box {
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f7fa 100%);
+        border-left: 4px solid var(--pln-light-blue);
+    }
+
+    /* Lists and Tables */
+    .list-group-item {
+        border: none;
+        padding: 0.75rem 0.5rem;
+        font-size: 0.85rem;
+        border-bottom: 1px solid #f1f5f9 !important;
+    }
+
+    .list-group-item:last-child {
+        border-bottom: none !important;
+    }
+
+    .table {
+        font-size: 0.8rem;
+        margin-bottom: 0;
+        width: 100%;
+    }
+
+    .table thead th {
+        background-color: #f1f5f9;
+        color: var(--pln-blue);
+        font-weight: 600;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 0.75rem 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .table tbody td {
+        padding: 0.5rem;
+        vertical-align: middle;
+    }
+
+    /* Announcement Highlights */
+    .announcement-highlight {
+        background: #f8fafc;
+        border-radius: 8px;
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+        border-left: 3px solid var(--pln-light-blue);
+    }
+
+    /* Badges */
+    .badge {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.5rem;
+    }
+
+    /* Text Sizes */
+    .small-text {
+        font-size: 0.9rem;
+    }
+
+    .x-small-text {
+        font-size: 0.8rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
         .welcome-header {
-            font-weight: 700;
-            color: var(--pln-blue);
-            font-size: 2rem;
+            font-size: 1.5rem;
         }
 
-        .welcome-subtitle {
-            font-size: 1.05rem;
-            max-width: 800px;
-        }
-
-        #currentDateTime {
-            font-weight: 600;
-            font-size: 1rem;
-        }
-
-        /* Marquee */
-        .marquee-text {
-            background: linear-gradient(90deg, #f0f9ff 0%, #e0f2fe 100%);
-            border-left: 4px solid var(--pln-light-blue);
-            border-radius: 4px;
-            padding: 8px 0;
-            margin-bottom: 1.5rem;
-        }
-
-        .marquee-text marquee {
-            color: #0c4a6e;
-            font-weight: 500;
-            font-size: 0.9rem;
-        }
-
-        /* Card Styling */
-        .card-custom {
-            border: none;
-            border-radius: var(--border-radius);
-            box-shadow: var(--card-shadow);
-            transition: all 0.3s ease;
-            margin-bottom: 0.75rem;
-            overflow: hidden;
-        }
-
-        .card-custom:hover {
-            box-shadow: var(--card-hover-shadow);
-            transform: translateY(-2px);
+        .documentation-card .carousel-item {
+            height: 200px;
         }
 
         .card-content {
-            padding: 1.15rem;
+            padding: 1rem;
         }
 
-        /* PERUBAHAN: Padding card-content cuaca dikecilin */
-        .card-weather .card-content {
-            padding: 0.75rem 1.25rem;
+        .stat-number {
+            font-size: 1.2rem;
         }
 
         .card-title {
-            display: flex;
-            align-items: center;
-            font-weight: 600;
-            color: var(--pln-blue);
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
+            font-size: 1rem;
         }
 
-        .card-title i {
-            margin-right: 8px;
-            font-size: 1.1rem;
-        }
-
-        /* Room Availability */
         .room-image {
-            border-radius: 8px;
-            transition: transform 0.3s ease;
-            max-width: 100%;
-            height: auto;
+            max-width: 80px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .welcome-header {
+            font-size: 1.25rem;
         }
 
-        .room-image:hover {
-            transform: scale(1.05);
-        }
-
-        /* Network Status */
-        .network-status {
-            padding: 0.5rem 0;
-        }
-
-        .status-indicator {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            margin-right: 6px;
-        }
-
-        .status-online {
-            background-color: #10b981;
-        }
-
-        .status-warning {
-            background-color: #f59e0b;
-        }
-
-        .status-offline {
-            background-color: #ef4444;
-        }
-
-        /* Statistics */
-        .stat-number {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--pln-blue);
-            line-height: 1.2;
-        }
-
-        .stat-label {
-            font-size: 0.8rem;
-            color: #64748b;
-            margin-top: 4px;
-        }
-
-        /* Weather */
-        .weather-icon i {
-            font-size: 2.5rem;
-            color: #f59e0b;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Carousel */
-        .documentation-card .carousel-item {
-            height: 350px;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .documentation-card .carousel-item img {
-            object-fit: cover;
-            height: 100%;
-            width: 100%;
-        }
-
-        .carousel-caption {
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 1.5rem 1rem 1rem;
-        }
-
-        .carousel-indicators {
-            bottom: 10px;
-        }
-
-        .carousel-indicators button {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin: 0 4px;
-        }
-
-        /* Motivation Box */
-        .motivation-box {
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f7fa 100%);
-            border-left: 4px solid var(--pln-light-blue);
-        }
-
-        /* Lists and Tables */
-        .list-group-item {
-            border: none;
-            padding: 0.75rem 0.5rem;
-            font-size: 0.85rem;
-            border-bottom: 1px solid #f1f5f9 !important;
-        }
-
-        .list-group-item:last-child {
-            border-bottom: none !important;
-        }
-
-        .table {
-            font-size: 0.8rem;
-            margin-bottom: 0;
-            width: 100%;
-        }
-
-        .table thead th {
-            background-color: #f1f5f9;
-            color: var(--pln-blue);
-            font-weight: 600;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 0.75rem 0.5rem;
-            font-size: 0.9rem;
-        }
-
-        .table tbody td {
-            padding: 0.5rem;
-            vertical-align: middle;
-        }
-
-        /* Announcement Highlights */
-        .announcement-highlight {
-            background: #f8fafc;
-            border-radius: 8px;
+        .card-content {
             padding: 0.75rem;
-            margin-bottom: 1rem;
-            border-left: 3px solid var(--pln-light-blue);
         }
 
-        /* Badges */
-        .badge {
-            font-size: 0.7rem;
-            padding: 0.25rem 0.5rem;
+        .stat-number {
+            font-size: 1rem;
         }
 
-        /* Text Sizes */
-        .small-text {
+        .card-title {
             font-size: 0.9rem;
         }
 
-        .x-small-text {
-            font-size: 0.8rem;
+        .room-image {
+            max-width: 60px;
         }
 
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .welcome-header {
-                font-size: 1.5rem;
-            }
-
-            .documentation-card .carousel-item {
-                height: 200px;
-            }
-
-            .card-content {
-                padding: 1rem;
-            }
-
-            .stat-number {
-                font-size: 1.2rem;
-            }
-
-            .card-title {
-                font-size: 1rem;
-            }
-
-            .room-image {
-                max-width: 80px;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .welcome-header {
-                font-size: 1.25rem;
-            }
-
-            .card-content {
-                padding: 0.75rem;
-            }
-
-            .stat-number {
-                font-size: 1rem;
-            }
-
-            .card-title {
-                font-size: 0.9rem;
-            }
-
-            .room-image {
-                max-width: 60px;
-            }
-
-            .table-responsive-sm {
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-            }
-
-            .marquee-container {
-                height: 200px !important;
-            }
-
-            .documentation-card .carousel-item {
-                height: 150px;
-            }
-        }
-
-        /* Mobile-first responsive table */
         .table-responsive-sm {
-            display: block;
-            width: 100%;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
-        /* Custom responsive marquee */
         .marquee-container {
-            height: 300px;
-            overflow: hidden;
-            position: relative;
+            height: 200px !important;
         }
 
-        /* Responsive image */
-        .img-fluid-custom {
-            max-width: 100%;
-            height: auto;
+        .documentation-card .carousel-item {
+            height: 150px;
         }
+    }
 
-        /* Stack columns on mobile */
-        @media (max-width: 768px) {
-            .col-stack-mobile {
-                margin-bottom: 1rem;
-            }
+    /* Mobile-first responsive table */
+    .table-responsive-sm {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    /* Custom responsive marquee */
+    .marquee-container {
+        height: 300px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Responsive image */
+    .img-fluid-custom {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Stack columns on mobile */
+    @media (max-width: 768px) {
+        .col-stack-mobile {
+            margin-bottom: 1rem;
         }
+    }
     </style>
 </head>
 
@@ -498,65 +496,73 @@
                 <div class="card card-custom">
                     <div class="card-content">
                         <h6 class="card-title"><i class="bi bi-heart-pulse-fill"></i> Wellbeing</h6>
+                        <div class="marquee-container">
+                            <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
+                                onmouseover="this.stop();" onmouseout="this.start();">
+                                <div class="row g-3">
+                                    @forelse($wellbeings as $wellbeing) <div class="col-12">
+                                        <div
+                                            style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem; height: 100%;">
 
-                        <div class="row g-3">
-                            @forelse($wellbeings as $wellbeing) <div class="col-12">
-                                <div
-                                    style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem; height: 100%;">
+                                            <div id="wellbeingCarousel{{ $wellbeing->id }}" class="carousel slide"
+                                                data-bs-ride="carousel" data-bs-interval="3500">
+                                                <div class="carousel-inner"
+                                                    style="border-radius: 8px; margin-bottom: 0.75rem; aspect-ratio: 16/9; overflow: hidden; background: #eee;">
 
-                                    <div id="wellbeingCarousel{{ $wellbeing->id }}" class="carousel slide"
-                                        data-bs-ride="carousel" data-bs-interval="3500">
-                                        <div class="carousel-inner"
-                                            style="border-radius: 8px; margin-bottom: 0.75rem; aspect-ratio: 16/9; overflow: hidden; background: #eee;">
+                                                    @forelse($wellbeing->images as $index => $image) <div
+                                                        class="carousel-item {{ $index == 0 ? 'active' : '' }}">
+                                                        <img src="{{ $image->image_url }}" class="d-block w-100"
+                                                            style="aspect-ratio: 16/9; object-fit: cover;"
+                                                            onerror="this.src='https://placehold.co/400x200/15677b/FFFFFF?text=Error'"
+                                                            alt="Wellbeing Image">
+                                                    </div>
+                                                    @empty
+                                                    <div class="carousel-item active">
+                                                        <img src="https://placehold.co/400x200/15677b/FFFFFF?text=No+Image"
+                                                            class="d-block w-100"
+                                                            style="aspect-ratio: 16/9; object-fit: cover;"
+                                                            alt="No Image">
+                                                    </div>
+                                                    @endforelse
+                                                </div>
 
-                                            @forelse($wellbeing->images as $index => $image) <div
-                                                class="carousel-item {{ $index == 0 ? 'active' : '' }}">
-                                                <img src="{{ $image->image_url }}" class="d-block w-100"
-                                                    style="aspect-ratio: 16/9; object-fit: cover;"
-                                                    onerror="this.src='https://placehold.co/400x200/15677b/FFFFFF?text=Error'"
-                                                    alt="Wellbeing Image">
+                                                @if($wellbeing->images->count() > 1) <button
+                                                    class="carousel-control-prev" type="button"
+                                                    data-bs-target="#wellbeingCarousel{{ $wellbeing->id }}"
+                                                    data-bs-slide="prev">
+                                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                                </button>
+                                                <button class="carousel-control-next" type="button"
+                                                    data-bs-target="#wellbeingCarousel{{ $wellbeing->id }}"
+                                                    data-bs-slide="next">
+                                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                                </button>
+                                                @endif
                                             </div>
-                                            @empty
-                                            <div class="carousel-item active">
-                                                <img src="https://placehold.co/400x200/15677b/FFFFFF?text=No+Image"
-                                                    class="d-block w-100" style="aspect-ratio: 16/9; object-fit: cover;"
-                                                    alt="No Image">
-                                            </div>
-                                            @endforelse
+
+                                            <a href="{{ $wellbeing->link_url ?? '#' }}" target="_blank"
+                                                rel="noopener noreferrer"
+                                                style="text-decoration: none; {{ $wellbeing->link_url ? '' : 'pointer-events: none;' }}">
+
+                                                <h6 class="card-title"
+                                                    style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
+                                                    {{ $wellbeing->title }}
+                                                </h6>
+                                                <p class="x-small-text mb-0" style="font-size: 0.8rem; color: #475569;">
+                                                    {{ $wellbeing->description }}
+                                                </p>
+                                            </a>
                                         </div>
-
-                                        @if($wellbeing->images->count() > 1) <button class="carousel-control-prev"
-                                            type="button" data-bs-target="#wellbeingCarousel{{ $wellbeing->id }}"
-                                            data-bs-slide="prev">
-                                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                        </button>
-                                        <button class="carousel-control-next" type="button"
-                                            data-bs-target="#wellbeingCarousel{{ $wellbeing->id }}"
-                                            data-bs-slide="next">
-                                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                        </button>
-                                        @endif
                                     </div>
-
-                                    <a href="{{ $wellbeing->link_url ?? '#' }}" target="_blank"
-                                        rel="noopener noreferrer"
-                                        style="text-decoration: none; {{ $wellbeing->link_url ? '' : 'pointer-events: none;' }}">
-
-                                        <h6 class="card-title"
-                                            style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
-                                            {{ $wellbeing->title }}
-                                        </h6>
-                                        <p class="x-small-text mb-0" style="font-size: 0.8rem; color: #475569;">
-                                            {{ $wellbeing->description }}
+                                    @empty
+                                    <div class="col-12">
+                                        <p class="text-center text-muted x-small-text">Belum ada info wellbeing saat
+                                            ini.
                                         </p>
-                                    </a>
+                                    </div>
+                                    @endforelse
                                 </div>
-                            </div>
-                            @empty
-                            <div class="col-12">
-                                <p class="text-center text-muted x-small-text">Belum ada info wellbeing saat ini.</p>
-                            </div>
-                            @endforelse
+                            </marquee>
                         </div>
                     </div>
                 </div>
@@ -779,84 +785,84 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Update current date and time
-        function updateDateTime() {
-            const now = new Date();
-            const options = {
-                weekday: 'long',
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit'
-            };
-            document.getElementById('currentDateTime').textContent = now.toLocaleDateString('id-ID', options);
-        }
+    // Update current date and time
+    function updateDateTime() {
+        const now = new Date();
+        const options = {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        };
+        document.getElementById('currentDateTime').textContent = now.toLocaleDateString('id-ID', options);
+    }
 
-        // Update date time immediately and then every second
-        updateDateTime();
-        setInterval(updateDateTime, 1000);
+    // Update date time immediately and then every second
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
 
-        // Function to update motivation
-        function updateMotivation() {
-            console.log('Memperbarui motivasi...');
-            fetch('{{ route("motivation.quote") }}?t=' + Date.now())
-                .then(response => {
-                    console.log('Response received:', response);
-                    return response.json();
-                })
-                .then(data => {
-                    console.log('Data motivasi:', data);
-                    if (data.quote) {
-                        document.getElementById('motivasi').innerHTML = `"${data.quote}"`;
-                        const authorElement = document.querySelector('#motivasi').nextElementSibling;
-                        if (authorElement) {
-                            authorElement.textContent = `- ${data.author || 'PLN UP3 Dumai'}`;
-                        }
+    // Function to update motivation
+    function updateMotivation() {
+        console.log('Memperbarui motivasi...');
+        fetch('{{ route("motivation.quote") }}?t=' + Date.now())
+            .then(response => {
+                console.log('Response received:', response);
+                return response.json();
+            })
+            .then(data => {
+                console.log('Data motivasi:', data);
+                if (data.quote) {
+                    document.getElementById('motivasi').innerHTML = `"${data.quote}"`;
+                    const authorElement = document.querySelector('#motivasi').nextElementSibling;
+                    if (authorElement) {
+                        authorElement.textContent = `- ${data.author || 'PLN UP3 Dumai'}`;
                     }
-                })
-                .catch(error => {
-                    console.error('Gagal memperbarui motivasi:', error);
-                });
-        }
-
-        // Update motivation every 30 seconds
-        setInterval(updateMotivation, 30 * 1000);
-
-        // Adjust marquee height based on screen size
-        function adjustMarqueeHeight() {
-            const marqueeContainers = document.querySelectorAll('.marquee-container');
-            const screenHeight = window.innerHeight;
-
-            marqueeContainers.forEach(container => {
-                if (screenHeight < 768) {
-                    container.style.height = '200px';
-                } else {
-                    container.style.height = '300px';
                 }
+            })
+            .catch(error => {
+                console.error('Gagal memperbarui motivasi:', error);
             });
-        }
+    }
 
-        // Adjust on load and resize
-        window.addEventListener('load', adjustMarqueeHeight);
-        window.addEventListener('resize', adjustMarqueeHeight);
+    // Update motivation every 30 seconds
+    setInterval(updateMotivation, 30 * 1000);
 
-        // Auto refresh page after 60 seconds
-        setTimeout(() => {
-            location.reload();
-        }, 300000);
+    // Adjust marquee height based on screen size
+    function adjustMarqueeHeight() {
+        const marqueeContainers = document.querySelectorAll('.marquee-container');
+        const screenHeight = window.innerHeight;
 
-        document.body.addEventListener('click', () => {
-            const music = document.getElementById('background-music');
-            if (music && music.muted) {
-                music.muted = false;
-                // Coba paksa play() lagi buat jaga-jaga
-                music.play().catch(e => console.error("Audio play failed:", e));
+        marqueeContainers.forEach(container => {
+            if (screenHeight < 768) {
+                container.style.height = '200px';
+            } else {
+                container.style.height = '300px';
             }
-        }, {
-            once: true
         });
+    }
+
+    // Adjust on load and resize
+    window.addEventListener('load', adjustMarqueeHeight);
+    window.addEventListener('resize', adjustMarqueeHeight);
+
+    // Auto refresh page after 60 seconds
+    setTimeout(() => {
+        location.reload();
+    }, 300000);
+
+    document.body.addEventListener('click', () => {
+        const music = document.getElementById('background-music');
+        if (music && music.muted) {
+            music.muted = false;
+            // Coba paksa play() lagi buat jaga-jaga
+            music.play().catch(e => console.error("Audio play failed:", e));
+        }
+    }, {
+        once: true
+    });
     </script>
 </body>
 
