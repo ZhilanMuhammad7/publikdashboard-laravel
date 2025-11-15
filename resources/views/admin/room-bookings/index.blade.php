@@ -365,6 +365,7 @@
                                 <th>Tanggal</th>
                                 <th>Waktu</th>
                                 <th>Durasi</th>
+                                <th>aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -391,6 +392,24 @@
                                 <td>
                                     <span class="text-muted">{{ $booking->end_time->diffInHours($booking->start_time) }}
                                         jam</span>
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a href="{{ route('admin.room-bookings.edit', $booking) }}"
+                                            class="btn btn-outline-primary" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+
+                                        <form action="{{ route('admin.room-bookings.destroy', $booking) }}"
+                                            method="POST" class="d-inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-outline-danger" title="Hapus"
+                                                onclick="return confirm('Yakin ingin menghapus?')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                             @empty

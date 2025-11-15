@@ -39,7 +39,7 @@ class RoomBookingController extends Controller
             'booked_by' => 'required|string|max:255',
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'start_time' => 'required|date|after:now',
+            'start_time' => 'required|date|after_or_equal:"-5 minutes"',
             'end_time' => 'required|date|after:start_time',
             'notes' => 'nullable|string',
             'status' => 'required|in:pending,approved,rejected,cancelled'
