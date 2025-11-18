@@ -748,7 +748,7 @@
                 <!-- 3. Daftar Pengumuman -->
                 <div class="card card-custom">
                     <div class="card-content">
-                        <h6 class="card-title"><i class="bi bi-megaphone"></i> Daftar Pengumuman</h6>
+                        <h6 class="card-title"><i class="bi bi-megaphone"></i> Informasi Harian HSSE</h6>
 
                         <div class="marquee-container" style="height: 250px; position: relative;">
 
