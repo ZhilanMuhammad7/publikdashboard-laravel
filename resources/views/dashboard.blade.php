@@ -624,7 +624,7 @@
 
                 <div class="card card-custom">
                     <div class="card-content">
-                        <h6 class="card-title"><i class="bi bi-grid-1x2-fill"></i> Info Tambahan</h6>
+                        <h6 class="card-title"><i class="bi bi-grid-1x2-fill"></i> Dokumentasi Kegiatan</h6>
                         <div class="row g-3">
                             @forelse($additionalInfos as $info)
                             <div class="col-md-6 col-12">
