@@ -9,11 +9,13 @@ use App\Http\Controllers\Admin\AgendaController;
 use App\Http\Controllers\Admin\GangguanController;
 use App\Http\Controllers\Admin\StatusController;
 use App\Http\Controllers\Admin\DocumentationRoomController;
+use App\Http\Controllers\Admin\DokumentasiKinerjaController;
 use App\Http\Controllers\Admin\RoomBookingController;
 use App\Http\Controllers\Admin\RoomManagementController;
 use App\Http\Controllers\Admin\StatisticSettingController;
 use App\Http\Controllers\Admin\WellbeingController;
 use App\Http\Controllers\PublicRoomBookingController;
+use App\Models\DokumentasiKinerja;
 
 // Public routes
 Route::get('/', [\App\Http\Controllers\DashboardController::class, 'index'])->name('home');
@@ -72,4 +74,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
     //wellbeing
     Route::resource('wellbeings', WellbeingController::class);
+
+    //dokumentasi_kinerja
+    Route::resource('dokumentasi_kinerjas', DokumentasiKinerjaController::class);
 });

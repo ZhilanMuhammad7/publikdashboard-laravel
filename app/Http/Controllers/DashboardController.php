@@ -13,6 +13,7 @@ use App\Models\StatisticOverride;
 use App\Services\MotivationService;
 use App\Models\AdditionalInfo;
 use App\Models\Wellbeing;
+use App\Models\DokumentasiKinerja;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 
@@ -77,6 +78,12 @@ class DashboardController extends Controller
             ->where('is_active', true)
             ->latest()
             ->take(2) // Ambil 2 juga, atau sesuaikan
+            ->get();
+
+        $dokumentasiKinerjas = DokumentasiKinerja::with('images') // <-- GANTI MODEL
+            ->where('is_active', true)
+            ->latest()
+            ->take(2) // Ambil 2 aja biar muat di card
             ->get();
 
         // ===============================================
@@ -188,7 +195,8 @@ class DashboardController extends Controller
             'roomAvailability',
             'todayBookings',
             'additionalInfos',
-            'wellbeings'
+            'wellbeings',
+            'dokumentasiKinerjas'
         ));
     }
 

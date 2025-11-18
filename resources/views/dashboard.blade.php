@@ -495,26 +495,30 @@
 
                 <div class="card card-custom">
                     <div class="card-content">
-                        <h6 class="card-title"><i class="bi bi-heart-pulse-fill"></i> Wellbeing</h6>
+                        {{-- 🔥 GANTI JUDUL CARD --}}
+                        <h6 class="card-title"><i class="bi bi-person-workspace"></i> Dokumentasi Kinerja</h6>
                         <div class="marquee-container">
                             <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
                                 onmouseover="this.stop();" onmouseout="this.start();">
                                 <div class="row g-3">
-                                    @forelse($wellbeings as $wellbeing) <div class="col-12">
+                                    {{-- 🔥 GANTI LOOP DARI $wellbeings KE $dokumentasiKinerjas --}}
+                                    @forelse($dokumentasiKinerjas as $item) <div class="col-12">
                                         <div
                                             style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem; height: 100%;">
 
-                                            <div id="wellbeingCarousel{{ $wellbeing->id }}" class="carousel slide"
+                                            {{-- 🔥 GANTI VARIABEL dan ID CAROUSEL --}}
+                                            <div id="dokKinerjaCarousel{{ $item->id }}" class="carousel slide"
                                                 data-bs-ride="carousel" data-bs-interval="3500">
                                                 <div class="carousel-inner"
                                                     style="border-radius: 8px; margin-bottom: 0.75rem; aspect-ratio: 16/9; overflow: hidden; background: #eee;">
 
-                                                    @forelse($wellbeing->images as $index => $image) <div
+                                                    {{-- 🔥 GANTI VARIABEL --}}
+                                                    @forelse($item->images as $index => $image) <div
                                                         class="carousel-item {{ $index == 0 ? 'active' : '' }}">
                                                         <img src="{{ $image->image_url }}" class="d-block w-100"
                                                             style="aspect-ratio: 16/9; object-fit: cover;"
                                                             onerror="this.src='https://placehold.co/400x200/15677b/FFFFFF?text=Error'"
-                                                            alt="Wellbeing Image">
+                                                            alt="Dokumentasi Kinerja Image">
                                                     </div>
                                                     @empty
                                                     <div class="carousel-item active">
@@ -526,38 +530,40 @@
                                                     @endforelse
                                                 </div>
 
-                                                @if($wellbeing->images->count() > 1) <button
-                                                    class="carousel-control-prev" type="button"
-                                                    data-bs-target="#wellbeingCarousel{{ $wellbeing->id }}"
+                                                {{-- 🔥 GANTI VARIABEL dan ID CAROUSEL --}}
+                                                @if($item->images->count() > 1) <button class="carousel-control-prev"
+                                                    type="button" data-bs-target="#dokKinerjaCarousel{{ $item->id }}"
                                                     data-bs-slide="prev">
                                                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                                                 </button>
                                                 <button class="carousel-control-next" type="button"
-                                                    data-bs-target="#wellbeingCarousel{{ $wellbeing->id }}"
+                                                    data-bs-target="#dokKinerjaCarousel{{ $item->id }}"
                                                     data-bs-slide="next">
                                                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
                                                 </button>
                                                 @endif
                                             </div>
 
-                                            <a href="{{ $wellbeing->link_url ?? '#' }}" target="_blank"
+                                            {{-- 🔥 GANTI VARIABEL --}}
+                                            <a href="{{ $item->link_url ?? '#' }}" target="_blank"
                                                 rel="noopener noreferrer"
-                                                style="text-decoration: none; {{ $wellbeing->link_url ? '' : 'pointer-events: none;' }}">
+                                                style="text-decoration: none; {{ $item->link_url ? '' : 'pointer-events: none;' }}">
 
                                                 <h6 class="card-title"
                                                     style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
-                                                    {{ $wellbeing->title }}
+                                                    {{ $item->title }}
                                                 </h6>
                                                 <p class="x-small-text mb-0" style="font-size: 0.8rem; color: #475569;">
-                                                    {{ $wellbeing->description }}
+                                                    {{ $item->description }}
                                                 </p>
                                             </a>
                                         </div>
                                     </div>
                                     @empty
                                     <div class="col-12">
-                                        <p class="text-center text-muted x-small-text">Belum ada info wellbeing saat
-                                            ini.
+                                        {{-- 🔥 GANTI TEKS --}}
+                                        <p class="text-center text-muted x-small-text">Belum ada data dokumentasi
+                                            kinerja saat ini.
                                         </p>
                                     </div>
                                     @endforelse
@@ -566,6 +572,7 @@
                         </div>
                     </div>
                 </div>
+
             </div>
 
             <!-- ======== KOLOM TENGAH ======== -->
@@ -742,29 +749,39 @@
                 <div class="card card-custom">
                     <div class="card-content">
                         <h6 class="card-title"><i class="bi bi-megaphone"></i> Daftar Pengumuman</h6>
-                        <div class="marquee-container">
-                            <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
-                                onmouseover="this.stop();" onmouseout="this.start();">
-                                <!-- Desktop view (table) -->
-                                <div class="d-none d-md-block">
-                                    <table class="table table-sm table-striped table-bordered mb-0">
-                                        <tbody>
-                                            @forelse($pengumuman as $row)
-                                            <tr>
-                                                <td class="x-small-text text-justify" width="55%">{{ $row->isi }}</td>
-                                            </tr>
-                                            @empty
-                                            <tr>
-                                                <td colspan="3" class="text-center x-small-text">Belum ada data
-                                                    pengumuman</td>
-                                            </tr>
-                                            @endforelse
-                                        </tbody>
-                                    </table>
+
+                        <div class="marquee-container" style="height: 250px; position: relative;">
+
+                            <div class="d-none d-md-block h-100">
+
+                                <div class="h-100 overflow-hidden">
+                                    <marquee behavior="scroll" direction="up" scrollamount="2"
+                                        onmouseover="this.stop();" onmouseout="this.start();">
+
+                                        @forelse($pengumuman as $row)
+                                        <div class="announcement-highlight mb-3"
+                                            style="border-left: 5px solid var(--pln-blue); background-color: #f8fafc; padding: 10px; border-radius: 8px;">
+                                            <h6 class="fw-bold mb-1 x-small-text" style="color: var(--pln-blue);">
+                                                {{ $row->judul }}
+                                            </h6>
+                                            <p class="mb-0 x-small-text text-justify">
+                                                {{ $row->isi }}
+                                            </p>
+                                            <div style="margin-top: 10px; border-bottom: 1px dashed #e2e8f0;"></div>
+                                        </div>
+                                        @empty
+                                        <div class="announcement-highlight text-center" style="padding: 10px;">
+                                            <p class="mb-0 x-small-text">Belum ada data pengumuman</p>
+                                        </div>
+                                        @endforelse
+                                    </marquee>
                                 </div>
 
-                                <!-- Mobile view (cards) -->
-                                <div class="d-md-none">
+                            </div>
+
+                            <div class="d-md-none h-100 overflow-hidden">
+                                <marquee behavior="scroll" direction="up" scrollamount="2" onmouseover="this.stop();"
+                                    onmouseout="this.start();">
                                     @forelse($pengumuman as $row)
                                     <div class="announcement-highlight mb-2">
                                         <div class="d-flex justify-content-between mb-1">
@@ -780,11 +797,86 @@
                                         <p class="mb-0 x-small-text">Belum ada data pengumuman</p>
                                     </div>
                                     @endforelse
+                                </marquee>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-custom">
+                    <div class="card-content">
+                        <h6 class="card-title"><i class="bi bi-heart-pulse-fill"></i> Wellbeing</h6>
+                        <div class="marquee-container">
+                            <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
+                                onmouseover="this.stop();" onmouseout="this.start();">
+                                <div class="row g-3">
+                                    @forelse($wellbeings as $wellbeing) <div class="col-12">
+                                        <div
+                                            style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem; height: 100%;">
+
+                                            <div id="wellbeingCarousel{{ $wellbeing->id }}" class="carousel slide"
+                                                data-bs-ride="carousel" data-bs-interval="3500">
+                                                <div class="carousel-inner"
+                                                    style="border-radius: 8px; margin-bottom: 0.75rem; aspect-ratio: 16/9; overflow: hidden; background: #eee;">
+
+                                                    @forelse($wellbeing->images as $index => $image) <div
+                                                        class="carousel-item {{ $index == 0 ? 'active' : '' }}">
+                                                        <img src="{{ $image->image_url }}" class="d-block w-100"
+                                                            style="aspect-ratio: 16/9; object-fit: cover;"
+                                                            onerror="this.src='https://placehold.co/400x200/15677b/FFFFFF?text=Error'"
+                                                            alt="Wellbeing Image">
+                                                    </div>
+                                                    @empty
+                                                    <div class="carousel-item active">
+                                                        <img src="https://placehold.co/400x200/15677b/FFFFFF?text=No+Image"
+                                                            class="d-block w-100"
+                                                            style="aspect-ratio: 16/9; object-fit: cover;"
+                                                            alt="No Image">
+                                                    </div>
+                                                    @endforelse
+                                                </div>
+
+                                                @if($wellbeing->images->count() > 1) <button
+                                                    class="carousel-control-prev" type="button"
+                                                    data-bs-target="#wellbeingCarousel{{ $wellbeing->id }}"
+                                                    data-bs-slide="prev">
+                                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                                </button>
+                                                <button class="carousel-control-next" type="button"
+                                                    data-bs-target="#wellbeingCarousel{{ $wellbeing->id }}"
+                                                    data-bs-slide="next">
+                                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                                </button>
+                                                @endif
+                                            </div>
+
+                                            <a href="{{ $wellbeing->link_url ?? '#' }}" target="_blank"
+                                                rel="noopener noreferrer"
+                                                style="text-decoration: none; {{ $wellbeing->link_url ? '' : 'pointer-events: none;' }}">
+
+                                                <h6 class="card-title"
+                                                    style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
+                                                    {{ $wellbeing->title }}
+                                                </h6>
+                                                <p class="x-small-text mb-0" style="font-size: 0.8rem; color: #475569;">
+                                                    {{ $wellbeing->description }}
+                                                </p>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    @empty
+                                    <div class="col-12">
+                                        <p class="text-center text-muted x-small-text">Belum ada info wellbeing saat
+                                            ini.
+                                        </p>
+                                    </div>
+                                    @endforelse
                                 </div>
                             </marquee>
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </main>
