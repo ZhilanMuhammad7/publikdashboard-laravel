@@ -13,498 +13,259 @@
             --pln-blue: #15677b;
             --pln-light-blue: #179fb7;
             --pln-gradient: linear-gradient(135deg, var(--pln-blue) 0%, var(--pln-light-blue) 100%);
-            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            --card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-            --border-radius: 12px;
+            --navbar-h: 60px;
+            --gap: 8px;
         }
 
-        html {
-            height: 100vh;
-            overflow: hidden;
-        }
-
+        html,
         body {
-            background-color: #f8fafc;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #334155;
-            height: 100vh;
-            overflow: hidden;
-            padding: 0;
+            height: 100%;
             margin: 0;
+            background: #f0f2f5;
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
         }
 
-        /* Navbar Styling */
-        .navbar-brand {
-            font-weight: 700;
-            font-size: 1.25rem;
+        .navbar {
+            height: var(--navbar-h);
+            padding: 0 1rem;
+            z-index: 99;
         }
 
-        /* Header Section */
-        .welcome-header {
-            font-weight: 700;
-            color: var(--pln-blue);
-            font-size: 2rem;
+        .navbar-brand img {
+            height: 35px;
         }
 
-        .welcome-subtitle {
-            font-size: 1.05rem;
-            max-width: 800px;
+        .navbar-brand span {
+            font-size: 1.1rem;
         }
 
         #currentDateTime {
-            font-weight: 600;
-            font-size: 1rem;
-        }
-
-        /* Marquee */
-        .marquee-text {
-            background: linear-gradient(90deg, #f0f9ff 0%, #e0f2fe 100%);
-            border-left: 4px solid var(--pln-light-blue);
-            border-radius: 4px;
-            padding: 8px 0;
-            margin-bottom: 1.5rem;
-        }
-
-        .marquee-text marquee {
-            color: #0c4a6e;
-            font-weight: 500;
             font-size: 0.9rem;
         }
 
-        /* Card Styling */
-        .card-custom {
-            border: none;
-            border-radius: var(--border-radius);
-            box-shadow: var(--card-shadow);
-            transition: all 0.3s ease;
-            margin-bottom: 0.75rem;
+        main {
+            height: calc(100vh - var(--navbar-h));
+            padding: var(--gap);
+            display: flex;
+            gap: var(--gap);
             overflow: hidden;
         }
 
-        .card-custom:hover {
-            box-shadow: var(--card-hover-shadow);
-            transform: translateY(-2px);
+        .col-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: var(--gap);
+            height: 100%;
+            min-width: 0;
         }
 
-        .card-content {
-            padding: 1.15rem;
+        .side-col {
+            flex: 2.5;
         }
 
-        /* PERUBAHAN: Padding card-content cuaca dikecilin */
-        .card-weather .card-content {
-            padding: 0.75rem 1.25rem;
+        .center-col {
+            flex: 5;
         }
 
-        .card-title {
+        .card-custom {
+            background: #fff;
+            border-radius: 8px;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .card-header-c {
+            padding: 8px 12px;
+            background: rgba(21, 103, 123, 0.05);
+            color: var(--pln-blue);
+            font-weight: 700;
+            font-size: 0.85rem;
             display: flex;
             align-items: center;
-            font-weight: 600;
-            color: var(--pln-blue);
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
+            gap: 6px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            flex-shrink: 0;
         }
 
-        .card-title i {
-            margin-right: 8px;
-            font-size: 1.1rem;
+        .card-body-c {
+            padding: 8px;
+            flex-grow: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* Room Availability */
-        .room-image {
-            border-radius: 8px;
-            transition: transform 0.3s ease;
-            max-width: 100%;
-            height: auto;
-        }
-
-        .room-image:hover {
-            transform: scale(1.05);
-        }
-
-        /* Network Status */
-        .network-status {
-            padding: 0.5rem 0;
-        }
-
-        .status-indicator {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            margin-right: 6px;
-        }
-
-        .status-online {
-            background-color: #10b981;
-        }
-
-        .status-warning {
-            background-color: #f59e0b;
-        }
-
-        .status-offline {
-            background-color: #ef4444;
-        }
-
-        /* Statistics */
-        .stat-number {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--pln-blue);
+        .txt-xs {
+            font-size: 0.7rem;
             line-height: 1.2;
         }
 
-        .stat-label {
+        .txt-sm {
             font-size: 0.8rem;
-            color: #64748b;
-            margin-top: 4px;
+            line-height: 1.2;
         }
 
-        /* Weather */
-        .weather-icon i {
-            font-size: 2.5rem;
-            color: #f59e0b;
-            margin-bottom: 0.5rem;
+        .txt-md {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--pln-blue);
         }
 
-        /* Carousel */
-        .documentation-card .carousel-item {
-            height: 350px;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .documentation-card .carousel-item img {
-            object-fit: cover;
-            height: 100%;
-            width: 100%;
-        }
-
-        .carousel-caption {
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
-            bottom: 0;
+        .fit-content-wrapper {
+            position: absolute;
+            top: 0;
             left: 0;
             right: 0;
-            padding: 1.5rem 1rem 1rem;
-        }
-
-        .carousel-indicators {
-            bottom: 10px;
-        }
-
-        .carousel-indicators button {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin: 0 4px;
-        }
-
-        /* Motivation Box */
-        .motivation-box {
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f7fa 100%);
-            border-left: 4px solid var(--pln-light-blue);
-        }
-
-        /* Lists and Tables */
-        .list-group-item {
-            border: none;
-            padding: 0.75rem 0.5rem;
-            font-size: 0.85rem;
-            border-bottom: 1px solid #f1f5f9 !important;
-        }
-
-        .list-group-item:last-child {
-            border-bottom: none !important;
-        }
-
-        .table {
-            font-size: 0.8rem;
-            margin-bottom: 0;
-            width: 100%;
-        }
-
-        .table thead th {
-            background-color: #f1f5f9;
-            color: var(--pln-blue);
-            font-weight: 600;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 0.75rem 0.5rem;
-            font-size: 0.9rem;
-        }
-
-        .table tbody td {
-            padding: 0.5rem;
-            vertical-align: middle;
-        }
-
-        /* Announcement Highlights */
-        .announcement-highlight {
-            background: #f8fafc;
-            border-radius: 8px;
-            padding: 0.75rem;
-            margin-bottom: 1rem;
-            border-left: 3px solid var(--pln-light-blue);
-        }
-
-        /* Badges */
-        .badge {
-            font-size: 0.7rem;
-            padding: 0.25rem 0.5rem;
-        }
-
-        /* Text Sizes */
-        .small-text {
-            font-size: 0.9rem;
-        }
-
-        .x-small-text {
-            font-size: 0.8rem;
-        }
-
-        /* PERBAIKAN UTAMA: Container utama dan layout */
-        .main-container {
-            height: calc(100vh - 56px);
-            /* Tinggi viewport dikurangi navbar */
+            bottom: 0;
+            padding: 8px;
             overflow: hidden;
         }
 
-        .column {
-            height: 100%;
-            overflow-y: auto;
-            padding: 0.5rem;
+        /* Flex Sizing */
+        .h-1x {
+            flex: 1;
         }
 
-        .column::-webkit-scrollbar {
-            width: 4px;
+        .h-2x {
+            flex: 2;
         }
 
-        .column::-webkit-scrollbar-thumb {
-            background-color: rgba(21, 103, 123, 0.3);
-            border-radius: 2px;
+        .h-3x {
+            flex: 3;
         }
 
-        /* PERBAIKAN: Carousel video utama */
-        .hero-carousel-container {
-            height: 40vh;
-            min-height: 250px;
-            max-height: 350px;
+        /* Lebih tinggi buat tampung gambar gede */
+        .h-fix {
+            flex: 0 0 auto;
         }
 
-        .hero-carousel-container .carousel-item {
-            height: 100%;
+        /* Ngikutin isi konten */
+
+        /* Room Grid */
+        .room-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            padding: 4px;
         }
 
-        .hero-carousel-container .carousel-item img,
-        .hero-carousel-container .carousel-item video {
-            height: 100%;
-            width: 100%;
-            object-fit: cover;
+        .room-item {
+            width: calc(33.33% - 4px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 6px 4px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.02);
         }
 
-        /* PERBAIKAN: Marquee container yang konsisten */
-        .marquee-container {
-            height: 200px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .marquee-container-large {
-            height: 250px;
-        }
-
-        /* PERBAIKAN: Card height yang konsisten */
-        .card-fixed-height {
-            height: 200px;
-        }
-
-        .card-fixed-height-large {
-            height: 250px;
-        }
-
-        /* PERBAIKAN: Grid untuk dokumentasi kegiatan */
-        .documentation-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1rem;
-        }
-
-        .documentation-item {
-            height: 100%;
-            min-height: 200px;
-        }
-
-        /* PERBAIKAN: Room availability layout */
-        .rooms-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-            gap: 0.5rem;
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 1200px) {
-            .hero-carousel-container {
-                height: 35vh;
-            }
-
-            .documentation-grid {
-                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            }
-        }
-
-        @media (max-width: 992px) {
-            .hero-carousel-container {
-                height: 30vh;
-            }
-
-            .column {
-                height: auto;
-                max-height: 50vh;
-            }
-
-            .main-container {
-                height: auto;
-                overflow-y: auto;
-            }
-
-            .documentation-grid {
-                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            }
-        }
-
-        @media (max-width: 768px) {
-            .welcome-header {
-                font-size: 1.5rem;
-            }
-
-            .hero-carousel-container {
-                height: 25vh;
-                min-height: 200px;
-            }
-
-            .card-content {
-                padding: 1rem;
-            }
-
-            .stat-number {
-                font-size: 1.2rem;
-            }
-
-            .card-title {
-                font-size: 1rem;
-            }
-
-            .room-image {
-                max-width: 80px;
-            }
-
-            .documentation-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .marquee-container {
-                height: 180px;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .welcome-header {
-                font-size: 1.25rem;
-            }
-
-            .card-content {
-                padding: 0.75rem;
-            }
-
-            .stat-number {
-                font-size: 1rem;
-            }
-
-            .card-title {
-                font-size: 0.9rem;
-            }
-
-            .room-image {
-                max-width: 60px;
-            }
-
-            .table-responsive-sm {
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-            }
-
-            .hero-carousel-container {
-                height: 20vh;
-                min-height: 150px;
-            }
-
-            .marquee-container {
-                height: 150px;
-            }
-
-            .rooms-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        /* Mobile-first responsive table */
-        .table-responsive-sm {
+        .room-badge {
             display: block;
+            font-size: 0.6rem;
+            border-radius: 4px;
+            color: #fff;
+            margin-top: 4px;
+            padding: 2px 6px;
             width: 100%;
-            overflow-x: auto;
         }
 
-        /* Responsive image */
-        .img-fluid-custom {
-            max-width: 100%;
-            height: auto;
+        .stat-box {
+            text-align: center;
+            padding: 4px;
         }
 
-        /* Stack columns on mobile */
-        @media (max-width: 768px) {
-            .col-stack-mobile {
+        /* List Styles */
+        .announcement-item {
+            border-left: 3px solid var(--pln-light-blue);
+            padding-left: 8px;
+            margin-bottom: 10px;
+        }
+
+        /* Agar Enter dari Admin terbaca */
+        .preserve-lines {
+            white-space: pre-wrap;
+        }
+
+        /* Carousel Images */
+        .carousel-item img,
+        .carousel-item video {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 991px) {
+
+            html,
+            body {
+                overflow: auto;
+                height: auto;
+            }
+
+            main {
+                display: block;
+                height: auto;
+                padding-bottom: 20px;
+            }
+
+            .col-wrapper {
+                height: auto;
                 margin-bottom: 1rem;
+            }
+
+            .card-custom {
+                height: auto;
+                margin-bottom: 8px;
+            }
+
+            .h-3x {
+                height: 300px;
+            }
+
+            .fit-content-wrapper {
+                position: relative;
+                height: 100%;
+            }
+
+            .room-container {
+                grid-template-columns: repeat(4, 1fr);
             }
         }
     </style>
 </head>
 
 <body>
-    <!-- <audio id="background-music" src="{{ asset('assets/audio/music.mp3') }}" loop autoplay muted>
-        Browser lo gak support audio.
-    </audio> -->
     <nav class="navbar navbar-expand-lg navbar-dark" style="background: var(--pln-gradient)">
         <div class="container-fluid">
             <a class="navbar-brand d-flex align-items-center" href="#">
-                <img src="{{ asset('assets/images/Logo_PLN.png') }}" alt="Logo PLN" height="40" class="me-2"
-                    style="object-fit: contain;">
-                <span class="fw-bold">PLN UP3 Dumai</span>
+                <img src="{{ asset('assets/images/Logo_PLN.png') }}" alt="Logo">
+                <span class="fw-bold ms-2">PLN UP3 Dumai</span>
             </a>
-
-            <div class="d-flex align-items-center">
-                <div id="currentDateTime" class="text-white fw-bold me-3"></div>
-
+            <div class="d-flex align-items-center text-white">
+                <div id="currentDateTime" class="fw-bold me-3 d-none d-md-block"></div>
                 <div class="dropdown">
-                    <a class="nav-link dropdown-toggle d-flex align-items-center text-white" href="#"
-                        id="profileDropdown" role="button" data-bs-toggle="dropdown">
-                        <img src="https://cdn-icons-png.freepik.com/512/8345/8345328.png" alt="Profile"
-                            class="rounded-circle" width="32" height="32">
+                    <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown">
+                        <img src="https://cdn-icons-png.freepik.com/512/8345/8345328.png" class="rounded-circle"
+                            width="28">
                     </a>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                    <ul class="dropdown-menu dropdown-menu-end">
                         @auth
-                        <li><a class="dropdown-item" href="{{ url('admin') }}"><i class="bi bi-speedometer2"></i>
-                                Dashboard Admin</a></li>
+                        <li><a class="dropdown-item txt-sm" href="{{ url('admin') }}">Dashboard Admin</a></li>
                         <li>
-                            <a class="dropdown-item" href="{{ route('logout') }}"
-                                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                <i class="bi bi-box-arrow-right"></i> Logout
-                            </a>
+                            <a class="dropdown-item txt-sm" href="{{ route('logout') }}"
+                                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</a>
                         </li>
-                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                            @csrf
-                        </form>
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">@csrf</form>
                         @else
-                        <li><a class="dropdown-item" href="{{ route('login') }}"><i class="bi bi-person-plus"></i>
-                                Login</a></li>
+                        <li><a class="dropdown-item txt-sm" href="{{ route('login') }}">Login</a></li>
                         @endauth
                     </ul>
                 </div>
@@ -512,566 +273,280 @@
         </div>
     </nav>
 
-    <div class="main-container">
-        <div class="container-fluid h-100 p-2 p-md-3">
-            <div class="row h-100 g-2">
-                <!-- ======== KOLOM KIRI ======== -->
-                <div class="col-lg-3 col-md-6 col-stack-mobile column">
-                    <!-- 1. Ruangan Rapat -->
-                    <div class="card card-custom mb-3">
-                        <div class="card-content">
-                            <h6 class="card-title justify-content-center"><i class="bi bi-door-open"></i> Ruangan Rapat
-                            </h6>
-                            <div class="rooms-grid">
-                                @foreach($roomAvailability as $availability)
-                                <div class="text-center">
-                                    @php
-                                    $room = $availability['room'];
-                                    $roomName = $room->name;
-                                    $isBooked = $availability['is_currently_booked'];
+    <main>
+        <div class="col-wrapper side-col">
 
-                                    $currentBooking=$availability['current_booking']; $color='' ; $statusText='' ;
-                                    if ($room->status === 'closed') {
-                                    $statusText = 'Tutup';
-                                    $color = 'DC3545';
+            <div class="card-custom h-fix">
+                <div class="card-header-c"><i class="bi bi-door-open"></i> Status Ruangan</div>
+                <div class="card-body-c">
+                    <div class="room-container">
+                        @foreach($roomAvailability as $availability)
+                        @php
+                        $room = $availability['room'];
+                        $isBooked = $availability['is_currently_booked'];
+                        $color = '6c757d';
+                        $statusText = ucfirst($room->status);
 
-                                    } elseif ($room->status === 'maintenance') {
-                                    $statusText = 'Perbaikan';
-                                    $color = 'f59e0b';
-
-                                    } elseif ($room->status === 'available') {
-                                    if ($isBooked && $currentBooking) {
-                                    $statusText = 'Tutup';
-                                    $color = 'DC3545';
-                                    } else {
-                                    $statusText = 'Tersedia';
-                                    $color = '28A745';
-                                    }
-                                    } else {
-                                    $statusText = ucfirst($room->status);
-                                    $color = '6c757d';
-                                    }
-                                    @endphp
-
-                                    <img src="https://placehold.co/100x45/{{ $color }}/FFFFFF?text={{ urlencode($roomName) }}"
-                                        class="room-image img-fluid-custom" alt="{{ $roomName }}">
-
-                                    @if($isBooked && $currentBooking)
-                                    <small class="d-block x-small-text mt-1 fw-bold" style="min-height: 1.2em;">
-                                        {{ $currentBooking->title }}
-                                    </small>
-                                    @else
-                                    <small class="d-block x-small-text mt-1" style="min-height: 1.2em;">
-                                        {{ $roomName }}
-                                    </small>
-                                    @endif
-
-                                    <small class="d-block x-small-text fw-bold"
-                                        style="color: #{{ $color }}">{{ $statusText }}</small>
-                                </div>
-                                @endforeach
-                            </div>
+                        if ($room->status === 'closed') { $color = 'dc3545'; $statusText = 'Tutup'; }
+                        elseif ($room->status === 'maintenance') { $color = 'f59e0b'; $statusText = 'Perbaikan'; }
+                        elseif ($room->status === 'available') {
+                        if ($isBooked) { $color = 'dc3545'; $statusText = 'Booked'; }
+                        else { $color = '198754'; $statusText = 'Ready'; }
+                        }
+                        @endphp
+                        <div class="room-item">
+                            <div class="txt-xs fw-bold text-truncate">{{ $room->name }}</div>
+                            <span class="room-badge" style="background-color: #{{ $color }};">
+                                {{ $statusText }}
+                            </span>
                         </div>
-                    </div>
-
-                    <!-- 2. Penggunaan Ruang Rapat -->
-                    <div class="card card-custom mb-3 card-fixed-height">
-                        <div class="card-content h-100 d-flex flex-column">
-                            <h6 class="card-title"><i class="bi bi-calendar-check"></i> Rapat yang Akan Datang</h6>
-                            <div class="marquee-container flex-grow-1">
-                                <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
-                                    onmouseover="this.stop();" onmouseout="this.start();">
-                                    @forelse($todayBookings as $booking)
-                                    <div class="announcement-highlight d-flex align-items-center mb-2">
-                                        <div class="flex-grow-1">
-                                            <p class="mb-0 fw-bold small-text">{{ $booking->title }}
-                                                ({{ $booking->room->name }})
-                                            </p>
-                                            <small class="text-muted x-small-text">
-                                                <i class="bi bi-calendar-fill"></i>
-                                                {{ $booking->start_time->locale('id')->translatedFormat('d M Y') }} |
-                                                <i class="bi bi-clock-fill"></i>
-                                                {{ $booking->start_time->format('H:i') }} -
-                                                {{ $booking->end_time->format('H:i') }}
-                                                | <br><i class="bi bi-person-fill"></i> {{ $booking->booked_by }}
-                                            </small>
-                                        </div>
-                                    </div>
-                                    @empty
-                                    <div class="announcement-highlight d-flex align-items-center mb-2">
-                                        <div class="flex-grow-1">
-                                            <p class="mb-0 small-text">Tidak ada ruangan yang digunakan hari ini.</p>
-                                        </div>
-                                        <i class="bi bi-calendar-x-fill fs-5 text-muted"></i>
-                                    </div>
-                                    @endforelse
-                                </marquee>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 3. Dokumentasi Kinerja -->
-                    <div class="card card-custom card-fixed-height-large">
-                        <div class="card-content h-100 d-flex flex-column">
-                            <h6 class="card-title"><i class="bi bi-person-workspace"></i> Dokumentasi Kinerja</h6>
-                            <div class="marquee-container flex-grow-1">
-                                <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
-                                    onmouseover="this.stop();" onmouseout="this.start();">
-                                    <div class="row g-2">
-                                        @forelse($dokumentasiKinerjas as $item)
-                                        <div class="col-12">
-                                            <div
-                                                style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem; height: 100%;">
-                                                <div id="dokKinerjaCarousel{{ $item->id }}" class="carousel slide"
-                                                    data-bs-ride="carousel" data-bs-interval="3500">
-                                                    <div class="carousel-inner"
-                                                        style="border-radius: 8px; margin-bottom: 0.75rem; aspect-ratio: 16/9; overflow: hidden; background: #eee;">
-                                                        @forelse($item->images as $index => $image)
-                                                        <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
-                                                            <img src="{{ $image->image_url }}" class="d-block w-100"
-                                                                style="aspect-ratio: 16/9; object-fit: cover;"
-                                                                onerror="this.src='https://placehold.co/400x200/15677b/FFFFFF?text=Error'"
-                                                                alt="Dokumentasi Kinerja Image">
-                                                        </div>
-                                                        @empty
-                                                        <div class="carousel-item active">
-                                                            <img src="https://placehold.co/400x200/15677b/FFFFFF?text=No+Image"
-                                                                class="d-block w-100"
-                                                                style="aspect-ratio: 16/9; object-fit: cover;"
-                                                                alt="No Image">
-                                                        </div>
-                                                        @endforelse
-                                                    </div>
-
-                                                    @if($item->images->count() > 1)
-                                                    <button class="carousel-control-prev" type="button"
-                                                        data-bs-target="#dokKinerjaCarousel{{ $item->id }}"
-                                                        data-bs-slide="prev">
-                                                        <span class="carousel-control-prev-icon"
-                                                            aria-hidden="true"></span>
-                                                    </button>
-                                                    <button class="carousel-control-next" type="button"
-                                                        data-bs-target="#dokKinerjaCarousel{{ $item->id }}"
-                                                        data-bs-slide="next">
-                                                        <span class="carousel-control-next-icon"
-                                                            aria-hidden="true"></span>
-                                                    </button>
-                                                    @endif
-                                                </div>
-
-                                                <a href="{{ $item->link_url ?? '#' }}" target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    style="text-decoration: none; {{ $item->link_url ? '' : 'pointer-events: none;' }}">
-                                                    <h6 class="card-title"
-                                                        style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
-                                                        {{ $item->title }}
-                                                    </h6>
-                                                    <p class="x-small-text mb-0"
-                                                        style="font-size: 0.8rem; color: #475569;">
-                                                        {{ $item->description }}
-                                                    </p>
-                                                </a>
-                                            </div>
-                                        </div>
-                                        @empty
-                                        <div class="col-12">
-                                            <p class="text-center text-muted x-small-text">Belum ada data dokumentasi
-                                                kinerja saat ini.
-                                            </p>
-                                        </div>
-                                        @endforelse
-                                    </div>
-                                </marquee>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
+            </div>
 
-                <!-- ======== KOLOM TENGAH ======== -->
-                <div class="col-lg-6 col-md-6 col-stack-mobile column">
-                    <!-- 1. Dokumentasi Kegiatan (Carousel Utama) -->
-                    <div class="card card-custom documentation-card mb-3">
-                        <div class="card-content p-0">
-                            <div id="carouselRuanganHero" class="carousel hero-carousel-container">
-                                <div class="carousel-inner h-100">
-                                    @forelse($documentationRooms as $index => $room)
-                                    <div class="carousel-item h-100 {{ $index === 0 ? 'active' : '' }}">
-                                        @if($room->media_type == 'video')
-                                        <video id="video-{{ $index }}" class="d-block w-100 h-100"
-                                            style="object-fit: cover;" autoplay loop muted playsinline
-                                            src="{{ $room->gambar_url }}">
-                                            Browser Anda tidak support video.
-                                        </video>
-
-                                        <button class="btn btn-sm btn-outline-light unmute-btn"
-                                            data-video-target="#video-{{ $index }}"
-                                            style="position: absolute; top: 15px; right: 15px; z-index: 10; border-radius: 50%;">
-                                            <i class="bi bi-volume-mute-fill"></i>
-                                        </button>
-                                        @else
-                                        <img src="{{ $room->gambar_url }}" class="d-block w-100 h-100 img-fluid-custom"
-                                            alt="{{ $room->nama_ruang }}" style="object-fit: cover;">
-                                        @endif
-
-                                        <div class="carousel-caption d-none d-md-block text-start">
-                                            <h5 class="mb-1">{{ $room->nama_ruang }}</h5>
-                                            @if($room->deskripsi)
-                                            <p class="mb-0">{{ \Illuminate\Support\Str::limit($room->deskripsi, 120) }}
-                                            </p>
-                                            @endif
-                                        </div>
-                                    </div>
-                                    @empty
-                                    <div class="carousel-item active h-100">
-                                        <div class="d-flex justify-content-center align-items-center h-100">
-                                            <div class="text-center">
-                                                <i class="bi bi-image fs-1 text-muted"></i>
-                                                <p class="text-muted mt-2">Belum ada dokumentasi ruangan</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    @endforelse
+            <div class="card-custom h-2x">
+                <div class="card-header-c"><i class="bi bi-calendar-check"></i> Rapat yang Akan Datang</div>
+                <div class="card-body-c">
+                    <div class="fit-content-wrapper">
+                        <marquee behavior="scroll" direction="up" scrollamount="2" height="100%"
+                            onmouseover="this.stop();" onmouseout="this.start();">
+                            @forelse($todayBookings as $booking)
+                            <div class="announcement-item">
+                                <div class="fs-6 fw-bold text-primary">{{ $booking->title }}</div>
+                                <div class="txt-sm text-muted">
+                                    {{ $booking->start_time->format('H:i') }} - {{ $booking->room->name }}
                                 </div>
+                            </div>
+                            @empty
+                            <div class="text-center txt-sm text-muted mt-4">Tidak ada rapat hari ini.</div>
+                            @endforelse
+                        </marquee>
+                    </div>
+                </div>
+            </div>
 
-                                <!-- Carousel Controls -->
-                                @if(count($documentationRooms) > 1)
-                                <button class="carousel-control-prev" type="button"
-                                    data-bs-target="#carouselRuanganHero" data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <div class="card-custom h-3x">
+                <div class="card-header-c"><i class="bi bi-person-workspace"></i> Dokumentasi Kinerja</div>
+                <div class="card-body-c p-0">
+                    <div class="fit-content-wrapper">
+                        <marquee behavior="scroll" direction="up" scrollamount="2" height="100%"
+                            onmouseover="this.stop();" onmouseout="this.start();">
+                            @forelse($dokumentasiKinerjas as $item)
+                            <div class="mb-3 bg-light rounded p-1">
+                                <div id="kinerjaCarousel{{ $item->id }}" class="carousel slide" data-bs-ride="carousel">
+                                    <div class="carousel-inner rounded">
+                                        @foreach($item->images as $idx => $img)
+                                        <div class="carousel-item {{ $idx==0?'active':'' }}">
+                                            <img src="{{ $img->image_url }}" class="d-block w-100"
+                                                style="height: 160px; object-fit: cover;">
+                                        </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+                                <div class="p-1">
+                                    <div class="txt-xs fw-bold text-truncate">{{ $item->title }}</div>
+                                </div>
+                            </div>
+                            @empty
+                            <p class="text-center txt-xs text-muted pt-4">No Data</p>
+                            @endforelse
+                        </marquee>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-wrapper center-col">
+            <div class="card-custom h-3x">
+                <div class="card-body-c p-0 bg-dark">
+                    <div id="carouselRuanganHero" class="carousel slide h-100" data-bs-ride="carousel">
+                        <div class="carousel-inner h-100">
+                            @forelse($documentationRooms as $index => $room)
+                            <div class="carousel-item h-100 {{ $index === 0 ? 'active' : '' }}">
+                                @if($room->media_type == 'video')
+                                <video id="video-{{ $index }}" class="d-block w-100 h-100" autoplay loop muted
+                                    playsinline src="{{ $room->gambar_url }}"></video>
+                                <button
+                                    class="btn btn-sm btn-light unmute-btn position-absolute top-0 end-0 m-2 rounded-circle p-1"
+                                    data-video-target="#video-{{ $index }}"
+                                    style="width: 30px; height: 30px; z-index: 10;">
+                                    <i class="bi bi-volume-mute-fill text-dark"></i>
                                 </button>
-                                <button class="carousel-control-next" type="button"
-                                    data-bs-target="#carouselRuanganHero" data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                </button>
+                                @else
+                                <img src="{{ $room->gambar_url }}" class="d-block w-100 h-100" alt="Room">
                                 @endif
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 2. Dokumentasi Kegiatan (Grid) -->
-                    <div class="card card-custom">
-                        <div class="card-content">
-                            <h6 class="card-title"><i class="bi bi-grid-1x2-fill"></i> Dokumentasi Kegiatan</h6>
-                            <div class="documentation-grid">
-                                @forelse($additionalInfos as $info)
-                                <div class="documentation-item">
-                                    <div
-                                        style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem; height: 100%; display: flex; flex-direction: column;">
-                                        <div id="infoCarousel{{ $info->id }}" class="carousel slide"
-                                            data-bs-ride="carousel" data-bs-interval="3000" style="flex: 0 0 auto;">
-                                            <div class="carousel-inner"
-                                                style="border-radius: 8px; margin-bottom: 0.75rem; aspect-ratio: 16/9; overflow: hidden; background: #eee;">
-                                                @forelse($info->images as $index => $image)
-                                                <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
-                                                    <img src="{{ $image->image_url }}" class="d-block w-100"
-                                                        style="aspect-ratio: 16/9; object-fit: cover;"
-                                                        onerror="this.src='https://placehold.co/400x200/15677b/FFFFFF?text=Error'"
-                                                        alt="Info Image">
-                                                </div>
-                                                @empty
-                                                <div class="carousel-item active">
-                                                    <img src="https://placehold.co/400x200/15677b/FFFFFF?text=No+Image"
-                                                        class="d-block w-100"
-                                                        style="aspect-ratio: 16/9; object-fit: cover;" alt="No Image">
-                                                </div>
-                                                @endforelse
-                                            </div>
-
-                                            @if($info->images->count() > 1)
-                                            <button class="carousel-control-prev" type="button"
-                                                data-bs-target="#infoCarousel{{ $info->id }}" data-bs-slide="prev">
-                                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                            </button>
-                                            <button class="carousel-control-next" type="button"
-                                                data-bs-target="#infoCarousel{{ $info->id }}" data-bs-slide="next">
-                                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                            </button>
-                                            @endif
-                                        </div>
-
-                                        <div style="flex: 1 1 auto; display: flex; flex-direction: column;">
-                                            <a href="{{ $info->link_url ?? '#' }}" target="_blank"
-                                                rel="noopener noreferrer"
-                                                style="text-decoration: none; {{ $info->link_url ? '' : 'pointer-events: none;' }}; flex: 1 1 auto; display: flex; flex-direction: column;">
-                                                <h6 class="card-title"
-                                                    style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
-                                                    {{ $info->title }}
-                                                </h6>
-                                                <p class="x-small-text mb-0"
-                                                    style="font-size: 0.8rem; color: #475569; flex: 1 1 auto;">
-                                                    {{ $info->description }}
-                                                </p>
-                                            </a>
-                                        </div>
-                                    </div>
+                                <div class="carousel-caption p-2 bg-gradient-dark w-100 start-0 bottom-0 text-start"
+                                    style="background: rgba(0,0,0,0.6);">
+                                    <h6 class="mb-0 text-white txt-sm">{{ $room->nama_ruang }}</h6>
                                 </div>
-                                @empty
-                                <div class="col-12">
-                                    <p class="text-center text-muted x-small-text">Belum ada info tambahan saat ini.</p>
-                                </div>
-                                @endforelse
                             </div>
+                            @empty
+                            <div class="carousel-item active h-100 d-flex align-items-center justify-content-center">
+                                <p class="text-white">Belum ada dokumentasi</p>
+                            </div>
+                            @endforelse
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- ======== KOLOM KANAN ======== -->
-                <div class="col-lg-3 col-md-12 col-stack-mobile column">
-                    <!-- 1. Cuaca -->
-                    <div class="card card-custom mb-3 card-weather">
-                        <div class="card-content">
-                            <div class="d-flex align-items-center">
-                                <div class="weather-icon mb-0 me-3">
-                                    @php
-                                    $icon = $cuaca['icon'] ?? '01d';
-                                    $iconClass = 'bi bi-sun';
-                                    if (str_starts_with($icon,'02') || str_starts_with($icon,'03') ||
-                                    str_starts_with($icon,'04')) $iconClass = 'bi bi-cloud';
-                                    elseif (str_starts_with($icon,'09') || str_starts_with($icon,'10')) $iconClass = 'bi
-                                    bi-cloud-rain';
-                                    elseif (str_starts_with($icon,'11')) $iconClass = 'bi bi-lightning';
-                                    elseif (str_starts_with($icon,'13')) $iconClass = 'bi bi-snow';
-                                    elseif (str_starts_with($icon,'50')) $iconClass = 'bi bi-water';
-                                    @endphp
-                                    <i class="{{ $iconClass }} mb-0"></i>
-                                </div>
-
-                                <div>
-                                    <p class="mb-0 text-primary fw-bold fs-5">{{ $cuaca['temp'] ?? '-' }}°C</p>
-                                    <p class="mb-0 small-text">{{ $cuaca['desc'] ?? 'Tidak tersedia' }}</p>
-                                    <small class="text-muted x-small-text">
-                                        Kelembaban: {{ $cuaca['humidity'] ?? 'N/A' }}% |
-                                        Angin: {{ $cuaca['wind'] ?? 'N/A' }} m/s
-                                    </small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 2. Statistik -->
-                    <div class="card card-custom mb-3">
-                        <div class="card-content">
-                            <h6 class="card-title justify-content-center"><i class="bi bi-bar-chart"></i> Statistik</h6>
-                            <div class="row text-center">
-                                <div class="col-6 col-sm-3 mb-2">
-                                    <div class="stat-number">{{ $total_karyawan ?? 0 }}</div>
-                                    <div class="stat-label">Pegawai</div>
-                                </div>
-                                <div class="col-6 col-sm-3 mb-2">
-                                    <div class="stat-number">{{ $total_pengumuman ?? 0 }}</div>
-                                    <div class="stat-label">TAD</div>
-                                </div>
-                                <div class="col-6 col-sm-3 mb-2">
-                                    <div class="stat-number">{{ $total_agenda ?? 0 }}</div>
-                                    <div class="stat-label">CS</div>
-                                </div>
-                                <div class="col-6 col-sm-3 mb-2">
-                                    <div class="stat-number">{{ $total_gangguan ?? 0 }}</div>
-                                    <div class="stat-label">Securrity</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 3. Daftar Pengumuman -->
-                    <div class="card card-custom mb-3 card-fixed-height-large">
-                        <div class="card-content h-100 d-flex flex-column">
-                            <h6 class="card-title"><i class="bi bi-megaphone"></i> Informasi Harian HSSE</h6>
-                            <div class="marquee-container flex-grow-1">
-                                <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
-                                    onmouseover="this.stop();" onmouseout="this.start();">
-                                    @forelse($pengumuman as $row)
-                                    <div class="announcement-highlight mb-3"
-                                        style="border-left: 5px solid var(--pln-blue); background-color: #f8fafc; padding: 10px; border-radius: 8px;">
-                                        <h6 class="fw-bold mb-1 x-small-text" style="color: var(--pln-blue);">
-                                            {{ $row->judul }}
-                                        </h6>
-                                        <p class="mb-0 x-small-text text-justify">
-                                            {{ $row->isi }}
-                                        </p>
-                                        <div style="margin-top: 10px; border-bottom: 1px dashed #e2e8f0;"></div>
-                                    </div>
-                                    @empty
-                                    <div class="announcement-highlight text-center" style="padding: 10px;">
-                                        <p class="mb-0 x-small-text">Belum ada data pengumuman</p>
-                                    </div>
-                                    @endforelse
-                                </marquee>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 4. Wellbeing -->
-                    <div class="card card-custom card-fixed-height-large">
-                        <div class="card-content h-100 d-flex flex-column">
-                            <h6 class="card-title"><i class="bi bi-heart-pulse-fill"></i> Wellbeing</h6>
-                            <div class="marquee-container flex-grow-1">
-                                <marquee behavior="scroll" direction="up" scrollamount="2" class="h-100"
-                                    onmouseover="this.stop();" onmouseout="this.start();">
-                                    <div class="row g-2">
-                                        @forelse($wellbeings as $wellbeing)
-                                        <div class="col-12">
-                                            <div
-                                                style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem; height: 100%;">
-                                                <div id="wellbeingCarousel{{ $wellbeing->id }}" class="carousel slide"
-                                                    data-bs-ride="carousel" data-bs-interval="3500">
-                                                    <div class="carousel-inner"
-                                                        style="border-radius: 8px; margin-bottom: 0.75rem; aspect-ratio: 16/9; overflow: hidden; background: #eee;">
-                                                        @forelse($wellbeing->images as $index => $image)
-                                                        <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
-                                                            <img src="{{ $image->image_url }}" class="d-block w-100"
-                                                                style="aspect-ratio: 16/9; object-fit: cover;"
-                                                                onerror="this.src='https://placehold.co/400x200/15677b/FFFFFF?text=Error'"
-                                                                alt="Wellbeing Image">
-                                                        </div>
-                                                        @empty
-                                                        <div class="carousel-item active">
-                                                            <img src="https://placehold.co/400x200/15677b/FFFFFF?text=No+Image"
-                                                                class="d-block w-100"
-                                                                style="aspect-ratio: 16/9; object-fit: cover;"
-                                                                alt="No Image">
-                                                        </div>
-                                                        @endforelse
-                                                    </div>
-
-                                                    @if($wellbeing->images->count() > 1)
-                                                    <button class="carousel-control-prev" type="button"
-                                                        data-bs-target="#wellbeingCarousel{{ $wellbeing->id }}"
-                                                        data-bs-slide="prev">
-                                                        <span class="carousel-control-prev-icon"
-                                                            aria-hidden="true"></span>
-                                                    </button>
-                                                    <button class="carousel-control-next" type="button"
-                                                        data-bs-target="#wellbeingCarousel{{ $wellbeing->id }}"
-                                                        data-bs-slide="next">
-                                                        <span class="carousel-control-next-icon"
-                                                            aria-hidden="true"></span>
-                                                    </button>
-                                                    @endif
-                                                </div>
-
-                                                <a href="{{ $wellbeing->link_url ?? '#' }}" target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    style="text-decoration: none; {{ $wellbeing->link_url ? '' : 'pointer-events: none;' }}">
-                                                    <h6 class="card-title"
-                                                        style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #334155;">
-                                                        {{ $wellbeing->title }}
-                                                    </h6>
-                                                    <p class="x-small-text mb-0"
-                                                        style="font-size: 0.8rem; color: #475569;">
-                                                        {{ $wellbeing->description }}
-                                                    </p>
-                                                </a>
+            <div class="card-custom h-2x">
+                <div class="card-header-c"><i class="bi bi-grid-1x2-fill"></i> Dokumentasi Kegiatan</div>
+                <div class="card-body-c">
+                    <div class="fit-content-wrapper p-2">
+                        <div class="row g-2 h-100">
+                            @forelse($additionalInfos->take(2) as $info)
+                            <div class="col-6 h-100">
+                                <div class="position-relative h-100 w-100 border rounded overflow-hidden">
+                                    <div id="infoCar{{ $info->id }}" class="carousel slide h-100"
+                                        data-bs-ride="carousel">
+                                        <div class="carousel-inner h-100">
+                                            @foreach($info->images as $ix => $im)
+                                            <div class="carousel-item h-100 {{ $ix==0?'active':'' }}">
+                                                <img src="{{ $im->image_url }}" class="w-100 h-100"
+                                                    style="object-fit: cover;">
                                             </div>
+                                            @endforeach
                                         </div>
-                                        @empty
-                                        <div class="col-12">
-                                            <p class="text-center text-muted x-small-text">Belum ada info wellbeing saat
-                                                ini.
-                                            </p>
-                                        </div>
-                                        @endforelse
                                     </div>
-                                </marquee>
+                                    <div class="position-absolute bottom-0 w-100 p-1"
+                                        style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                                        <div class="txt-xs fw-bold text-white text-truncate">{{ $info->title }}</div>
+                                    </div>
+                                </div>
                             </div>
+                            @empty
+                            <div class="col-12 h-100 d-flex align-items-center justify-content-center">
+                                <p class="text-muted txt-xs">Belum ada info tambahan.</p>
+                            </div>
+                            @endforelse
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+
+        <div class="col-wrapper side-col">
+
+            <div class="card-custom h-fix">
+                <div class="card-body-c d-flex flex-row justify-content-between align-items-center p-2">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-cloud-sun text-warning fs-3 me-2"></i>
+                        <div>
+                            <div class="fw-bold text-primary" style="font-size: 1.1rem;">{{ $cuaca['temp'] ?? '-' }}°C
+                            </div>
+                            <div class="txt-xs text-muted">{{ $cuaca['desc'] ?? '' }}</div>
+                        </div>
+                    </div>
+                    <div class="text-end lh-1">
+                        <div id="clock-digital" class="fw-bold text-dark" style="font-size: 1.2rem;">00:00</div>
+                        <div class="txt-xs text-muted">{{ date('d M Y') }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-custom h-fix">
+                <div class="card-header-c justify-content-center py-1">Statistik</div>
+                <div class="card-body-c py-1">
+                    <div class="row g-1">
+                        <div class="col-3 stat-box">
+                            <div class="txt-md">{{ $total_karyawan ?? 0 }}</div>
+                            <div class="txt-xs text-muted">Pegawai</div>
+                        </div>
+                        <div class="col-3 stat-box">
+                            <div class="txt-md">{{ $total_pengumuman ?? 0 }}</div>
+                            <div class="txt-xs text-muted">TAD</div>
+                        </div>
+                        <div class="col-3 stat-box">
+                            <div class="txt-md">{{ $total_agenda ?? 0 }}</div>
+                            <div class="txt-xs text-muted">CS</div>
+                        </div>
+                        <div class="col-3 stat-box">
+                            <div class="txt-md">{{ $total_gangguan ?? 0 }}</div>
+                            <div class="txt-xs text-muted">Security</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-custom h-2x">
+                <div class="card-header-c"><i class="bi bi-megaphone"></i> Informasi Harian HSSE</div>
+                <div class="card-body-c">
+                    <div class="fit-content-wrapper">
+                        <marquee behavior="scroll" direction="up" scrollamount="2" height="100%"
+                            onmouseover="this.stop();" onmouseout="this.start();">
+                            @forelse($pengumuman as $row)
+                            <div class="announcement-item">
+                                <div class="txt-xs fw-bold text-primary">{{ $row->judul }}</div>
+                                <div class="txt-xs text-dark preserve-lines" style="text-align: justify;">
+                                    {{ $row->isi }}
+                                </div>
+                            </div>
+                            @empty
+                            <div class="text-center txt-xs text-muted">Nihil</div>
+                            @endforelse
+                        </marquee>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-custom h-3x">
+                <div class="card-header-c"><i class="bi bi-heart-pulse"></i> Wellbeing</div>
+                <div class="card-body-c p-0">
+                    <div class="fit-content-wrapper">
+                        <marquee behavior="scroll" direction="up" scrollamount="2" height="100%"
+                            onmouseover="this.stop();" onmouseout="this.start();">
+                            @forelse($wellbeings as $wb)
+                            <div class="mb-3 bg-light rounded p-1">
+                                <div id="wellbeingCarousel{{ $wb->id }}" class="carousel slide" data-bs-ride="carousel">
+                                    <div class="carousel-inner rounded">
+                                        @foreach($wb->images as $idx => $img)
+                                        <div class="carousel-item {{ $idx==0?'active':'' }}">
+                                            <img src="{{ $img->image_url }}" class="d-block w-100"
+                                                style="height: 160px; object-fit: cover;">
+                                        </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+                                <div class="p-1">
+                                    <div class="txt-xs fw-bold text-truncate">{{ $wb->title }}</div>
+                                </div>
+                            </div>
+                            @empty
+                            <div class="text-center txt-xs text-muted">Nihil</div>
+                            @endforelse
+                        </marquee>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Update current date and time
-        function updateDateTime() {
+        setInterval(() => {
             const now = new Date();
-            const options = {
+            const timeStr = now.toLocaleTimeString('id-ID', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            const dateStr = now.toLocaleDateString('id-ID', {
                 weekday: 'long',
                 year: 'numeric',
                 month: 'long',
-                day: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit'
-            };
-            document.getElementById('currentDateTime').textContent = now.toLocaleDateString('id-ID', options);
-        }
-
-        // Update date time immediately and then every second
-        updateDateTime();
-        setInterval(updateDateTime, 1000);
-
-        // Function to update motivation
-        function updateMotivation() {
-            console.log('Memperbarui motivasi...');
-            fetch('{{ route("motivation.quote") }}?t=' + Date.now())
-                .then(response => {
-                    console.log('Response received:', response);
-                    return response.json();
-                })
-                .then(data => {
-                    console.log('Data motivasi:', data);
-                    if (data.quote) {
-                        document.getElementById('motivasi').innerHTML = `"${data.quote}"`;
-                        const authorElement = document.querySelector('#motivasi').nextElementSibling;
-                        if (authorElement) {
-                            authorElement.textContent = `- ${data.author || 'PLN UP3 Dumai'}`;
-                        }
-                    }
-                })
-                .catch(error => {
-                    console.error('Gagal memperbarui motivasi:', error);
-                });
-        }
-
-        // Update motivation every 30 seconds
-        setInterval(updateMotivation, 30 * 1000);
-
-        // Adjust marquee height based on screen size
-        function adjustMarqueeHeight() {
-            const marqueeContainers = document.querySelectorAll('.marquee-container');
-            const screenHeight = window.innerHeight;
-
-            marqueeContainers.forEach(container => {
-                if (screenHeight < 768) {
-                    container.style.height = '200px';
-                } else {
-                    container.style.height = '300px';
-                }
+                day: 'numeric'
             });
-        }
-
-        // Adjust on load and resize
-        window.addEventListener('load', adjustMarqueeHeight);
-        window.addEventListener('resize', adjustMarqueeHeight);
-
-        // Auto refresh page after 5 minutes
-        setTimeout(() => {
-            location.reload();
-        }, 300000);
-
-        document.body.addEventListener('click', () => {
-            const music = document.getElementById('background-music');
-            if (music && music.muted) {
-                music.muted = false;
-                // Coba paksa play() lagi buat jaga-jaga
-                music.play().catch(e => console.error("Audio play failed:", e));
-            }
-        }, {
-            once: true
-        });
+            document.getElementById('clock-digital').innerText = timeStr;
+            const fullDateEl = document.getElementById('currentDateTime');
+            if (fullDateEl) fullDateEl.innerText = dateStr + ' ' + timeStr;
+        }, 1000);
 
         document.querySelectorAll('.unmute-btn').forEach(button => {
             button.addEventListener('click', function() {
-                // Ambil video yang ditarget
                 const video = document.querySelector(this.dataset.videoTarget);
                 if (!video) return;
-
-                // Ambil icon di dalem tombol
                 const icon = this.querySelector('i');
-
-                // Cek status video, terus dibalik
                 if (video.muted) {
                     video.muted = false;
                     icon.classList.remove('bi-volume-mute-fill');
@@ -1083,21 +558,6 @@
                 }
             });
         });
-
-        const heroCarousel = document.getElementById('carouselRuanganHero');
-        if (heroCarousel) {
-            heroCarousel.addEventListener('slide.bs.carousel', function() {
-                // Mute semua video di dalem carousel
-                document.querySelectorAll('#carouselRuanganHero video').forEach(video => {
-                    video.muted = true;
-                });
-                // Reset semua icon tombol ke "mute"
-                document.querySelectorAll('#carouselRuanganHero .unmute-btn i').forEach(icon => {
-                    icon.classList.remove('bi-volume-up-fill');
-                    icon.classList.add('bi-volume-mute-fill');
-                });
-            });
-        }
     </script>
 </body>
 
