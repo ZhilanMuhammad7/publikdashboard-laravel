@@ -398,24 +398,32 @@
         </div>
 
         <div class="col-wrapper center-col">
-            <div class="card-custom h-3x">
+            <div class="card-custom h-2x">
                 <div class="card-body-c p-0 bg-dark">
                     <div id="carouselRuanganHero" class="carousel slide h-100" data-bs-ride="carousel">
                         <div class="carousel-inner h-100">
                             @forelse($documentationRooms as $index => $room)
-                            <div class="carousel-item h-100 {{ $index === 0 ? 'active' : '' }}">
-                                @if($room->media_type == 'video')
-                                <video id="video-{{ $index }}" class="d-block w-100 h-100" autoplay loop muted
-                                    playsinline src="{{ $room->gambar_url }}"></video>
-                                <button
-                                    class="btn btn-sm btn-light unmute-btn position-absolute top-0 end-0 m-2 rounded-circle p-1"
-                                    data-video-target="#video-{{ $index }}"
-                                    style="width: 30px; height: 30px; z-index: 10;">
-                                    <i class="bi bi-volume-mute-fill text-dark"></i>
-                                </button>
-                                @else
-                                <img src="{{ $room->gambar_url }}" class="d-block w-100 h-100" alt="Room">
-                                @endif
+
+                            <div class="carousel-item h-100 {{ $index === 0 ? 'active' : '' }} bg-black">
+
+                                <div class="d-flex align-items-center justify-content-center h-100 w-100">
+                                    @if($room->media_type == 'video')
+                                    <video id="video-{{ $index }}" class="d-block" autoplay loop muted playsinline
+                                        src="{{ $room->gambar_url }}"
+                                        style="width: 100%; height: 100%; object-fit: contain;"></video>
+
+                                    <button
+                                        class="btn btn-sm btn-light unmute-btn position-absolute top-0 end-0 m-2 rounded-circle p-1"
+                                        data-video-target="#video-{{ $index }}"
+                                        style="width: 30px; height: 30px; z-index: 10;">
+                                        <i class="bi bi-volume-mute-fill text-dark"></i>
+                                    </button>
+                                    @else
+                                    <img src="{{ $room->gambar_url }}" class="d-block" alt="Room"
+                                        style="width: 100%; height: 100%; object-fit: contain;">
+                                    @endif
+                                </div>
+
                                 <div class="carousel-caption p-2 bg-gradient-dark w-100 start-0 bottom-0 text-start"
                                     style="background: rgba(0,0,0,0.6);">
                                     <h6 class="mb-0 text-white txt-sm">{{ $room->nama_ruang }}</h6>
@@ -533,7 +541,7 @@
                                 </div>
                             </div>
                             @empty
-                            <div class="text-center txt-xs text-muted">Nihil</div>
+                            <div class="text-center txt-xs text-muted">No Data</div>
                             @endforelse
                         </marquee>
                     </div>
