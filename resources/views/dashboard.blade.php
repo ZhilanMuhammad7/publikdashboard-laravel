@@ -9,250 +9,250 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
     <style>
-    :root {
-        --pln-blue: #15677b;
-        --pln-light-blue: #179fb7;
-        --pln-gradient: linear-gradient(135deg, var(--pln-blue) 0%, var(--pln-light-blue) 100%);
-        --navbar-h: 60px;
-        --footer-h: 30px;
-        --gap: 8px;
-    }
-
-    html,
-    body {
-        height: 100%;
-        margin: 0;
-        background: #f0f2f5;
-        font-family: 'Segoe UI', sans-serif;
-        overflow-x: hidden;
-    }
-
-    .navbar {
-        height: var(--navbar-h);
-        padding: 0 1rem;
-        z-index: 99;
-    }
-
-    .navbar-brand img {
-        height: 35px;
-    }
-
-    .navbar-brand span {
-        font-size: 1.1rem;
-    }
-
-    #currentDateTime {
-        font-size: 0.9rem;
-    }
-
-    main {
-        height: calc(100vh - var(--navbar-h));
-        padding: var(--gap);
-        display: flex;
-        gap: var(--gap);
-        overflow: hidden;
-    }
-
-    footer {
-        height: var(--footer-h);
-        display: flex;
-        justify-content: center;
-        /* Rata Tengah Horizontal */
-        align-items: center;
-        /* Rata Tengah Vertikal */
-        font-size: 0.75rem;
-        color: #64748b;
-        background-color: #f0f2f5;
-        font-weight: 500;
-    }
-
-    .col-wrapper {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap);
-        height: 100%;
-        min-width: 0;
-    }
-
-    .side-col {
-        flex: 2.5;
-    }
-
-    .center-col {
-        flex: 5;
-    }
-
-    .card-custom {
-        background: #fff;
-        border-radius: 8px;
-        border: none;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-    }
-
-    .card-header-c {
-        padding: 8px 12px;
-        background: rgba(21, 103, 123, 0.05);
-        color: var(--pln-blue);
-        font-weight: 700;
-        font-size: 0.85rem;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        flex-shrink: 0;
-    }
-
-    .card-body-c {
-        padding: 8px;
-        flex-grow: 1;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .txt-xs {
-        font-size: 0.7rem;
-        line-height: 1.2;
-    }
-
-    .txt-sm {
-        font-size: 0.8rem;
-        line-height: 1.2;
-    }
-
-    .txt-md {
-        font-size: 1.2rem;
-        font-weight: bold;
-        color: var(--pln-blue);
-    }
-
-    .fit-content-wrapper {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        padding: 8px;
-        overflow: hidden;
-    }
-
-    /* Flex Sizing */
-    .h-1x {
-        flex: 1;
-    }
-
-    .h-2x {
-        flex: 2;
-    }
-
-    .h-3x {
-        flex: 3;
-    }
-
-    /* Lebih tinggi buat tampung gambar gede */
-    .h-fix {
-        flex: 0 0 auto;
-    }
-
-    /* Ngikutin isi konten */
-
-    /* Room Grid */
-    .room-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 6px;
-        padding: 4px;
-    }
-
-    .room-item {
-        width: calc(33.33% - 4px);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        padding: 6px 4px;
-        border-radius: 6px;
-        background: rgba(0, 0, 0, 0.02);
-    }
-
-    .room-badge {
-        display: block;
-        font-size: 0.6rem;
-        border-radius: 4px;
-        color: #fff;
-        margin-top: 4px;
-        padding: 2px 6px;
-        width: 100%;
-    }
-
-    .stat-box {
-        text-align: center;
-        padding: 4px;
-    }
-
-    /* List Styles */
-    .announcement-item {
-        border-left: 3px solid var(--pln-light-blue);
-        padding-left: 8px;
-        margin-bottom: 10px;
-    }
-
-    /* Agar Enter dari Admin terbaca */
-    .preserve-lines {
-        white-space: pre-wrap;
-    }
-
-    /* Carousel Images */
-    .carousel-item img,
-    .carousel-item video {
-        object-fit: cover;
-        height: 100%;
-        width: 100%;
-    }
-
-    /* Mobile Responsive */
-    @media (max-width: 991px) {
+        :root {
+            --pln-blue: #15677b;
+            --pln-light-blue: #179fb7;
+            --pln-gradient: linear-gradient(135deg, var(--pln-blue) 0%, var(--pln-light-blue) 100%);
+            --navbar-h: 60px;
+            --footer-h: 30px;
+            --gap: 8px;
+        }
 
         html,
         body {
-            overflow: auto;
-            height: auto;
+            height: 100%;
+            margin: 0;
+            background: #f0f2f5;
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            height: var(--navbar-h);
+            padding: 0 1rem;
+            z-index: 99;
+        }
+
+        .navbar-brand img {
+            height: 35px;
+        }
+
+        .navbar-brand span {
+            font-size: 1.1rem;
+        }
+
+        #currentDateTime {
+            font-size: 0.9rem;
         }
 
         main {
-            display: block;
-            height: auto;
-            padding-bottom: 20px;
+            height: calc(100vh - var(--navbar-h));
+            padding: var(--gap);
+            display: flex;
+            gap: var(--gap);
+            overflow: hidden;
+        }
+
+        footer {
+            height: var(--footer-h);
+            display: flex;
+            justify-content: center;
+            /* Rata Tengah Horizontal */
+            align-items: center;
+            /* Rata Tengah Vertikal */
+            font-size: 0.75rem;
+            color: #64748b;
+            background-color: #f0f2f5;
+            font-weight: 500;
         }
 
         .col-wrapper {
-            height: auto;
-            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: var(--gap);
+            height: 100%;
+            min-width: 0;
+        }
+
+        .side-col {
+            flex: 2.5;
+        }
+
+        .center-col {
+            flex: 5;
         }
 
         .card-custom {
-            height: auto;
-            margin-bottom: 8px;
+            background: #fff;
+            border-radius: 8px;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
 
-        .h-3x {
-            height: 300px;
+        .card-header-c {
+            padding: 8px 12px;
+            background: rgba(21, 103, 123, 0.05);
+            color: var(--pln-blue);
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            flex-shrink: 0;
+        }
+
+        .card-body-c {
+            padding: 8px;
+            flex-grow: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .txt-xs {
+            font-size: 0.7rem;
+            line-height: 1.2;
+        }
+
+        .txt-sm {
+            font-size: 0.8rem;
+            line-height: 1.2;
+        }
+
+        .txt-md {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--pln-blue);
         }
 
         .fit-content-wrapper {
-            position: relative;
-            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 8px;
+            overflow: hidden;
         }
 
-        .room-container {
-            grid-template-columns: repeat(4, 1fr);
+        /* Flex Sizing */
+        .h-1x {
+            flex: 1;
         }
-    }
+
+        .h-2x {
+            flex: 2;
+        }
+
+        .h-3x {
+            flex: 3;
+        }
+
+        /* Lebih tinggi buat tampung gambar gede */
+        .h-fix {
+            flex: 0 0 auto;
+        }
+
+        /* Ngikutin isi konten */
+
+        /* Room Grid */
+        .room-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            padding: 4px;
+        }
+
+        .room-item {
+            width: calc(33.33% - 4px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 6px 4px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .room-badge {
+            display: block;
+            font-size: 0.6rem;
+            border-radius: 4px;
+            color: #fff;
+            margin-top: 4px;
+            padding: 2px 6px;
+            width: 100%;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 4px;
+        }
+
+        /* List Styles */
+        .announcement-item {
+            border-left: 3px solid var(--pln-light-blue);
+            padding-left: 8px;
+            margin-bottom: 10px;
+        }
+
+        /* Agar Enter dari Admin terbaca */
+        .preserve-lines {
+            white-space: pre-wrap;
+        }
+
+        /* Carousel Images */
+        .carousel-item img,
+        .carousel-item video {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 991px) {
+
+            html,
+            body {
+                overflow: auto;
+                height: auto;
+            }
+
+            main {
+                display: block;
+                height: auto;
+                padding-bottom: 20px;
+            }
+
+            .col-wrapper {
+                height: auto;
+                margin-bottom: 1rem;
+            }
+
+            .card-custom {
+                height: auto;
+                margin-bottom: 8px;
+            }
+
+            .h-3x {
+                height: 300px;
+            }
+
+            .fit-content-wrapper {
+                position: relative;
+                height: 100%;
+            }
+
+            .room-container {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
     </style>
 </head>
 
@@ -366,12 +366,12 @@
             </div>
 
             <div class="card-custom h-3x">
-                <div class="card-header-c"><i class="bi bi-person-workspace"></i> Dokumentasi Kinerja</div>
+                <div class="card-header-c"><i class="bi bi-person-workspace"></i> Dokumentasi Kegiatan</div>
                 <div class="card-body-c p-0">
                     <div class="fit-content-wrapper">
                         <marquee behavior="scroll" direction="up" scrollamount="2" height="100%"
                             onmouseover="this.stop();" onmouseout="this.start();">
-                            @forelse($dokumentasiKinerjas as $item)
+                            @forelse($additionalInfos as $item)
                             <div class="mb-3 bg-light rounded p-1">
                                 <div id="kinerjaCarousel{{ $item->id }}" class="carousel slide" data-bs-ride="carousel">
                                     <div class="carousel-inner rounded">
@@ -408,16 +408,16 @@
 
                                 <div class="d-flex align-items-center justify-content-center h-100 w-100">
                                     @if($room->media_type == 'video')
-                                    <video id="video-{{ $index }}" class="d-block" autoplay loop muted playsinline
+                                    <video id="video-{{ $index }}" class="d-block" autoplay loop playsinline
                                         src="{{ $room->gambar_url }}"
                                         style="width: 100%; height: 100%; object-fit: contain;"></video>
 
-                                    <button
+                                    <!-- <button
                                         class="btn btn-sm btn-light unmute-btn position-absolute top-0 end-0 m-2 rounded-circle p-1"
                                         data-video-target="#video-{{ $index }}"
                                         style="width: 30px; height: 30px; z-index: 10;">
                                         <i class="bi bi-volume-mute-fill text-dark"></i>
-                                    </button>
+                                    </button> -->
                                     @else
                                     <img src="{{ $room->gambar_url }}" class="d-block" alt="Room"
                                         style="width: 100%; height: 100%; object-fit: contain;">
@@ -440,12 +440,12 @@
             </div>
 
             <div class="card-custom h-2x">
-                <div class="card-header-c"><i class="bi bi-grid-1x2-fill"></i> Dokumentasi Kegiatan</div>
+                <div class="card-header-c"><i class="bi bi-grid-1x2-fill"></i> Dokumentasi Kinerja</div>
                 <div class="card-body-c">
                     <div class="fit-content-wrapper p-2">
                         <div class="row g-2 h-100">
-                            @forelse($additionalInfos->take(2) as $info)
-                            <div class="col-6 h-100">
+                            @forelse($dokumentasiKinerjas->take(1) as $info)
+                            <div class="col-12 h-100">
                                 <div class="border rounded h-100 d-flex flex-column bg-white overflow-hidden shadow-sm">
 
                                     <div id="infoCar{{ $info->id }}" class="carousel slide" data-bs-ride="carousel"
@@ -535,10 +535,8 @@
                             onmouseover="this.stop();" onmouseout="this.start();">
                             @forelse($pengumuman as $row)
                             <div class="announcement-item">
-                                <div class="txt-xs fw-bold text-primary">{{ $row->judul }}</div>
-                                <div class="txt-xs text-dark preserve-lines" style="text-align: justify;">
-                                    {{ $row->isi }}
-                                </div>
+                                <div class="txt-xl fw-bold text-primary">{{ $row->judul }}</div>
+                                <div class="txt-xm text-dark preserve-lines" style="text-align: justify;">{{ $row->isi }}</div>
                             </div>
                             @empty
                             <div class="text-center txt-xs text-muted">No Data</div>
@@ -586,39 +584,60 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-    setInterval(() => {
-        const now = new Date();
-        const timeStr = now.toLocaleTimeString('id-ID', {
-            hour: '2-digit',
-            minute: '2-digit'
-        });
-        const dateStr = now.toLocaleDateString('id-ID', {
-            weekday: 'long',
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-        });
-        document.getElementById('clock-digital').innerText = timeStr;
-        const fullDateEl = document.getElementById('currentDateTime');
-        if (fullDateEl) fullDateEl.innerText = dateStr + ' ' + timeStr;
-    }, 1000);
+        setInterval(() => {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('id-ID', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            const dateStr = now.toLocaleDateString('id-ID', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            document.getElementById('clock-digital').innerText = timeStr;
+            const fullDateEl = document.getElementById('currentDateTime');
+            if (fullDateEl) fullDateEl.innerText = dateStr + ' ' + timeStr;
+        }, 1000);
 
-    document.querySelectorAll('.unmute-btn').forEach(button => {
-        button.addEventListener('click', function() {
-            const video = document.querySelector(this.dataset.videoTarget);
-            if (!video) return;
-            const icon = this.querySelector('i');
-            if (video.muted) {
+        window.addEventListener('load', function() {
+            const videos = document.querySelectorAll('video');
+            videos.forEach(video => {
+                // Coba play dengan suara
                 video.muted = false;
-                icon.classList.remove('bi-volume-mute-fill');
-                icon.classList.add('bi-volume-up-fill');
-            } else {
-                video.muted = true;
-                icon.classList.remove('bi-volume-up-fill');
-                icon.classList.add('bi-volume-mute-fill');
-            }
+                var playPromise = video.play();
+
+                if (playPromise !== undefined) {
+                    playPromise.then(_ => {
+                        console.log("Video jalan dengan suara!");
+                    })
+                    .catch(error => {
+                        console.log("Auto-play suara diblock browser. Cek settingan browser!");
+                        // Fallback: Mute biar gambar seenggaknya gerak
+                        // video.muted = true;
+                        // video.play();
+                    });
+                }
+            });
         });
-    });
+
+        document.querySelectorAll('.unmute-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const video = document.querySelector(this.dataset.videoTarget);
+                if (!video) return;
+                const icon = this.querySelector('i');
+                if (video.muted) {
+                    video.muted = false;
+                    icon.classList.remove('bi-volume-mute-fill');
+                    icon.classList.add('bi-volume-up-fill');
+                } else {
+                    video.muted = true;
+                    icon.classList.remove('bi-volume-up-fill');
+                    icon.classList.add('bi-volume-mute-fill');
+                }
+            });
+        });
     </script>
 </body>
 
