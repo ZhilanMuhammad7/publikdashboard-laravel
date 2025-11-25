@@ -384,8 +384,8 @@
                                     </div>
                                 </div>
                                 <div class="p-1">
-                                    <div class="txt-xl fw-bold text-truncate">{{ $item->title }}</div>
-                                    <div class="txt-xs text-truncate">{{ $item->description }}</div>
+                                    <div class="txt-xl fw-bold ">{{ $item->title }}</div>
+                                    <div class="txt-xs ">{{ $item->description }}</div>
                                 </div>
                             </div>
                             @empty
