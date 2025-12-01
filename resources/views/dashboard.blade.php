@@ -578,9 +578,9 @@
             </div>
         </div>
     </main>
-    <footer>
+    <!-- <footer>
         <p class="m-0">All Right Reserved @Muhammad Shofwan Zainuri</p>
-    </footer>
+    </footer> -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
