@@ -440,7 +440,7 @@
             </div>
 
             <div class="card-custom h-2x">
-                <div class="card-header-c"><i class="bi bi-grid-1x2-fill"></i> Dokumentasi Kinerja</div>
+                <div class="card-header-c"><i class="bi bi-grid-1x2-fill"></i> Visual Management</div>
                 <div class="card-body-c">
                     <div class="fit-content-wrapper p-2">
                         <div class="row g-2 h-100">
@@ -528,7 +528,7 @@
             </div>
 
             <div class="card-custom h-2x">
-                <div class="card-header-c"><i class="bi bi-megaphone"></i> Informasi Harian HSSE</div>
+                <div class="card-header-c"><i class="bi bi-megaphone"></i> Informasi Harian</div>
                 <div class="card-body-c">
                     <div class="fit-content-wrapper">
                         <marquee behavior="scroll" direction="up" scrollamount="2" height="100%"
