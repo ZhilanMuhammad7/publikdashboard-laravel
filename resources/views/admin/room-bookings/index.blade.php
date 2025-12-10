@@ -226,6 +226,7 @@
                             <tr>
                                 <th>Ruangan</th>
                                 <th>Judul Kegiatan</th>
+                                <th>Konsumsi</th>
                                 <th>Pemesan</th>
                                 <th>Tanggal</th>
                                 <th>Waktu</th>
@@ -252,6 +253,9 @@
                                             {{ $booking->jumlah_orang ?? '-' }} orang
                                         </div>
                                     </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">{{ $booking->consumption }}</div>
                                 </td>
                                 <td>
                                     <div class="d-flex align-items-center">
@@ -361,6 +365,7 @@
                             <tr>
                                 <th>Ruangan</th>
                                 <th>Judul Kegiatan</th>
+                                <th>Konsumsi</th>
                                 <th>Pemesan</th>
                                 <th>Tanggal</th>
                                 <th>Waktu</th>
@@ -377,6 +382,11 @@
                                     </span>
                                 </td>
                                 <td>{{ $booking->title }}</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <span>{{ $booking->consumption }}</span>
+                                    </div>
+                                </td>
                                 <td>
                                     <div class="d-flex align-items-center">
                                         <i class="fas fa-user-circle text-muted me-2"></i>

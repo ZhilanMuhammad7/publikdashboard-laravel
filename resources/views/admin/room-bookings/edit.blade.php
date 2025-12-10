@@ -45,6 +45,37 @@
                     @enderror
                 </div>
 
+                <div class="mb-3">
+                    <label class="form-label d-block">Konsumsi</label>
+
+                    @php
+                    // Logika: Ambil dari old input jika ada (saat error validasi),
+                    // jika tidak, ambil dari database dan pecah string jadi array.
+                    $savedConsumption = $roomBooking->consumption ? explode(', ', $roomBooking->consumption) : [];
+                    $currentConsumption = old('consumption', $savedConsumption);
+                    @endphp
+
+                    <div class="d-flex gap-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="consumption[]" value="Snack"
+                                id="snack" {{ in_array('Snack', $currentConsumption) ? 'checked' : '' }}>
+                            <label class="form-check-label" for="snack">
+                                Snack
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="consumption[]" value="Makan Berat"
+                                id="makan_berat" {{ in_array('Makan Berat', $currentConsumption) ? 'checked' : '' }}>
+                            <label class="form-check-label" for="makan_berat">
+                                Makan Berat
+                            </label>
+                        </div>
+                    </div>
+                    @error('consumption')
+                    <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
+
                 <div class="row">
                     <div class="col-md-6">
                         <div class="mb-3">

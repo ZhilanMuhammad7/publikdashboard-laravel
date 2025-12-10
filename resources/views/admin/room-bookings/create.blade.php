@@ -49,6 +49,35 @@
                     @enderror
                 </div>
 
+                <div class="form-group">
+                    <label class="form-label d-block">Konsumsi</label>
+                    <div class="d-flex gap-3 mt-2">
+
+                        <div class="form-check">
+                            <input class="form-check-input @error('consumption') is-invalid @enderror" type="checkbox"
+                                name="consumption[]" value="Snack" id="checkSnack"
+                                {{ (is_array(old('consumption')) && in_array('Snack', old('consumption'))) ? 'checked' : '' }}>
+                            <label class="form-check-label" for="checkSnack">
+                                Snack
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input @error('consumption') is-invalid @enderror" type="checkbox"
+                                name="consumption[]" value="Nasi" id="checkMakan"
+                                {{ (is_array(old('consumption')) && in_array('Nasi', old('consumption'))) ? 'checked' : '' }}>
+                            <label class="form-check-label" for="checkMakan">
+                                Nasi
+                            </label>
+                        </div>
+                    </div>
+
+                    @error('consumption')
+                    <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                    <div class="form-text">Centang salah satu atau keduanya jika diperlukan.</div>
+                </div>
+
                 <div class="row">
                     <div class="col-md-6">
                         <div class="mb-3">
@@ -135,52 +164,52 @@
 
 @push('scripts')
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const startTimeInput = document.getElementById('start_time');
-    const endTimeInput = document.getElementById('end_time');
+    document.addEventListener('DOMContentLoaded', function() {
+        const startTimeInput = document.getElementById('start_time');
+        const endTimeInput = document.getElementById('end_time');
 
-    // Helper buat format tanggal ke YYYY-MM-DDTHH:mm
-    function getLocalStringForInput(date) {
-        const year = date.getFullYear();
-        const month = (date.getMonth() + 1).toString().padStart(2, '0');
-        const day = date.getDate().toString().padStart(2, '0');
-        const hours = date.getHours().toString().padStart(2, '0');
-        const minutes = date.getMinutes().toString().padStart(2, '0');
-        return `${year}-${month}-${day}T${hours}:${minutes}`;
-    }
+        // Helper buat format tanggal ke YYYY-MM-DDTHH:mm
+        function getLocalStringForInput(date) {
+            const year = date.getFullYear();
+            const month = (date.getMonth() + 1).toString().padStart(2, '0');
+            const day = date.getDate().toString().padStart(2, '0');
+            const hours = date.getHours().toString().padStart(2, '0');
+            const minutes = date.getMinutes().toString().padStart(2, '0');
+            return `${year}-${month}-${day}T${hours}:${minutes}`;
+        }
 
-    // 1. Set minimal Waktu Mulai ke waktu SEKARANG
-    const now = new Date();
-    const minStartTime = getLocalStringForInput(now);
-    startTimeInput.setAttribute('min', minStartTime);
+        // 1. Set minimal Waktu Mulai ke waktu SEKARANG
+        const now = new Date();
+        const minStartTime = getLocalStringForInput(now);
+        startTimeInput.setAttribute('min', minStartTime);
 
-    // 2. Bikin Waktu Selesai ngikutin Waktu Mulai
-    startTimeInput.addEventListener('change', function() {
-        if (this.value) {
-            // Set min Waktu Selesai jadi 1 menit setelah Waktu Mulai
-            const startTimeDate = new Date(this.value);
-            // Tambah 1 menit
-            startTimeDate.setMinutes(startTimeDate.getMinutes() + 1);
+        // 2. Bikin Waktu Selesai ngikutin Waktu Mulai
+        startTimeInput.addEventListener('change', function() {
+            if (this.value) {
+                // Set min Waktu Selesai jadi 1 menit setelah Waktu Mulai
+                const startTimeDate = new Date(this.value);
+                // Tambah 1 menit
+                startTimeDate.setMinutes(startTimeDate.getMinutes() + 1);
 
-            const minEndTime = getLocalStringForInput(startTimeDate);
-            endTimeInput.setAttribute('min', minEndTime);
+                const minEndTime = getLocalStringForInput(startTimeDate);
+                endTimeInput.setAttribute('min', minEndTime);
 
-            // Kalo Waktu Selesai yg dipilih jadi gak valid, reset
-            if (endTimeInput.value && endTimeInput.value < minEndTime) {
-                endTimeInput.value = "";
+                // Kalo Waktu Selesai yg dipilih jadi gak valid, reset
+                if (endTimeInput.value && endTimeInput.value < minEndTime) {
+                    endTimeInput.value = "";
+                }
+            } else {
+                // Kalo Waktu Mulai kosong, hapus batasan Waktu Selesai
+                endTimeInput.removeAttribute('min');
             }
-        } else {
-            // Kalo Waktu Mulai kosong, hapus batasan Waktu Selesai
-            endTimeInput.removeAttribute('min');
+        });
+
+        // PENTING: Panggil sekali pas load,
+        // kalo misal ada old() value dari validasi yg gagal
+        if (startTimeInput.value) {
+            startTimeInput.dispatchEvent(new Event('change'));
         }
     });
-
-    // PENTING: Panggil sekali pas load,
-    // kalo misal ada old() value dari validasi yg gagal
-    if (startTimeInput.value) {
-        startTimeInput.dispatchEvent(new Event('change'));
-    }
-});
 </script>
 @endpush
 @endsection

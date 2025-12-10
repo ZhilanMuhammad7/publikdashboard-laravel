@@ -13,6 +13,7 @@ class RoomBooking extends Model
         'room_id',
         'booked_by',
         'title',
+        'consumption',
         'kebutuhan',
         'bidang',
         'jumlah_orang',

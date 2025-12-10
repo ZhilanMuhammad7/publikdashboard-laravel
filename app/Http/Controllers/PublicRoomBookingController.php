@@ -21,6 +21,7 @@ class PublicRoomBookingController extends Controller
             'room_id' => 'required|exists:rooms,id',
             'booked_by' => 'required|string|max:100',
             'title' => 'required|string|max:150',
+            'consumption' => 'nullable|array',
             'kebutuhan' => 'nullable|string|max:150',
             'bidang' => 'nullable|string|max:150',
             'jumlah_orang' => 'nullable|integer|min:1',
@@ -43,10 +44,13 @@ class PublicRoomBookingController extends Controller
                 ->withInput();
         }
 
+        $consumptionString = $request->consumption ? implode(', ', $request->consumption) : null;
+
         RoomBooking::create([
             'room_id' => $room->id,
             'booked_by' => $request->booked_by,
             'title' => $request->title,
+            'consumption' => $consumptionString,
             'kebutuhan' => $request->kebutuhan,
             'bidang' => $request->bidang,
             'jumlah_orang' => $request->jumlah_orang,

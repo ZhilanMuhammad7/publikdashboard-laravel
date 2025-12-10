@@ -38,6 +38,8 @@ class RoomBookingController extends Controller
             'room_id' => 'required|exists:rooms,id',
             'booked_by' => 'required|string|max:255',
             'title' => 'required|string|max:255',
+            'consumption' => 'nullable|array',
+            'consumption.*' => 'string',
             'description' => 'nullable|string',
             'start_time' => 'required|date|after_or_equal:"-5 minutes"',
             'end_time' => 'required|date|after:start_time',
@@ -62,7 +64,11 @@ class RoomBookingController extends Controller
             return back()->withInput()->with('error', 'Ruangan sudah dipinjam pada waktu tersebut.');
         }
 
-        RoomBooking::create($request->all());
+        $data = $request->all();
+        // Konversi Array ke String
+        $data['consumption'] = isset($request->consumption) ? implode(', ', $request->consumption) : null;
+
+        RoomBooking::create($data);
 
         return redirect()->route('admin.room-bookings.index')
             ->with('success', 'Peminjaman ruangan berhasil ditambahkan.');
@@ -85,6 +91,8 @@ class RoomBookingController extends Controller
             'room_id' => 'required|exists:rooms,id',
             'booked_by' => 'required|string|max:255',
             'title' => 'required|string|max:255',
+            'consumption' => 'nullable|array',
+            'consumption.*' => 'string',
             'kebutuhan' => 'nullable|string|max:150',
             'bidang' => 'nullable|string|max:150',
             'jumlah_orang' => 'nullable|integer|min:1',
@@ -113,7 +121,10 @@ class RoomBookingController extends Controller
             return back()->withInput()->with('error', 'Ruangan sudah dipinjam pada waktu tersebut.');
         }
 
-        $roomBooking->update($request->all());
+        $data = $request->all();
+        $data['consumption'] = isset($request->consumption) ? implode(', ', $request->consumption) : null;
+
+        $roomBooking->update($data);
 
         return redirect()->route('admin.room-bookings.index')
             ->with('success', 'Peminjaman ruangan berhasil diperbarui.');
