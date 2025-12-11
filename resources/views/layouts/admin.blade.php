@@ -266,7 +266,8 @@
             </li>
             <li>
                 <a href="{{ route('admin.room-bookings.index') }}">
-                    <i class="fas fa-calendar-check"></i> Peminjaman Ruangan
+                    <i class="fas fa-calendar-check"></i>
+                    Peminjaman Ruangan
                 </a>
             </li>
             <li>
@@ -295,27 +296,41 @@
                     <span id="currentDateTime"></span>
                 </div>
 
-                <div class="dropdown">
-                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenuButton"
-                        data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="fas fa-user-circle"></i> {{ Auth::user()->name }}
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
-                        <li>
-                            <a class="dropdown-item" href="#">
-                                <i class="fas fa-user-cog"></i> Profil
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="{{ route('logout') }}"
-                                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                <i class="fas fa-sign-out-alt"></i> Logout
-                            </a>
-                            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                @csrf
-                            </form>
-                        </li>
-                    </ul>
+                <div class="d-flex align-items-center">
+
+                    <a href="{{ route('admin.room-bookings.index') }}"
+                        class="btn btn-outline-secondary position-relative me-3" title="Pemesanan Menunggu">
+                        <i class="fas fa-bell"></i>
+
+                        @if(isset($pendingRoomBookings) && $pendingRoomBookings > 0)
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ $pendingRoomBookings }}
+                            <span class="visually-hidden">unread messages</span>
+                        </span>
+                        @endif
+                    </a>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="dropdownMenuButton"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle"></i> {{ Auth::user()->name }}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-user-cog"></i> Profil
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('logout') }}"
+                                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                </a>
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                    @csrf
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </nav>

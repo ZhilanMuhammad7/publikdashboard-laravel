@@ -6,6 +6,9 @@ use App\Models\Room;
 use App\Models\RoomBooking;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
+use App\Mail\NewBookingNotification;
 
 class PublicRoomBookingController extends Controller
 {
@@ -46,7 +49,7 @@ class PublicRoomBookingController extends Controller
 
         $consumptionString = $request->consumption ? implode(', ', $request->consumption) : null;
 
-        RoomBooking::create([
+        $booking = RoomBooking::create([
             'room_id' => $room->id,
             'booked_by' => $request->booked_by,
             'title' => $request->title,
@@ -60,6 +63,13 @@ class PublicRoomBookingController extends Controller
             'status' => 'pending',
             'notes' => null,
         ]);
+
+        try {
+            Mail::to('zhilanmuhammad11@gmail.com')->send(new NewBookingNotification($booking));
+        } catch (\Exception $e) {
+            // Log error agar admin tahu ada masalah email, tapi JANGAN gagalkan proses booking user
+            Log::error('Gagal mengirim notifikasi email booking publik: ' . $e->getMessage());
+        }
 
         return redirect()->route('public.booking.create')
             ->with('success', 'Pemesanan berhasil diajukan dan berstatus pending. Menunggu persetujuan admin.');

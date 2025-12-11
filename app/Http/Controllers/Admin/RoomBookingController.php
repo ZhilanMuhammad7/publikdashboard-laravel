@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\RoomBooking;
 use App\Models\Room;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\NewBookingNotification;
+use Illuminate\Support\Facades\Log;
 
 class RoomBookingController extends Controller
 {
@@ -68,7 +71,14 @@ class RoomBookingController extends Controller
         // Konversi Array ke String
         $data['consumption'] = isset($request->consumption) ? implode(', ', $request->consumption) : null;
 
-        RoomBooking::create($data);
+        $booking = RoomBooking::create($data);
+
+        try {
+            Mail::to('zhilanmuhammad11@gmail.com')->send(new NewBookingNotification($booking));
+        } catch (\Exception $e) {
+            // Log error jika email gagal, tapi biarkan proses berlanjut
+            Log::error('Gagal mengirim email notifikasi: ' . $e->getMessage());
+        }
 
         return redirect()->route('admin.room-bookings.index')
             ->with('success', 'Peminjaman ruangan berhasil ditambahkan.');
