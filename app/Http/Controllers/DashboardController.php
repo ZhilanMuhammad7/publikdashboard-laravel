@@ -68,22 +68,22 @@ class DashboardController extends Controller
             ];
         });
 
-        $additionalInfos = AdditionalInfo::with('images') // <-- TAMBAH INI
+        $additionalInfos = AdditionalInfo::with('images')
             ->where('is_active', true)
             ->latest()
-            ->take(2)
+            // ->take(2)
             ->get();
 
         $wellbeings = Wellbeing::with('images')
             ->where('is_active', true)
             ->latest()
-            ->take(2) // Ambil 2 juga, atau sesuaikan
+            // ->take(2)
             ->get();
 
-        $dokumentasiKinerjas = DokumentasiKinerja::with('images') // <-- GANTI MODEL
+        $dokumentasiKinerjas = DokumentasiKinerja::with('images')
             ->where('is_active', true)
             ->latest()
-            ->take(2) // Ambil 2 aja biar muat di card
+            // ->take(2)
             ->get();
 
         // ===============================================
