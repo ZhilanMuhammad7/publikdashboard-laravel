@@ -331,13 +331,21 @@
 
                                 <div class="fs-6 fw-bold text-primary mb-1 lh-sm">{{ $booking->title }}</div>
 
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <div class="txt-sm fw-bold text-dark">
-                                        <i class="bi bi-clock text-warning me-1"></i>
-                                        {{ $booking->start_time->format('H:i') }} -
-                                        {{ $booking->end_time->format('H:i') }}
+                                <div class="d-flex justify-content-between align-items-end mb-1">
+                                    <div class="d-flex flex-column">
+                                        <div class="txt-xs fw-bold text-secondary mb-1">
+                                            <i class="bi bi-calendar-week me-1"></i>
+                                            {{ \Carbon\Carbon::parse($booking->start_time)->locale('id')->isoFormat('dddd, D MMMM Y') }}
+                                        </div>
+
+                                        <div class="txt-sm fw-bold text-dark">
+                                            <i class="bi bi-clock text-warning me-1"></i>
+                                            {{ $booking->start_time->format('H:i') }} -
+                                            {{ $booking->end_time->format('H:i') }}
+                                        </div>
                                     </div>
-                                    <span class="badge bg-light text-primary border border-primary txt-xs">
+
+                                    <span class="badge bg-light text-primary border border-primary txt-xs mb-1">
                                         <i class="bi bi-geo-alt-fill me-1"></i> {{ $booking->room->name }}
                                     </span>
                                 </div>
@@ -536,7 +544,9 @@
                             @forelse($pengumuman as $row)
                             <div class="announcement-item">
                                 <div class="txt-xl fw-bold text-primary">{{ $row->judul }}</div>
-                                <div class="txt-xm text-dark preserve-lines" style="text-align: justify;">{{ $row->isi }}</div>
+                                <div class="txt-xm text-dark preserve-lines" style="text-align: justify;">
+                                    {{ $row->isi }}
+                                </div>
                             </div>
                             @empty
                             <div class="text-center txt-xs text-muted">No Data</div>
@@ -610,14 +620,14 @@
 
                 if (playPromise !== undefined) {
                     playPromise.then(_ => {
-                        console.log("Video jalan dengan suara!");
-                    })
-                    .catch(error => {
-                        console.log("Auto-play suara diblock browser. Cek settingan browser!");
-                        // Fallback: Mute biar gambar seenggaknya gerak
-                        // video.muted = true;
-                        // video.play();
-                    });
+                            console.log("Video jalan dengan suara!");
+                        })
+                        .catch(error => {
+                            console.log("Auto-play suara diblock browser. Cek settingan browser!");
+                            // Fallback: Mute biar gambar seenggaknya gerak
+                            // video.muted = true;
+                            // video.play();
+                        });
                 }
             });
         });
