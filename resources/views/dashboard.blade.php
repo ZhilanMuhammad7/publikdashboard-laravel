@@ -304,8 +304,8 @@
                         if ($room->status === 'closed') { $color = 'dc3545'; $statusText = 'Tutup'; }
                         elseif ($room->status === 'maintenance') { $color = 'f59e0b'; $statusText = 'Perbaikan'; }
                         elseif ($room->status === 'available') {
-                        if ($isBooked) { $color = 'dc3545'; $statusText = 'Booked'; }
-                        else { $color = '198754'; $statusText = 'Ready'; }
+                        if ($isBooked) { $color = 'dc3545'; $statusText = 'Digunakan'; }
+                        else { $color = '198754'; $statusText = 'Tersedia'; }
                         }
                         @endphp
                         <div class="room-item">
@@ -418,7 +418,7 @@
                                     @if($room->media_type == 'video')
                                     <video id="video-{{ $index }}" class="d-block" autoplay loop playsinline
                                         src="{{ $room->gambar_url }}"
-                                        style="width: 100%; height: 100%; object-fit: contain;"></video>
+                                        style="max-width: 100%; max-height: 100%; width: auto; height: auto;"></video>
 
                                     <!-- <button
                                         class="btn btn-sm btn-light unmute-btn position-absolute top-0 end-0 m-2 rounded-circle p-1"
@@ -428,7 +428,7 @@
                                     </button> -->
                                     @else
                                     <img src="{{ $room->gambar_url }}" class="d-block" alt="Room"
-                                        style="width: 100%; height: 100%; object-fit: contain;">
+                                        style="max-width: 100%; max-height: 100%; width: auto; height: auto;">
                                     @endif
                                 </div>
 
@@ -448,7 +448,7 @@
             </div>
 
             <div class="card-custom h-2x">
-                <div class="card-header-c"><i class="bi bi-grid-1x2-fill"></i> Visual Management</div>
+                <!-- <div class="card-header-c"><i class="bi bi-grid-1x2-fill"></i> Visual Management</div> -->
                 <div class="card-body-c">
                     <div class="fit-content-wrapper p-2">
                         <div class="row g-2 h-100">
@@ -457,12 +457,12 @@
                                 <div class="border rounded h-100 d-flex flex-column bg-white overflow-hidden shadow-sm">
 
                                     <div id="infoCar{{ $info->id }}" class="carousel slide" data-bs-ride="carousel"
-                                        style="height: 75%;">
+                                        style="height: 75%; background-color: #f8f9fa;">
                                         <div class="carousel-inner h-100">
                                             @foreach($info->images as $ix => $im)
                                             <div class="carousel-item h-100 {{ $ix==0?'active':'' }}">
-                                                <img src="{{ $im->image_url }}" class="w-100 h-100"
-                                                    style="object-fit: cover;">
+                                                <img src="{{ $im->image_url }}" class="d-block mx-auto"
+                                                    style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; position: relative; top: 50%; transform: translateY(-50%);">
                                             </div>
                                             @endforeach
                                         </div>
@@ -474,7 +474,7 @@
                                             {{ $info->title }}
                                         </div>
                                         <div class="text-secondary"
-                                            style="font-size: 0.75rem; line-height: 1.2; white-space: normal;">
+                                            style="font-size: 0.65rem; line-height: 1.2; white-space: normal;">
                                             {{ $info->description }}
                                         </div>
                                     </div>

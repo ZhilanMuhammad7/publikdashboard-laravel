@@ -5,9 +5,9 @@
     <div class="col-12">
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="mb-0">Manajemen Ruang Dokumentasi</h5>
+                <h5 class="mb-0">Manajemen Video</h5>
                 <a href="{{ route('admin.documentation-rooms.create') }}" class="btn btn-primary">
-                    <i class="fas fa-plus"></i> Tambah Ruang
+                    <i class="fas fa-plus"></i> Tambah Video
                 </a>
             </div>
             <div class="card-body">
@@ -22,9 +22,9 @@
                         <thead>
                             <tr>
                                 <th>No</th>
-                                <th>Nama Ruang</th>
+                                <th>Nama Video</th>
                                 <th>Deskripsi</th>
-                                <th>Gambar</th>
+                                <th>Video</th>
                                 <th>Urutan</th>
                                 <th>Status</th>
                                 <th>Aksi</th>
@@ -72,7 +72,7 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="7" class="text-center">Belum ada data ruang dokumentasi</td>
+                                <td colspan="7" class="text-center">Belum ada data video</td>
                             </tr>
                             @endforelse
                         </tbody>

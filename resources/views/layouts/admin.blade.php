@@ -238,7 +238,7 @@
             </li> -->
             <li>
                 <a href="{{ route('admin.documentation-rooms.index') }}">
-                    <i class="fas fa-images"></i> Kelola Gambar
+                    <i class="fas fa-images"></i> Kelola Video
                 </a>
             </li>
             <li>

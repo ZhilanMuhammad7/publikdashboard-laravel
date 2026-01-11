@@ -5,7 +5,7 @@
     <div class="col-12">
         <div class="card">
             <div class="card-header">
-                <h5 class="mb-0">Tambah Ruang Dokumentasi</h5>
+                <h5 class="mb-0">Tambah Video</h5>
             </div>
             <div class="card-body">
                 <form action="{{ route('admin.documentation-rooms.store') }}" method="POST"
@@ -13,7 +13,7 @@
                     @csrf
 
                     <div class="mb-3">
-                        <label for="nama_ruang" class="form-label">Nama Ruang</label>
+                        <label for="nama_ruang" class="form-label">Nama Video</label>
                         <input type="text" class="form-control @error('nama_ruang') is-invalid @enderror"
                             id="nama_ruang" name="nama_ruang" value="{{ old('nama_ruang') }}" required>
                         @error('nama_ruang')

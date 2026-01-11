@@ -5,7 +5,7 @@
     <div class="col-12">
         <div class="card">
             <div class="card-header">
-                <h5 class="mb-0">Edit Ruang Dokumentasi</h5>
+                <h5 class="mb-0">Edit Video</h5>
             </div>
             <div class="card-body">
                 <form action="{{ route('admin.documentation-rooms.update', $room->id) }}" method="POST"
