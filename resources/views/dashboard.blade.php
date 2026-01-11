@@ -450,14 +450,14 @@
             <div class="card-custom h-2x">
                 <!-- <div class="card-header-c"><i class="bi bi-grid-1x2-fill"></i> Visual Management</div> -->
                 <div class="card-body-c">
-                    <div class="fit-content-wrapper p-2">
+                    <div class="fit-content-wrapper p-0">
                         <div class="row g-2 h-100">
                             @forelse($dokumentasiKinerjas->take(1) as $info)
                             <div class="col-12 h-100">
                                 <div class="border rounded h-100 d-flex flex-column bg-white overflow-hidden shadow-sm">
 
                                     <div id="infoCar{{ $info->id }}" class="carousel slide" data-bs-ride="carousel"
-                                        style="height: 75%; background-color: #f8f9fa;">
+                                        style="height: 88%; background-color: #f8f9fa;">
                                         <div class="carousel-inner h-100">
                                             @foreach($info->images as $ix => $im)
                                             <div class="carousel-item h-100 {{ $ix==0?'active':'' }}">
