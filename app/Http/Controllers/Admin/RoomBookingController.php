@@ -74,7 +74,7 @@ class RoomBookingController extends Controller
         $booking = RoomBooking::create($data);
 
         try {
-            Mail::to('zhilanmuhammad11@gmail.com')->send(new NewBookingNotification($booking));
+            Mail::to('andhikars@gmail.com')->send(new NewBookingNotification($booking));
         } catch (\Exception $e) {
             // Log error jika email gagal, tapi biarkan proses berlanjut
             Log::error('Gagal mengirim email notifikasi: ' . $e->getMessage());
