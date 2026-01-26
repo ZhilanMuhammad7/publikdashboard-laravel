@@ -65,7 +65,7 @@ class PublicRoomBookingController extends Controller
         ]);
 
         try {
-            Mail::to('zhilanmuhammad11@gmail.com')->send(new NewBookingNotification($booking));
+            Mail::to('andhikars@gmail.com')->send(new NewBookingNotification($booking));
         } catch (\Exception $e) {
             // Log error agar admin tahu ada masalah email, tapi JANGAN gagalkan proses booking user
             Log::error('Gagal mengirim notifikasi email booking publik: ' . $e->getMessage());
