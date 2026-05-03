@@ -237,19 +237,25 @@
                 </a>
             </li> -->
             <li>
-                <a href="{{ route('admin.documentation-rooms.index') }}">
-                    <i class="fas fa-images"></i> Kelola Video
+                <a href="{{ route('admin.additional-infos.index') }}">
+                    <i class="fas fa-images"></i> Kelola Gambar Info
                 </a>
             </li>
             <li>
-                <a href="{{ route('admin.additional-infos.index') }}">
-                    <i class="fas fa-images"></i> Kelola Gambar Info
+                <a href="{{ route('admin.vehicles.index') }}">
+                    <i class="fas fa-car"></i>
+                    Kelola Kendaraan
                 </a>
             </li>
             <li>
                 <a href="{{ route('admin.rooms.index') }}">
                     <i class="fas fa-door-open"></i>
                     Kelola Ruang Rapat
+                </a>
+            </li>
+            <li>
+                <a href="{{ route('admin.documentation-rooms.index') }}">
+                    <i class="fas fa-images"></i> Kelola Video
                 </a>
             </li>
             <li>
@@ -262,6 +268,12 @@
                 <a href="{{ route('admin.dokumentasi_kinerjas.index') }}">
                     <i class="fas fa-clipboard-list"></i>
                     Dokumentasi Kinerja
+                </a>
+            </li>
+            <li>
+                <a href="{{ route('admin.vehicle-reservations.index') }}">
+                    <i class="fas fa-calendar-check"></i>
+                    Peminjaman Kendaraan
                 </a>
             </li>
             <li>

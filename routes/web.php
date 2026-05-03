@@ -13,9 +13,21 @@ use App\Http\Controllers\Admin\DokumentasiKinerjaController;
 use App\Http\Controllers\Admin\RoomBookingController;
 use App\Http\Controllers\Admin\RoomManagementController;
 use App\Http\Controllers\Admin\StatisticSettingController;
+use App\Http\Controllers\Admin\VehicleController;
+use App\Http\Controllers\Admin\VehicleReservationController;
 use App\Http\Controllers\Admin\WellbeingController;
 use App\Http\Controllers\PublicRoomBookingController;
-use App\Models\DokumentasiKinerja;
+// use App\Models\DokumentasiKinerja;
+
+Route::get('/test-login', function () {
+    $credentials = ['username' => 'admin', 'password' => 'up3dumai'];
+    
+    if (Auth::attempt($credentials)) {
+        return "BERHASIL! Database dan Hash Password sudah cocok.";
+    } else {
+        return "GAGAL! Username tidak ditemukan atau Password Hash tidak cocok.";
+    }
+});
 
 // Public routes
 Route::get('/', [\App\Http\Controllers\DashboardController::class, 'index'])->name('home');
@@ -53,6 +65,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     // Documentation rooms routes
     Route::resource('documentation-rooms', DocumentationRoomController::class);
 
+    // Kendaraan
+    Route::resource('vehicles', VehicleController::class);
+
     // Room booking routes
     Route::resource('room-bookings', RoomBookingController::class);
     Route::get('room-bookings/calendar', [RoomBookingController::class, 'calendar'])->name('room-bookings.calendar');
@@ -60,6 +75,13 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('room-bookings/history', [RoomBookingController::class, 'history'])->name('room-bookings.history');
     Route::put('room-bookings/{roomBooking}/approve', [RoomBookingController::class, 'approve'])->name('room-bookings.approve');
     Route::put('room-bookings/{roomBooking}/reject', [RoomBookingController::class, 'reject'])->name('room-bookings.reject');
+
+    // Vehicle Reservation routes
+    Route::get('vehicle-reservations/calendar', [VehicleReservationController::class, 'calendar'])->name('vehicle-reservations.calendar');
+    Route::put('vehicle-reservations/{vehicleReservation}/approve', [VehicleReservationController::class, 'approve'])->name('vehicle-reservations.approve');
+    Route::put('vehicle-reservations/{vehicleReservation}/reject', [VehicleReservationController::class, 'reject'])->name('vehicle-reservations.reject');
+    Route::put('vehicle-reservations/{vehicleReservation}/complete', [VehicleReservationController::class, 'markAsCompleted'])->name('vehicle-reservations.complete');
+    Route::resource('vehicle-reservations', VehicleReservationController::class);
 
     //statistics
     Route::get('statistics', [StatisticSettingController::class, 'index'])->name('statistics.index');
